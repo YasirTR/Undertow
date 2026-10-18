@@ -1,0 +1,26 @@
+# Yeni dosyalar için tutarlı satır sonu. Hazırlıkta toplu renormalize yapılmaz.
+* text=auto
+*.md text eol=lf
+*.cs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.unity text eol=lf merge=unityyamlmerge
+*.prefab text eol=lf merge=unityyamlmerge
+*.asset text eol=lf
+*.meta text eol=lf
+
+# Yalnız yeni oyun varlık alanı; mevcut şablon assetlerini/geçmişi dönüştürmez.
+Assets/_Undertow/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.blend filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.glb filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.tga filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.psd filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.exr filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.wav filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+Assets/_Undertow/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+Docs/References/*.pdf filter=lfs diff=lfs merge=lfs -text

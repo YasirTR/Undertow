@@ -1,0 +1,22 @@
+name: Foundation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    name: Foundation check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python Tools/check_foundation.py
+      - run: python -B -m unittest discover -s Tools/tests -v
+      # LFS content is not downloaded: this job checks structure, not PDF/model content.
+      # Unity compile/PlayMode/build needs a separately configured licensed runner.
