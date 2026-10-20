@@ -54,3 +54,39 @@ GddBlockout sahnesini Unity'de açıp Play'e bas. WASD hareket; fare bakış; Es
 - Kullanıcı commit ve push için açık onay verdi (20.10.2026). Hedef: codex/ege-character-blockout. Main birleştirmesi bu teslimin kapsamında değil.
 - Yasir: git fetch origin sonrası görev branch alanını aç; Unity 6000.3.9f1 ile Assets/_Undertow/Scenes/Sandbox/Ege/GddBlockout.unity sahnesini açıp Play testi yap. Sahne zaten hazırdır, üretim/revizyon menülerini tekrar çalıştırma.
 - Commit kapsamı: _Undertow varlıkları ve metaları, D04 kamera kararı, bu görev kaydı. Mevcut diğer Unity ayarları ve SceneTemplateSettings.json hariç.
+## 20.10.2026 — GDD odaklı detaylı blockout (v4)
+- Aynı layout görevine devam: LayoutGameplayDetailRevision.cs ve metası eklendi; oyuncu scriptindeki OnGUI kontrol kutusu kaldırıldı. Dünya içindeki TextMesh geliştirme yazıları render edilmez; Scene/Gizmos üzerinden okunur. Kontroller hâlâ WASD/fare, Esc, tıklama ve R; gerçek HUD eklenmedi.
+- GDD obje havuzundan: kahvaltı masası üstü/ayakları, iki tabak/bardak; yatak yastığı/örtüsü, geçişi daraltmayan halılar, TV sehpası, çekmece önleri/tutamakları, gardırop kapakları, ayna çerçevesi ve oda penceresi. Pencerede görsel açıklık vardır; eski duvar collider'ı dışarı çıkışı engeller. Bunlar basit geometrilerdir, son modeller değildir.
+- H04: yalnız ilk evrenin oturan annesi için statik görsel yer tutucu eklendi. Diğer poz noktaları korunur; animasyon ve look-at IK henüz yok.
+- H08: salon/oda için sıcak/soğuk iki geçici pratik ışık ve armatür yer tutucusu eklendi. Kullanıcının güneş yönü değişikliği korunur; nihai karanlık atmosfer, bake ve performans ayarı LIGHT-01 işidir.
+- H10/H11: takı için DustTrace rezerv bağlantı noktası, arama mobilyalarında okunur ön yüzler; gerçek toplama/decal, çekmece hareketi ve belge fiziği uygulanmadı. H15: ayna hâlâ yansımasız, global ekran bozulması eklenmedi.
+- Sokakta satıcı yolunun dışına konteyner/palet, dolaşımın dışına lamba direkleri yerleştirildi. Park için yeni üretim yok (H07/D10 açık). Hastane finali için pencere yüzeyi ve yatak bakış noktası ayrıldı; final akışı değil.
+- Sürünme finali için odadan kapıya başlangıç/ara konumları boşluk kontrolüne eklendi; QTE koşulları ve sonuçları belirlenmedi.
+- Dosyalar: GddBlockout.unity, BlockoutFirstPerson.cs, LayoutReadabilityRevision.cs, yeni LayoutGameplayDetailRevision.cs/.meta ve bu görev kaydı. Önceki GitHub teslimi b15357c'dir; bu devamın commit/push onayı ayrıdır.
+### Model giydirme ve geliştirme devri
+- Kullanıcının ek isteğiyle geometrik nesneler kök + Visual yapısına ayrıldı. Kök Transform ölçeği (1,1,1); mevcut renderer/mesh Visual altında, collider kökte. Eski görsel hacim Visual ölçeğine, çarpışma hacmi collider ölçüsüne taşınır. Nesne kökleri ve sahne GUID'i korunur. Yeni detaylarda kardeş adları benzersizdir.
+- Model tesliminde kökü silme veya sahneyi yeniden üretme. Yalnız Visual çocuğunu onaylı model/prefab ile değiştir; model pivotu ve gerçek metre ölçüsüne göre yalnız görselin yerel konum/ölçeğini ayarla. Eski küpün boyut ölçeğini yeni modele körlemesine uygulama. Collider, yaklaşma noktası ve ileride bağlanacak kimlik/etkileşim bileşeni kökte kalmalı.
+- Görsel teslim karşılaştırması: aynı dış hacim, aynı zemin teması, kapı/koridorun açık kalması, ayna göz hizası, çekmece açılma payı ve anne oturma hizası. Her model değişiminde Scene görünümü ve Play geçişi tekrar kontrol edilir. Yeni modelin collider'larını otomatik etkin bırakma; çift collider oluşmasın.
+- AI modelleri önce Assets dışındaki IncomingAssets karantinasına, ardından AI-Asset-Pipeline kontrolüyle projeye alınır. Dokular/prefablar henüz üretilmedi. Bu görev root/Visual sınırını sağlar; etkileşim API'si, kalıcı item kimliği ve prefab varyant sistemi kurulmuş sayılmaz.
+- Ege bu sahnenin tek düzenleyicisi. Yasir giydirme sırasında bu branch teslimi üzerinden çalışmalı; aynı sahneyi eşzamanlı düzenlememeli. Her varlık grubu için küçük görev/PR ve ayrı test uygulanır.
+- PASS: Son Unity derlemesi çıkış kodu 0; Visual/kök dönüşümü, 12 rota kesiti, zemin ve sürünme konumu kontrolleri, OnGUI kaldırma kontrolü başarılı. Göz hizası ve üstten render incelendi. 13 hazırlık regresyon testi geçti. Kanıt: Artifacts/BlockoutValidation/layout-gameplay.log. Manuel Play tuş/fare testi ve PC build yapılmadı. Bu devam henüz commit/push edilmedi.
+
+## 20.10.2026 — dış çevre ve değiştirilebilir atmosfer (v5)
+- Kullanıcı park/hastane/diğer binalar için blockout, uzayan sokak hissi, mahalle atmosferi ve değiştirilebilir ışık/efekt denemesi istedi. Aynı görev/branch devamı. H07/D10 parkın hikâye rolü hâlâ açık; yalnız kaba çevre çalışıldı.
+- Park: 2 m giriş yürüyüşü, enine bağlantı, çitler, bank sırtlıkları, ağaç/saksı hacimleri ve çöp kutusu. Hastane: giriş saçağı, işaret, resepsiyon, mahremiyet paravanı, monitör, serum, sehpa/rapor/sürahi, oturma, çöp kutusu, tavan ve pratik ışık. Binalar: pencere, kepenk, giriş, boru ve kat çizgisi.
+- Sokak: geçiş dışında araba, elektrik direği/kablo/tabela; ana cadde ve ara sokak devamında yalnız görsel uzak kütleler. Harita sonsuz değildir; oynanabilir uçlarda görünür yol kapatma bariyerleri ve korunmuş sınır collider'ları vardır.
+- Yeni nesneler alan grupları altında, birim ölçekli kök + Visual + kök collider düzeninde. Uzak dekor collider içermez. GDD obje karşılaştırması ve ekleme/çıkarma talimatı: [Obje listesi ve giydirme](LAYOUT-01-Objects.md).
+- 08_AtmosphereTrial: ExecuteAlways sandbox kontrolü; intensity 0 veya bileşen/grup kapatma ile eski sis/ambient geri gelir, Volume ağırlığı/deneme ışıkları kapanır. Sis başlangıç/bitiş/rengi ve ambient Inspector'da değiştirilebilir. Güneş yönüne dokunulmaz.
+- AtmosphereTrial.asset: düşük doygunluk, hafif kontrast/Bloom/Vignette. URP ana kamerada post-processing açıldı. Mevcut proje pipeline/paket ayarları değiştirilmedi. Bu ilk görsel deneme FX-01/hafta 2 çalışmasına katkıdır; evre profilleri, konfor menüsü, ayna shader'ı ve bütün 2. hafta işleri tamamlanmış sayılmaz.
+- İlk kontrol: mevcut 12 rota kesiti + park/hastane için 5 rota, zemin desteği ve atmosfer kapatma/geri getirme testi. Deneme ışıkları gölgesizdir; FPS/bake/hedef PC testi yok. Genel/ev/sokak/ara sokak renderları Artifacts altında yerel olarak üretilir.
+- PASS: Son Unity üretimi/derlemesi çıkış kodu 0; mevcut 12 + yeni 5 rota kesiti ve atmosfer geri alma kontrolü geçti. 13 hazırlık regresyon testi geçti. Kanıt: Artifacts/BlockoutValidation/layout-exterior.log. Görsel önizlemeler incelendi.
+- TAMAMLANAMADI: Ayrı kopyada otomatik Play denemesi UnityEditor.Search.SearchDatabase ArgumentOutOfRangeException ve tamamlanmayan test nedeniyle başarılı sayılmadı; yalnız test süreci durduruldu. Manuel Play/klavye-fare ve PC build hâlâ yapılmadı. Kanıt: Artifacts/BlockoutValidation/layout-play-smoke.log. Test yardımcısı yalnız ignored doğrulama kopyasındadır, oyun projesine aktarılmadı.
+- 20.10.2026: Kullanıcı son iç/dış layout, Visual ayrımı, HUD kaldırma, atmosfer ve obje belgeleri için commit ve görev branch alanına push onayı verdi. Bu teslim main birleştirmesi içermez.
+
+
+### Yasir için güncel teslim
+- GitHub Desktop: Fetch origin, codex/ege-character-blockout seçimi, Pull origin. Mevcut yerel işi kaydetmeden branch değiştirme.
+- Unity 6000.3.9f1 ile GddBlockout sahnesini aç; üretim/revizyon komutlarını yeniden çalıştırma.
+- Son doğrulama kopyasından sonra sekiz URP ışık veri bileşeni ve iki cephe Visual konum düzenlemesi kaydedilmiş; bu güncel sahne korunarak teslim edildi. Bu son görsel düzenlemelere manuel Play sonucu atfedilmez.
+- Play incelemesi: park/sokak/satıcı/ev ve hastane geçişleri, kontrol yazısının yokluğu, 08_AtmosphereTrial kapat/aç ve intensity 0/0.65 karşılaştırması.
+- Giydirme ve kapsam listesi LAYOUT-01-Objects.md içinde. Test logları ve önizlemeler yerel ignored Artifacts altında; commit kapsamına dahil değil.

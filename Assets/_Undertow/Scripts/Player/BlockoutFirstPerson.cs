@@ -85,10 +85,5 @@ namespace Undertow.Player
 
         private void OnDisable() => SetCapture(false);
 
-        private void OnGUI()
-        {
-            GUI.Box(new Rect(12, 12, 580, 58),
-                "UNDERTOW / GDD BLOCKOUT — EGE\nWASD: hareket | Fare: bakis | Esc: imlec | Tikla: devam | R: baslangic");
-        }
     }
 }

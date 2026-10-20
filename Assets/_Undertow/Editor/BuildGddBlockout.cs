@@ -207,21 +207,27 @@ namespace Undertow.EditorTools
             RenderPreview(new Vector3(0, 65, 0), 28, "GddBlockout-Overview");
             RenderPreview(new Vector3(-21.75f, 20, -11), 4.5f, "GddBlockout-Home");
             RenderPreview(new Vector3(-23, 1.65f, -9.1f), 4.5f, "GddBlockout-Eye", Quaternion.Euler(8, 165, 0), false);
+            RenderPreview(new Vector3(-23, 1.65f, 7), 28, "GddBlockout-Street", Quaternion.Euler(0, 90, 0), false);
+            RenderPreview(new Vector3(8, 1.65f, -5), 28, "GddBlockout-Alley", Quaternion.Euler(0, 180, 0), false);
         }
         private static void RenderPreview(Vector3 position, float size, string filename, Quaternion? rotation = null, bool overhead = true)
         {
             var ceilings = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
-                .Where(r => r.name.StartsWith("Ceiling_") && r.enabled).ToArray();
+                .Where(r => (r.name.StartsWith("Ceiling_") ||
+                    (r.transform.parent != null && r.transform.parent.name.StartsWith("Ceiling_"))) && r.enabled).ToArray();
             if (overhead) foreach (var renderer in ceilings) renderer.enabled = false;
             var go = new GameObject("Temporary_PreviewCamera");
             var camera = go.AddComponent<Camera>();
             camera.transform.SetPositionAndRotation(position, rotation ?? Quaternion.Euler(90, 0, 0));
             camera.orthographic = overhead;
+            UnityEngine.Rendering.Universal.UniversalAdditionalCameraData cameraData =
+                camera.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            cameraData.renderPostProcessing = !overhead;
             camera.fieldOfView = 70;
             camera.nearClipPlane = .05f;
             camera.orthographicSize = size;
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(.12f, .14f, .17f);
+            camera.backgroundColor = RenderSettings.fog ? RenderSettings.fogColor : new Color(.12f, .14f, .17f);
             var target = new RenderTexture(1400, 1200, 24);
             var texture = new Texture2D(1400, 1200, TextureFormat.RGB24, false);
             var old = RenderTexture.active;

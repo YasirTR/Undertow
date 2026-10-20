@@ -19,6 +19,9 @@ namespace Undertow.EditorTools
             var home = GameObject.Find("Undertow_GDD_Blockout/03_Home");
             if (home == null) return;
             Handles.color = Color.cyan;
+            foreach (var label in UnityEngine.Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None))
+                if (!label.GetComponent<Renderer>().enabled)
+                    Handles.Label(label.transform.position, label.text);
             foreach (Transform t in home.transform)
             {
                 if (!(t.name.Contains("_Pose") || t.name.Contains("_ObservePoint") || t.name.EndsWith("_View"))) continue;
