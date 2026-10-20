@@ -105,5 +105,17 @@ InitTestScene*.unity*
 # UI Toolkit auto generated files
 /UIElementsSchema/
 
+# Undertow local test outputs and credentials
+/TestResults/
+/Artifacts/
+.env
+.env.*
+!.env.example
+/IncomingAssets/
+__pycache__/
+*.pyc
+CLAUDE.local.md
+.claude/settings.local.json
+
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*

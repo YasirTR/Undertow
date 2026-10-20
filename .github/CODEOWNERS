@@ -1,0 +1,16 @@
+# Accounts supplied by Ege: @egedemmir and repository owner @YasirTR.
+# GitHub review requests require repository write access.
+# Last matching pattern wins. These rules are not file locks.
+# Route reviews to the OTHER developer. Implementation ownership is in Docs/Team-Ownership.md.
+* @egedemmir @YasirTR
+/Assets/_Undertow/Scripts/Player/ @YasirTR
+/Assets/_Undertow/Scripts/Interaction/ @YasirTR
+/Assets/_Undertow/Scripts/Presentation/ @YasirTR
+/Assets/_Undertow/Scripts/UI/ @YasirTR
+/Assets/_Undertow/Scenes/Sandbox/Ege/ @YasirTR
+/Assets/_Undertow/Scripts/Progression/ @egedemmir
+/Assets/_Undertow/Scripts/NPC/ @egedemmir
+/Assets/_Undertow/Scripts/Mirror/ @egedemmir
+/Assets/_Undertow/Scripts/Endings/ @egedemmir
+/Assets/_Undertow/Scenes/Sandbox/Yasir/ @egedemmir
+# Game scenes, prefabs, core, packages and project settings keep both owners.
