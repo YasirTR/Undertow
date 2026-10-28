@@ -2,6 +2,8 @@
 
 Bu belge mimari sınırları kurar; aşağıdaki adlar henüz C# API değildir. İlk ortak altyapı görevinde Ege/Yasir kesin imzaları birlikte gözden geçirecek. Şimdiden büyük framework, DI paketi veya global event bus kurulmaz.
 
+28.10.2026: Etkileşim prototipinin gerçek API'si ve sabit nesne kimlikleri [INT-01 görev kaydında](Tasks/INT-01.md) tanımlandı. `InteractionTarget.completed(id, action)` ve `InformationArea.entered(id, action)` uygulanmıştır. Aşağıdaki diğer olay adları taslak olarak kalır; progression entegrasyonu henüz yapılmadı.
+
 | Üreten | Bildirdiği bilgi | Dinleyen | Kural |
 |---|---|---|---|
 | Etkileşim | InteractionCompleted: kalıcı nesne kimliği + eylem | Görev akışı | Tek başarılı etkileşime tek bildirim; highlight görev ilerletmez |
