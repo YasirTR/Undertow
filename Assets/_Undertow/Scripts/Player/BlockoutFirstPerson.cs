@@ -10,6 +10,9 @@ namespace Undertow.Player
         [SerializeField] private Transform view;
         [SerializeField, Min(0.1f)] private float walkSpeed = 3.5f;
         [SerializeField, Min(0.01f)] private float mouseSensitivity = 0.12f;
+        [SerializeField, Range(0f, 80f)] private float maxLookDownAngle = 25f;
+        [SerializeField] private Animator characterAnimator;
+        private static readonly int IsWalking = Animator.StringToHash("IsWalking");
         private CharacterController controller;
         private Vector3 spawnPosition;
         private Quaternion spawnRotation;
@@ -21,6 +24,7 @@ namespace Undertow.Player
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
+            if (characterAnimator == null) characterAnimator = GetComponentInChildren<Animator>();
             spawnPosition = transform.position;
             spawnRotation = transform.rotation;
         }
@@ -48,7 +52,7 @@ namespace Undertow.Player
                 // Mouse delta is already displacement this frame; do not multiply by deltaTime.
                 Vector2 delta = mouse.delta.ReadValue() * mouseSensitivity;
                 transform.Rotate(0f, delta.x, 0f);
-                pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);
+                pitch = Mathf.Clamp(pitch - delta.y, -80f, maxLookDownAngle);
                 view.localRotation = Quaternion.Euler(pitch, 0f, 0f);
             }
             Vector2 input = new Vector2(
@@ -60,6 +64,7 @@ namespace Undertow.Player
             verticalSpeed += Physics.gravity.y * Time.deltaTime;
             move.y = verticalSpeed;
             controller.Move(move * Time.deltaTime);
+            if (characterAnimator != null) characterAnimator.SetBool(IsWalking, input.sqrMagnitude > 0.001f && controller.isGrounded);
             if (transform.position.y < -8f) ResetToSpawn();
         }
 
@@ -70,6 +75,7 @@ namespace Undertow.Player
             controller.enabled = true;
             pitch = 0f;
             verticalSpeed = 0f;
+            if (characterAnimator != null) characterAnimator.SetBool(IsWalking, false);
             view.localRotation = Quaternion.identity;
         }
 
