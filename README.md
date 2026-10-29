@@ -7,7 +7,7 @@ PC için, bağımlılık sürecini dört oynanış evresi ve iki final üzerinde
 2. Git LFS kurulu olmalı. Depoda `git lfs install --local`, ardından `git lfs pull` çalıştır.
 3. Unity Hub ile **bu klasörü** aç: Assets, Packages ve ProjectSettings yan yana olmalı.
 4. Editor: **6000.3.9f1**. URP manifest sürümü: **17.3.0**. Sürümleri bireysel olarak değiştirme.
-5. Başlangıçta mevcut sahne `Assets/Scenes/SampleScene.unity`; henüz oyun başlangıç sahnesi değildir.
+5. Menü başlangıç sahnesi `Assets/_Undertow/Scenes/Game/MainMenu.unity`. Oyna, Ege'nin `GddInteractionBlockout` prototipini açar; ESC duraklatır. Build Settings sırası menü, prototip, eski SampleScene şeklindedir. Menü düzenleme ve test bilgileri: [UI-01](Docs/Tasks/UI-01.md).
 6. İlk geliştirme öncesi [AI kurallarını](AGENTS.md) ve [çalışma düzenini](Docs/Collaboration.md) oku.
 
 ## Belgeler

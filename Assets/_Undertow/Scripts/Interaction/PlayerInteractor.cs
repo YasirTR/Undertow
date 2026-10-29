@@ -78,7 +78,7 @@ namespace Undertow.Interaction
         }
         private void LateUpdate()
         {
-            if (!Application.isFocused || Cursor.lockState != CursorLockMode.Locked || Time.timeScale == 0f) { Focus(null); return; }
+            if (Undertow.UI.MenuController.BlocksGameplay || !Application.isFocused || Cursor.lockState != CursorLockMode.Locked || Time.timeScale == 0f) { Focus(null); return; }
             Focus(FindTarget());
             var keyboard = Keyboard.current;
             if (keyboard == null || target == null) return;
@@ -89,7 +89,7 @@ namespace Undertow.Interaction
         private void OnGUI()
         {
             // Temporary functional HUD; no persistent debug/status panel. Replace presentation independently.
-            if (Cursor.lockState != CursorLockMode.Locked || Time.timeScale == 0f) return;
+            if (Undertow.UI.MenuController.BlocksGameplay || Cursor.lockState != CursorLockMode.Locked || Time.timeScale == 0f) return;
             var old = GUI.matrix;
             float scale = Mathf.Max(.5f, Screen.height / 1080f);
             GUI.matrix = Matrix4x4.Scale(Vector3.one * scale);

@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Undertow/Scenes/Game/MainMenu.unity
+    guid: 2b04523c98d6c994b97e31cbcab7364d
+  - enabled: 1
+    path: Assets/_Undertow/Scenes/Sandbox/Ege/GddInteractionBlockout.unity
+    guid: 037d619daaa62da4f81112b0f7a7c113
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

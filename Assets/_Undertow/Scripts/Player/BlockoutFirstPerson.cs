@@ -25,14 +25,15 @@ namespace Undertow.Player
             spawnRotation = transform.rotation;
         }
 
-        private void Start() => SetCapture(true);
+        private void Start() => SetCapture(!Undertow.UI.MenuController.BlocksGameplay);
 
         private void Update()
         {
+            if (Undertow.UI.MenuController.BlocksGameplay || Time.timeScale == 0f) return;
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
             if (keyboard == null || view == null) return;
-            if (keyboard.escapeKey.wasPressedThisFrame) SetCapture(false);
+            if (Undertow.UI.MenuController.Instance == null && keyboard.escapeKey.wasPressedThisFrame) SetCapture(false);
             if (Application.isFocused && mouse != null && mouse.leftButton.wasPressedThisFrame)
                 SetCapture(true);
             if (!Application.isFocused || Cursor.lockState != CursorLockMode.Locked) return;
