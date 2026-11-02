@@ -1,0 +1,27 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+
+namespace Undertow.Endings
+{
+    public sealed class PrototypeEndingScreen : MonoBehaviour
+    {
+        public string title;
+        public string description;
+        public string menuScene = "Assets/_Undertow/Scenes/Game/MainMenu.unity";
+        void Update()
+        {
+            if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame && Application.CanStreamedLevelBeLoaded(menuScene))
+                SceneManager.LoadScene(menuScene);
+        }
+        void OnGUI()
+        {
+            var rect = new Rect(Screen.width * .2f, Screen.height * .35f, Screen.width * .6f, 180f);
+            GUILayout.BeginArea(rect, GUI.skin.box);
+            GUILayout.Label(title);
+            GUILayout.Label(description);
+            GUILayout.Label("Enter: Ana menü");
+            GUILayout.EndArea();
+        }
+    }
+}
