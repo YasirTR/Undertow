@@ -1,13 +1,11 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Undertow.Progression
 {
-    /// <summary>Sandbox state owner. Real consumption can call MarkDrugConsumed.</summary>
+    /// <summary>Owns the current day and whether the player has consumed the drug.</summary>
     public sealed class PrototypeDayProgression : MonoBehaviour
     {
         [SerializeField, Min(1)] private int currentDay = 1;
-        [SerializeField] private bool enableConsumptionTestKey = true;
 
         private bool drugConsumed;
         private bool transitionInProgress;
@@ -15,16 +13,9 @@ namespace Undertow.Progression
         public int CurrentDay => currentDay;
         public bool DrugConsumed => drugConsumed;
 
-        private void Update()
-        {
-            if (enableConsumptionTestKey && !Undertow.UI.MenuController.BlocksGameplay
-                && Time.timeScale > 0f && Keyboard.current?.cKey.wasPressedThisFrame == true)
-                MarkDrugConsumed();
-        }
-
         public void MarkDrugConsumed()
         {
-            if (transitionInProgress) return;
+            if (drugConsumed || transitionInProgress) return;
             drugConsumed = true;
             Debug.Log("Prototip: tüketim kaydedildi; aynayla etkileşilebilir.", this);
         }
@@ -46,13 +37,5 @@ namespace Undertow.Progression
         }
 
         public void CancelDayTransition() => transitionInProgress = false;
-
-        private void OnGUI()
-        {
-            if (!enableConsumptionTestKey || transitionInProgress || Undertow.UI.MenuController.BlocksGameplay) return;
-            GUI.Box(new Rect(12, 12, 520, 32), GUIContent.none);
-            GUI.Label(new Rect(20, 19, 500, 24),
-                $"Gün {currentDay} | Tüketildi: {(drugConsumed ? "evet" : "hayır")} | C: test tüketimi");
-        }
     }
 }

@@ -1030,7 +1030,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 40548978}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ef445040b98790449d644cb44b7c411, type: 3}
   m_Name: 
@@ -1073,12 +1073,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 40548978}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -15, y: 0.1, z: -14}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18.14, y: 0, z: -11.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 524544475}
   - {fileID: 1942377072}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1418,6 +1417,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 0.9, z: 0.7}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &71421403 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3321919801592875672, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
+  m_PrefabInstance: {fileID: 1942377071}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &72577502
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11531,13 +11535,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 524544474}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.616, z: 0.135}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.1271573, y: 0.023981899, z: 0.04916076, w: 0.99037325}
+  m_LocalPosition: {x: -0.03350488, y: 0.08930656, z: 0.088301085}
+  m_LocalScale: {x: 0.55555564, y: 0.5555556, z: 0.5555556}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 881281007}
-  m_Father: {fileID: 40548981}
+  m_Father: {fileID: 71421403}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!81 &524544476
 AudioListener:
@@ -16184,7 +16188,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fc3b30559450d5d4693a728049675e4e, type: 3}
       propertyPath: m_LocalScale.z
-      value: 210.8081
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fc3b30559450d5d4693a728049675e4e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16192,7 +16196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fc3b30559450d5d4693a728049675e4e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.08136889
+      value: 0.214
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fc3b30559450d5d4693a728049675e4e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -28297,8 +28301,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.4, y: 0.6, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9297333, y: 0.4828756, z: 2}
+  m_Center: {x: -0.0065174103, y: -0.05856222, z: 0}
 --- !u!114 &1265839145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42883,7 +42887,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -3321919801592875672, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 524544475}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
 --- !u!4 &1942377072 stripped
@@ -45651,8 +45658,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7035992e840440eba78548172ca04b7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.PrototypeDayProgression
-  currentDay: 1
-  enableConsumptionTestKey: 1
+  currentDay: 2
 --- !u!114 &2100000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45669,7 +45675,7 @@ MonoBehaviour:
   playerRoot: {fileID: 40548981}
   rules:
   - target: {fileID: 1398117630}
-    requiredDay: 1
+    requiredDay: 2
     areaCenter: {fileID: 494046261}
     areaRadius: 4
     requireDrugConsumed: 1

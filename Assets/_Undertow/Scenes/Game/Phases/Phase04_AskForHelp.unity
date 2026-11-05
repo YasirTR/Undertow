@@ -3965,6 +3965,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180763729}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &181704829
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 181704831}
+  - component: {fileID: 181704830}
+  m_Layer: 0
+  m_Name: QTE
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &181704830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181704829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e15c9c460d640c43b801b0383c19b54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Endings.PrototypeQte
+  successScene: Assets/_Undertow/Scenes/Game/EndingHospital.unity
+  failureScene: Assets/_Undertow/Scenes/Game/EndingDeath.unity
+  requiredPresses: 8
+  durationSeconds: 6
+  key: 1
+  beginKey: 101
+  startOnEnable: 1
+--- !u!4 &181704831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181704829}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.5447, y: -0.15, z: 0.64496}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &182578424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45651,8 +45702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7035992e840440eba78548172ca04b7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.PrototypeDayProgression
-  currentDay: 1
-  enableConsumptionTestKey: 1
+  currentDay: 4
 --- !u!114 &2100000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46959,3 +47009,4 @@ SceneRoots:
   - {fileID: 433777819}
   - {fileID: 1338254785}
   - {fileID: 5692926}
+  - {fileID: 181704831}
