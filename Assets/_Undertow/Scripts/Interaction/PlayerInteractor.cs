@@ -10,6 +10,8 @@ namespace Undertow.Interaction
         [Min(.1f)] public float reach = 2.2f;
         [Range(0f,.4f)] public float aimAssistRadius = .18f;
         public LayerMask layers = ~0;
+        public bool onlyInteractionKey;
+        public InteractionTarget lockKeyTarget;
         private InteractionTarget target;
         private Collider targetCollider;
         private string message;
@@ -95,9 +97,9 @@ namespace Undertow.Interaction
             GUI.matrix = Matrix4x4.Scale(Vector3.one * scale);
             float width = Screen.width / scale, height = Screen.height / scale;
             var style = new GUIStyle(GUI.skin.box) { fontSize = 22, wordWrap = true, alignment = TextAnchor.MiddleCenter };
-            GUI.Label(new Rect(width / 2 - 4, height / 2 - 8, 16, 16), "·");
+            if (!onlyInteractionKey) GUI.Label(new Rect(width / 2 - 4, height / 2 - 8, 16, 16), "·");
             DrawObjectKeys(scale);
-            if (Time.unscaledTime < messageUntil && !string.IsNullOrEmpty(message))
+            if (!onlyInteractionKey && Time.unscaledTime < messageUntil && !string.IsNullOrEmpty(message))
                 GUI.Box(new Rect(width / 2 - 380, height - 240, 760, 110), message, style);
             GUI.matrix = old;
         }
@@ -109,18 +111,21 @@ namespace Undertow.Interaction
             if (screen.z <= 0f || screen.x < 0f || screen.x > Screen.width || screen.y < 0f || screen.y > Screen.height) return;
             const float size = 42f, gap = 8f;
             bool showLock = target.CanToggleLock;
+            bool compactLock = onlyInteractionKey && (showLock || (target == lockKeyTarget
+                && target.kind == InteractionKind.Door && !target.IsOpen && !target.IsMoving));
             const float totalWidth = 230f;
-            float totalHeight = showLock ? size * 2 + gap : size;
+            float totalHeight = showLock && !compactLock ? size * 2 + gap : size;
             float x = Mathf.Clamp(screen.x / scale + 24f, 8f, Screen.width / scale - totalWidth - 8f);
             float y = Mathf.Clamp((Screen.height - screen.y) / scale - size / 2f, 8f, Screen.height / scale - totalHeight - 8f);
             bool ready = target.available && !target.IsMoving && !target.locked
                 && (target.requiredContainer == null || target.requiredContainer.IsOpen);
-            DrawKey(new Rect(x,y,size,size), "E", ready);
-            DrawActionLabel(new Rect(x+size+gap,y,totalWidth-size-gap,size), "Etkileşim", ready);
-            if (showLock)
+            if (onlyInteractionKey && (!ready || !view.enabled)) return;
+            DrawKey(new Rect(x,y,size,size), compactLock ? "F" : "E", ready && (!compactLock || showLock));
+            if (!onlyInteractionKey) DrawActionLabel(new Rect(x+size+gap,y,totalWidth-size-gap,size), "Etkileşim", ready);
+            if (showLock && !compactLock)
             {
                 DrawKey(new Rect(x,y+size+gap,size,size), "F", true);
-                DrawActionLabel(new Rect(x+size+gap,y+size+gap,totalWidth-size-gap,size), target.locked ? "Kilidi aç" : "Kilitle", true);
+                if (!onlyInteractionKey) DrawActionLabel(new Rect(x+size+gap,y+size+gap,totalWidth-size-gap,size), target.locked ? "Kilidi aç" : "Kilitle", true);
             }
         }
         private static void DrawActionLabel(Rect rect, string text, bool ready)

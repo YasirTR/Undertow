@@ -11,6 +11,7 @@ namespace Undertow.Presentation
         public PhasePresentation presentation;
         [Range(128,1024)] public int resolution=512;
         public float maxDistance=12f;
+        [Range(0,2)] public float distortionGain=1f;
         [Range(0,31)] public int reflectionOnlyLayer=31;
         Camera reflection;
         RenderTexture texture;
@@ -39,7 +40,7 @@ namespace Undertow.Presentation
         {
             if (reflection == null) return;
             if (!MenuController.BlocksGameplay) clock+=Time.deltaTime;
-            AppliedDistortion=(presentation != null ? presentation.MirrorStrength : 0)*MenuSettings.VisualEffects;
+            AppliedDistortion=(presentation != null ? presentation.MirrorStrength : 0)*MenuSettings.VisualEffects*distortionGain;
             material.SetFloat("_Distortion",AppliedDistortion); material.SetFloat("_EffectTime",clock);
             Vector3 normal=transform.forward, point=transform.position;
             float facing=Vector3.Dot(viewer.transform.position-point,normal);
