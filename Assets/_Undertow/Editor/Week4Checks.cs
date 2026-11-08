@@ -5,6 +5,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using Undertow.Interaction;
 using Undertow.Presentation;
 using Undertow.UI;
@@ -14,6 +16,7 @@ namespace Undertow.EditorTools
     public static class Week4Checks
     {
         static int step,frames;static double deadline;static float frozenTime,baseFov;static Vector3 frozenPosition;
+        static Keyboard testKeyboard;
         static Week4Checks(){EditorApplication.update+=Tick;}
         public static void Start()
         {
@@ -95,6 +98,8 @@ namespace Undertow.EditorTools
                     var noise=UnityEngine.Object.FindFirstObjectByType<CameraNoiseLayer>();Check(Quaternion.Angle(noise.transform.localRotation,Quaternion.identity)<.001f,"Shake still active at zero");
                     Check(Mathf.Abs(Camera.main.fieldOfView-baseFov)<.001f,"FOV breathing did not reset at zero");
                     Check(noise.transform.localPosition.sqrMagnitude<.000001f,"Glitch position did not reset at zero");
+                    p.RuntimeProfile.TryGet<ColorAdjustments>(out var zeroColor);p.RuntimeProfile.TryGet<WhiteBalance>(out var zeroBalance);
+                    Check(zeroColor.hueShift.value==0 && zeroBalance.temperature.value==0 && zeroBalance.tint.value==0,"Color drift did not stop at zero");
                     p.profiles[(int)VisualStage.Search].TryGet<FilmGrain>(out var authored);Check(Mathf.Abs(authored.intensity.value-.24f)<.001f,"Authored profile mutated");
                     Capture("ComfortZero");sandbox.PreviewBlackout();Next();return;
                 }
@@ -103,12 +108,52 @@ namespace Undertow.EditorTools
                     if(sandbox.BlackoutRunning)return;
                     Check(sandbox.fade.alpha==0,"Blackout did not finish");
                     Check(UnityEngine.Object.FindFirstObjectByType<Undertow.Player.BlockoutFirstPerson>().enabled,"Player did not resume after blackout");
-                    Debug.Log("WEEK4_PLAY_PASS: six profiles, mirror shader/RT, comfort zero, dust pickup/reset, drawer physics/reset/pause, blackout recovery.");Finish(null);
+                    MenuSettings.Set("VisualEffects",1);
+                    p.RuntimeProfile.TryGet<ColorAdjustments>(out var beforeStage);Color before=beforeStage.colorFilter.value;
+                    p.SetStage(VisualStage.FirstUse);Check(beforeStage.colorFilter.value==before,"Stage switch snapped colors");
+                    p.TickPresentation(.02f);Check(Vector4.Distance(beforeStage.colorFilter.value,before)<.08f,"Color transition is abrupt");
+                    p.TickPresentation(5);Capture("ColorDrift_A");Color a=beforeStage.colorFilter.value;
+                    p.TickPresentation(4);Capture("ColorDrift_B");Check(Vector4.Distance(beforeStage.colorFilter.value,a)>.005f,"Palette did not evolve over time");
+                    menu.Pause();Color paused=beforeStage.colorFilter.value;p.TickPresentation(5);Check(beforeStage.colorFilter.value==paused,"Palette advanced during pause");menu.Resume();
+                    p.SetStage(VisualStage.Normal);p.TickPresentation(100);p.RuntimeProfile.TryGet<WhiteBalance>(out var balance);
+                    Check(Mathf.Abs(beforeStage.hueShift.value)<.001f && Mathf.Abs(balance.tint.value)<.001f,"Normal stage retained color drift");
+                    Next();return;
+                }
+                if(step==12)
+                {
+                    Check(!FinishYasirDressing.CanEditActiveScene() && !YasirDressingChecks.CanStart(),"Editor tools enabled during Play");
+                    int count=UnityEngine.Object.FindObjectsByType<Transform>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Length;
+                    FinishYasirDressing.FinalAlign();FinishYasirDressing.Polish();FinishYasirDressing.Complete();FinishYasirDressing.ReportAndRender();YasirDressingChecks.Start();
+                    Check(count==UnityEngine.Object.FindObjectsByType<Transform>(UnityEngine.FindObjectsInactive.Include,UnityEngine.FindObjectsSortMode.None).Length,"Editor tool changed runtime scene");
+                    foreach(var type in new[]{typeof(FinishYasirDressing),typeof(YasirDressingChecks)})
+                        foreach(var method in type.GetMethods(System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic))
+                            foreach(MenuItem item in method.GetCustomAttributes(typeof(MenuItem),false))
+                                Check(!System.Text.RegularExpressions.Regex.IsMatch(item.menuItem,@"\s[_%#&]*F\d+$"),"Conflicting function-key menu shortcut: "+item.menuItem);
+                    testKeyboard=InputSystem.AddDevice<Keyboard>();
+                    for(int i=0;i<6;i++){Press(sandbox,(Key)((int)Key.F1+i));Check(p.Stage==(VisualStage)i,"Function key failed: F"+(i+1));}
+                    Press(sandbox,Key.F8);Check(p.Stage==VisualStage.Hospital,"Unused F8 changed stage");
+                    Press(sandbox,Key.F9);Check(spills.All(s=>!s.HasSpilled),"F9 reset failed");
+                    bool help=sandbox.showHelp;Press(sandbox,Key.F10);Check(sandbox.showHelp!=help,"F10 failed");Press(sandbox,Key.F10);
+                    Press(sandbox,Key.F11);Check(menu.CurrentPage==MenuController.Page.Display,"F11 settings failed");
+                    var pausedStage=p.Stage;Press(sandbox,Key.F4);Check(p.Stage==pausedStage,"Phase changed while in settings");menu.Resume();
+                    Press(sandbox,Key.F7);Check(sandbox.BlackoutRunning,"F7 blackout failed");Next();return;
+                }
+                if(step==13)
+                {
+                    if(sandbox.BlackoutRunning)return;
+                    Check(sandbox.fade.alpha==0,"Keyboard-triggered blackout failed to finish");
+                    Debug.Log("WEEK4_PLAY_PASS: profiles, mirror, physics, colors and real Input System F1-F11 dispatch; editor shortcut conflicts and Play guards checked.");Finish(null);
                 }
             }
             catch(Exception e){Finish(e);}
         }
         static void Next(){step++;frames=0;Debug.Log("WEEK4_STEP "+step);}
+        static void Press(Week4Sandbox sandbox,Key key)
+        {
+            InputSystem.QueueStateEvent(testKeyboard,new KeyboardState(key));InputSystem.Update();
+            sandbox.SendMessage("Update");
+            InputSystem.QueueStateEvent(testKeyboard,new KeyboardState());InputSystem.Update();
+        }
         static void Capture(string name)
         {
             if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
@@ -126,6 +171,7 @@ namespace Undertow.EditorTools
         static void Finish(Exception e)
         {
             SessionState.SetBool("Week4Checks",false);
+            if(testKeyboard!=null){InputSystem.RemoveDevice(testKeyboard);testKeyboard=null;}
             if(SessionState.GetBool("Week4SavedPrefExists",false))PlayerPrefs.SetFloat(MenuSettings.Prefix+"VisualEffects",SessionState.GetFloat("Week4SavedPref",1));else PlayerPrefs.DeleteKey(MenuSettings.Prefix+"VisualEffects");
             PlayerPrefs.Save();if(e!=null)Debug.LogException(e);EditorApplication.Exit(e==null?0:1);
         }

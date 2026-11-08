@@ -17,6 +17,8 @@ namespace Undertow.Presentation
         [Range(0, 1)] public float breathingPhase;
         public bool externalBreathingClock;
         [Range(0,2)] public float glitchIntensity = 1f;
+        [Range(0,1)] public float colorDriftIntensity = .85f;
+        [Range(.05f,1)] public float colorDriftSpeed = .3f;
         public VisualStage Stage { get; private set; }
         public float ShakeStrength => Stage == VisualStage.Search ? .85f : Stage == VisualStage.Collapse ? .65f : Stage == VisualStage.Withdrawal ? .15f : 0;
         public float GlitchStrength => (Stage == VisualStage.Search ? 1f : Stage == VisualStage.Collapse ? .85f : Stage == VisualStage.Withdrawal ? .25f : 0) * glitchIntensity;
@@ -24,7 +26,8 @@ namespace Undertow.Presentation
         public float GlitchPulse => Mathf.Pow(Mathf.Max(0, Mathf.Sin(pulseTime * 1.9f + Mathf.Sin(pulseTime * .67f))), 12);
         public float MirrorStrength => Stage == VisualStage.Normal || Stage == VisualStage.Hospital ? 0 : Stage == VisualStage.FirstUse ? .12f : Stage == VisualStage.Withdrawal ? .3f : .65f;
         VolumeProfile runtime;
-        float pulseTime;
+        float pulseTime, transitionElapsed;
+        bool stageInitialized;
         ColorAdjustments color;
         Bloom bloom;
         FilmGrain grain;
@@ -32,6 +35,8 @@ namespace Undertow.Presentation
         ChromaticAberration chromatic;
         LensDistortion lens;
         DepthOfField depth;
+        WhiteBalance whiteBalance;
+        SplitToning splitToning;
         public VolumeProfile RuntimeProfile => runtime;
 
         void Awake()
@@ -41,16 +46,22 @@ namespace Undertow.Presentation
             grain = runtime.Add<FilmGrain>(true); vignette = runtime.Add<Vignette>(true);
             chromatic = runtime.Add<ChromaticAberration>(true); lens = runtime.Add<LensDistortion>(true);
             depth = runtime.Add<DepthOfField>(true);
+            whiteBalance = runtime.Add<WhiteBalance>(true); splitToning = runtime.Add<SplitToning>(true);
             targetVolume.profile = runtime;
             SetStage(initialStage); Evaluate(100f);
         }
-        public void SetStage(VisualStage stage) { Stage = stage; }
-        void Update()
+        public void SetStage(VisualStage stage)
+        {
+            if(stageInitialized && Stage==stage)return;
+            Stage = stage; transitionElapsed=0; stageInitialized=true;
+        }
+        void Update() => TickPresentation(Time.deltaTime);
+        public void TickPresentation(float delta)
         {
             if (MenuController.BlocksGameplay || Time.timeScale == 0) return;
-            pulseTime += Time.deltaTime;
+            pulseTime += Mathf.Max(0,delta);
             if (!externalBreathingClock) breathingPhase = (pulseTime * .22f) % 1f;
-            Evaluate(Time.deltaTime);
+            Evaluate(delta);
         }
         public void Evaluate(float delta)
         {
@@ -60,13 +71,47 @@ namespace Undertow.Presentation
             float comfort = MenuSettings.VisualEffects;
             float glitch = GlitchStrength * comfort;
             float burst = GlitchPulse;
+            transitionElapsed += Mathf.Max(0,delta);
+            float colorGain = colorDriftIntensity * comfort;
+            float wave=.5f+.5f*Mathf.Sin(pulseTime*colorDriftSpeed);
+            float changing=Mathf.Sin(Mathf.Clamp01(transitionElapsed/Mathf.Max(.1f,transitionSeconds))*Mathf.PI);
+            Color tintA=Color.white,tintB=Color.white,shadow=Color.gray,highlight=Color.gray;
+            float hue=0,temperature=0,whiteTint=0,saturationDrift=0;
+            switch(Stage)
+            {
+                case VisualStage.FirstUse:
+                    tintA=new Color(1,.67f,.85f);tintB=new Color(.76f,.66f,1);
+                    shadow=new Color(.35f,.48f,.62f);highlight=new Color(.68f,.40f,.59f);
+                    hue=Mathf.Lerp(-14,14,wave);temperature=-8;whiteTint=18;saturationDrift=8*wave;break;
+                case VisualStage.Withdrawal:
+                    tintA=new Color(.70f,.88f,1);tintB=new Color(.77f,.94f,.85f);
+                    shadow=new Color(.36f,.48f,.57f);highlight=new Color(.52f,.56f,.49f);
+                    hue=-5*wave;temperature=-18;whiteTint=-6;break;
+                case VisualStage.Search:
+                    wave=Mathf.Clamp01(wave*.65f+burst*.35f);
+                    tintA=new Color(.65f,.91f,.88f);tintB=new Color(.92f,.62f,.85f);
+                    shadow=new Color(.31f,.52f,.50f);highlight=new Color(.62f,.36f,.52f);
+                    hue=Mathf.Lerp(-18,24,wave);temperature=Mathf.Lerp(-20,5,wave);whiteTint=burst*20;saturationDrift=-10*wave;break;
+                case VisualStage.Collapse:
+                    tintA=new Color(.70f,.75f,.91f);tintB=new Color(.84f,.64f,.72f);
+                    shadow=new Color(.41f,.35f,.49f);highlight=new Color(.57f,.48f,.42f);
+                    hue=-8+16*wave;temperature=-14;whiteTint=8;saturationDrift=-8;break;
+                case VisualStage.Hospital:
+                    tintA=tintB=new Color(.90f,.96f,1);temperature=-7;break;
+            }
             if (source.TryGet<ColorAdjustments>(out var c))
             {
                 color.postExposure.value = Mathf.Lerp(color.postExposure.value, c.postExposure.value, t);
-                color.saturation.value = Mathf.Lerp(color.saturation.value, c.saturation.value, t);
+                color.saturation.value = Mathf.Lerp(color.saturation.value, c.saturation.value + saturationDrift*colorGain, t);
                 color.contrast.value = Mathf.Lerp(color.contrast.value, c.contrast.value, t);
-                color.colorFilter.value = Color.Lerp(color.colorFilter.value, c.colorFilter.value, t);
+                Color palette=Color.Lerp(tintA,tintB,wave);
+                color.colorFilter.value = Color.Lerp(color.colorFilter.value, c.colorFilter.value*Color.Lerp(Color.white,palette,colorGain), t);
+                color.hueShift.value=Mathf.Lerp(color.hueShift.value,hue*colorGain,t);
             }
+            whiteBalance.temperature.value=Mathf.Lerp(whiteBalance.temperature.value,temperature*colorGain,t);
+            whiteBalance.tint.value=Mathf.Lerp(whiteBalance.tint.value,(whiteTint+changing*10)*colorGain,t);
+            splitToning.shadows.value=Color.Lerp(splitToning.shadows.value,Color.Lerp(Color.gray,shadow,colorGain),t);
+            splitToning.highlights.value=Color.Lerp(splitToning.highlights.value,Color.Lerp(Color.gray,highlight,colorGain),t);
             if (source.TryGet<Bloom>(out var b))
             {
                 bloom.intensity.value = Mathf.Lerp(bloom.intensity.value, b.intensity.value, t);
@@ -93,7 +138,13 @@ namespace Undertow.Presentation
                 depth.active = d.active && comfort > .01f;
             }
             // The zero setting removes disruptive effects immediately, including during a transition.
-            if (comfort <= .001f) { grain.intensity.value = 0; vignette.intensity.value = 0; chromatic.intensity.value = 0; lens.intensity.value = 0; depth.active = false; }
+            if (comfort <= .001f)
+            {
+                grain.intensity.value = 0; vignette.intensity.value = 0; chromatic.intensity.value = 0; lens.intensity.value = 0; depth.active = false;
+                color.hueShift.value=0;whiteBalance.temperature.value=0;whiteBalance.tint.value=0;
+                splitToning.shadows.value=Color.gray;splitToning.highlights.value=Color.gray;
+                if(source.TryGet<ColorAdjustments>(out var baseline)){color.colorFilter.value=baseline.colorFilter.value;color.saturation.value=baseline.saturation.value;}
+            }
         }
         void OnDestroy()
         {

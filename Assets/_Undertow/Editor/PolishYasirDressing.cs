@@ -6,8 +6,15 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 namespace Undertow.EditorTools {
 public static partial class FinishYasirDressing {
- [MenuItem("Undertow/Models/Finalize Yasir visual alignment _F4")]
+ [MenuItem("Undertow/Models/Finalize Yasir visual alignment", true)]
+ [MenuItem("Undertow/Models/Polish Yasir dressing", true)]
+ [MenuItem("Undertow/Models/Complete Yasir dressing", true)]
+ [MenuItem("Undertow/Models/Verify and preview Yasir", true)]
+ public static bool CanEditActiveScene() => !EditorApplication.isPlayingOrWillChangePlaymode
+  && UnityEngine.SceneManagement.SceneManager.GetActiveScene().path==ScenePath;
+ [MenuItem("Undertow/Models/Finalize Yasir visual alignment")]
  public static void FinalAlign(){
+  if(!CanEditActiveScene())return;
   all=Objects();paths=Directory.GetFiles("Assets/_Undertow/Models","*.fbx",SearchOption.AllDirectories).Select(p=>p.Replace('\\','/')).ToArray();
   var root=Find("Mother_Seated_Blockout");var model=root.transform.Find("anne");model.localPosition=Vector3.zero;var hip=model.GetComponentsInChildren<Transform>(true).First(t=>t.name.EndsWith(":Hips"));model.position+=root.transform.position+Vector3.up*.52f-hip.position;
   var foot=model.GetComponentsInChildren<Transform>(true).First(t=>t.name.EndsWith(":LeftFoot"));model.position+=Vector3.up*(.06f-foot.position.y);
@@ -18,9 +25,10 @@ public static partial class FinishYasirDressing {
   EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());ReportAndRender();Debug.Log("YASIR_ALIGNMENT_PASS");
  } static Material Surface(string name,string texture,Color color,Vector2 tiling){string p=Folder+"/MAT_Surface_"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(p);if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(m,p);}m.SetColor("_BaseColor",color);m.SetFloat("_Smoothness",.15f);if(texture!=null)m.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(texture));m.SetTextureScale("_BaseMap",tiling);EditorUtility.SetDirty(m);return m;}
  static void Paint(GameObject o,Material mat){var v=o.transform.Find("Visual");if(v){var r=v.GetComponent<Renderer>();if(r)r.sharedMaterial=mat;}}
- [MenuItem("Undertow/Models/Polish Yasir dressing _F5")]
+ [MenuItem("Undertow/Models/Polish Yasir dressing")]
  public static void Polish(){
-  var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.path!=ScenePath||EditorApplication.isPlaying)throw new Exception("Edit target scene first");
+  if(!CanEditActiveScene())return;
+  var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
   all=Objects();paths=Directory.GetFiles("Assets/_Undertow/Models","*.fbx",SearchOption.AllDirectories).Select(p=>p.Replace('\\','/')).ToArray();Decor=Find("Yasir_Dressing_Decor").transform;
   var desk=Find("Dressed_StudyDesk");var b=BoundsOf(desk);desk.transform.localScale=Vector3.Scale(desk.transform.localScale,new Vector3(1,1,.75f/b.size.y)); // imported model local Z is world height
   b=BoundsOf(desk);desk.transform.position+=Vector3.up*(-b.min.y);

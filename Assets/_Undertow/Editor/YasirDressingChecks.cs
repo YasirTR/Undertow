@@ -8,8 +8,10 @@ namespace Undertow.EditorTools {
 [InitializeOnLoad] public static class YasirDressingChecks {
  static int frames;
  static YasirDressingChecks(){EditorApplication.update+=Tick;}
- [MenuItem("Undertow/Models/Test dressed interactions _F7")]
- public static void Start(){if(EditorApplication.isPlaying)throw new Exception("Stop Play first");SessionState.SetBool("YasirDressingCheck",true);frames=0;EditorApplication.EnterPlaymode();}
+ [MenuItem("Undertow/Models/Test dressed interactions", true)]
+ public static bool CanStart() => FinishYasirDressing.CanEditActiveScene();
+ [MenuItem("Undertow/Models/Test dressed interactions")]
+ public static void Start(){if(!CanStart())return;SessionState.SetBool("YasirDressingCheck",true);frames=0;EditorApplication.EnterPlaymode();}
  static void Require(bool condition,string text){if(!condition)throw new Exception(text);}
  static void Tick(){if(!SessionState.GetBool("YasirDressingCheck",false)||!EditorApplication.isPlaying||++frames<40)return;SessionState.SetBool("YasirDressingCheck",false);
   try {

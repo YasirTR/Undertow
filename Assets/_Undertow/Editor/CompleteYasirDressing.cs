@@ -45,9 +45,10 @@ public static partial class FinishYasirDressing {
  }
  static GameObject Replace(string target,string key,Vector3 size,float yaw=0) {var o=Find(target);var b=VisualBounds(o);Hide(o);return Model(key,o.transform,"Dressed_"+target,new Vector3(b.center.x,b.min.y,b.center.z),size,yaw);}
  static void Add(string name,string key,Vector3 pos,Vector3 size,float yaw=0) {Model(key,Decor,"Dressed_"+name,pos,size,yaw);}
- [MenuItem("Undertow/Models/Complete Yasir dressing _F8")]
+ [MenuItem("Undertow/Models/Complete Yasir dressing")]
  public static void Complete() {
-  var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.path!=ScenePath || EditorApplication.isPlaying)throw new Exception("Open Yasir Giydiirme in Edit Mode.");
+  if(!CanEditActiveScene())return;
+  var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
   Directory.CreateDirectory("Artifacts/YasirDressingBackup");EditorSceneManager.SaveScene(scene,"Artifacts/YasirDressingBackup/BeforeComplete-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".unity",true);
   all=Objects();paths=Directory.GetFiles("Assets/_Undertow/Models","*.fbx",SearchOption.AllDirectories).Select(p=>p.Replace('\\','/')).ToArray();
   Decor=all.FirstOrDefault(o=>o.name=="Yasir_Dressing_Decor")?.transform;if(!Decor)Decor=new GameObject("Yasir_Dressing_Decor").transform;
@@ -140,8 +141,9 @@ public static partial class FinishYasirDressing {
   foreach(var t in root.GetComponentsInChildren<Transform>(true))if(t.name=="Visual" && !t.IsChildOf(model))t.gameObject.SetActive(false);
   foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>()){r.updateWhenOffscreen=true;r.sharedMaterials=Enumerable.Repeat(MaterialFor(PathFor("Anne Model/anne.fbx")),r.sharedMaterials.Length).ToArray();}
  }
- [MenuItem("Undertow/Models/Verify and preview Yasir _F6")]
+ [MenuItem("Undertow/Models/Verify and preview Yasir")]
  public static void ReportAndRender(){
+  if(!CanEditActiveScene())return;
   all=Objects();var lines=new List<string>();var targets=all.Select(o=>o.GetComponent<InteractionTarget>()).Where(x=>x).ToArray();
   if(targets.Select(t=>t.stableId).Distinct().Count()!=targets.Length)throw new Exception("Duplicate interaction ID");
   foreach(var t in targets)lines.Add(t.stableId+" moving="+(t.movingPart?t.movingPart.name:"none"));
