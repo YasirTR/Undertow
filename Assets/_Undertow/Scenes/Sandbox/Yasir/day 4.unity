@@ -23823,15 +23823,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 23b1e5be06d203b4e9edfc82ab792da0, type: 2}
   - {fileID: 11400000, guid: d08fb46768a55df49836d5bc09de7cf7, type: 2}
   - {fileID: 11400000, guid: c0d35e427bb432d408ee373dac490295, type: 2}
-  - {fileID: 11400000, guid: d8a81b5c52c3a5e479250f6b8f7754c3, type: 2}
+  - {fileID: 11400000, guid: 6cdcbd98e6e278a4b84bf788165faa40, type: 2}
   - {fileID: 11400000, guid: eb4d148eda3670e4182d029fa914c2d7, type: 2}
   initialStage: 4
   transitionSeconds: 1.5
   breathingPhase: 0
   externalBreathingClock: 0
-  glitchIntensity: 0.7
-  colorDriftIntensity: 0.08
-  colorDriftSpeed: 0.3
+  glitchIntensity: 0.55
+  colorDriftIntensity: 1
+  colorDriftSpeed: 0.95
 --- !u!4 &888040430
 Transform:
   m_ObjectHideFlags: 0
@@ -32101,12 +32101,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1226518863}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.012424656, y: -0.6586349, z: -0.010877992, w: 0.7522814}
-  m_LocalPosition: {x: -19.1, y: 0.5, z: -10.7}
+  m_LocalRotation: {x: -0.012424657, y: -0.6586349, z: -0.010877993, w: 0.7522814}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1969583783}
+  m_Father: {fileID: 2049765684}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1226886614
 GameObject:
@@ -35448,57 +35448,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1331515298}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1338254783
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1338254785}
-  - component: {fileID: 1338254784}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1338254784
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338254783}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e15c9c460d640c43b801b0383c19b54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Endings.PrototypeQte
-  successScene: Assets/_Undertow/Scenes/Game/EndingHospital.unity
-  failureScene: Assets/_Undertow/Scenes/Game/EndingDeath.unity
-  requiredPresses: 8
-  durationSeconds: 6
-  key: 1
-  beginKey: 101
-  startOnEnable: 0
---- !u!4 &1338254785
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338254783}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -53.81537, y: -0.00001, z: -2.78596}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1339402715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51936,7 +51885,7 @@ MonoBehaviour:
   progressFill: {fileID: 269511186}
   keyText: {fileID: 1715850522}
   key: 1
-  requiredPresses: 8
+  requiredPresses: 30
   durationSeconds: 6
   successScene: Assets/_Undertow/Scenes/Sandbox/Yasir/day 4 - Hospital.unity
   failureScene: Assets/_Undertow/Scenes/Sandbox/Yasir/day 4 - EmptyChair.unity
@@ -51953,11 +51902,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1226518867}
   - {fileID: 1514707190}
   - {fileID: 1902539963}
   - {fileID: 1817654768}
   - {fileID: 876094894}
+  - {fileID: 2049765684}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1971911651
@@ -53624,6 +53573,57 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 2.7, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2049765683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2049765684}
+  - component: {fileID: 2049765685}
+  m_Layer: 0
+  m_Name: DayFour_CameraEffectsPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2049765684
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2049765683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.1, y: 0.5, z: -10.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1226518867}
+  m_Father: {fileID: 1969583783}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2049765685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2049765683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80087e3839130a742bd15bfd01c17d92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.CameraNoiseLayer
+  presentation: {fileID: 888040429}
+  maxDegrees: 0.95
+  maxDisplacement: 0.008
+  frequency: 2
+  rollDegrees: 1.7
+  fovBreathing: 2.5
 --- !u!1 &2050742021
 GameObject:
   m_ObjectHideFlags: 0
@@ -54638,6 +54638,7 @@ MonoBehaviour:
     requireDrugConsumed: 1
     triggerOnce: 1
     advanceDayWithFade: 1
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54648,6 +54649,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54658,6 +54660,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 0
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54668,6 +54671,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54678,6 +54682,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54688,6 +54693,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54698,6 +54704,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -54708,6 +54715,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -56023,7 +56031,6 @@ SceneRoots:
   - {fileID: 1640369684}
   - {fileID: 653347702}
   - {fileID: 433777819}
-  - {fileID: 1338254785}
   - {fileID: 1860949425}
   - {fileID: 888040430}
   - {fileID: 1236996038}

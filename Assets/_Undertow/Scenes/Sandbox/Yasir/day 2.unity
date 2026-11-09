@@ -13680,11 +13680,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.CameraNoiseLayer
   presentation: {fileID: 888040429}
-  maxDegrees: 0.65
-  maxDisplacement: 0.006
-  frequency: 1.8
-  rollDegrees: 1.8
-  fovBreathing: 2.8
+  maxDegrees: 0.25
+  maxDisplacement: 0.002
+  frequency: 1.5
+  rollDegrees: 0.5
+  fovBreathing: 0.8
 --- !u!1 &536213791
 GameObject:
   m_ObjectHideFlags: 0
@@ -23538,7 +23538,7 @@ MonoBehaviour:
   profiles:
   - {fileID: 11400000, guid: 1e064e5c2b46c4045a55ab609045e552, type: 2}
   - {fileID: 11400000, guid: 23b1e5be06d203b4e9edfc82ab792da0, type: 2}
-  - {fileID: 11400000, guid: d08fb46768a55df49836d5bc09de7cf7, type: 2}
+  - {fileID: 11400000, guid: 8cbf8da514563ad4484840fd73da6edb, type: 2}
   - {fileID: 11400000, guid: c0d35e427bb432d408ee373dac490295, type: 2}
   - {fileID: 11400000, guid: d8a81b5c52c3a5e479250f6b8f7754c3, type: 2}
   - {fileID: 11400000, guid: eb4d148eda3670e4182d029fa914c2d7, type: 2}
@@ -23546,9 +23546,9 @@ MonoBehaviour:
   transitionSeconds: 1.5
   breathingPhase: 0
   externalBreathingClock: 0
-  glitchIntensity: 1
-  colorDriftIntensity: 0.85
-  colorDriftSpeed: 0.3
+  glitchIntensity: 0.55
+  colorDriftIntensity: 0.8
+  colorDriftSpeed: 0.75
 --- !u!4 &888040430
 Transform:
   m_ObjectHideFlags: 0
