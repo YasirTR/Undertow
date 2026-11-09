@@ -38,6 +38,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Undertow/Scenes/Sandbox/Yasir/day 4 - EmptyChair.unity
     guid: 39252e7719e1bc64cad2f129de1d9ce8
+  - enabled: 1
+    path: Assets/_Undertow/Scenes/Sandbox/Yasir/day 1.unity
+    guid: 2f653958edc7521468dd4fdedc92611a
+  - enabled: 1
+    path: Assets/_Undertow/Scenes/Sandbox/Yasir/day 2.unity
+    guid: 672ce4e1413f7134f9b1981a1d51ace5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

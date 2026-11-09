@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Undertow.Interaction;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Undertow.Progression
@@ -21,6 +22,8 @@ namespace Undertow.Progression
             public bool requireDrugConsumed;
             public bool triggerOnce = true;
             public bool advanceDayWithFade;
+            [Tooltip("Optional enabled scene path loaded at full black. Empty keeps the same-scene prototype day advance.")]
+            public string nextScenePath;
             public UnityEvent onTriggered = new UnityEvent();
 
             [NonSerialized] public bool triggered;
@@ -76,21 +79,34 @@ namespace Undertow.Progression
             {
                 if (rule?.target == null || rule.target.stableId != stableId || !ConditionsMet(rule)) continue;
                 if (rule.advanceDayWithFade && action != "Used") continue;
+                if (rule.advanceDayWithFade && !string.IsNullOrEmpty(rule.nextScenePath)
+                    && !Application.CanStreamedLevelBeLoaded(rule.nextScenePath))
+                {
+                    Debug.LogError("Next day scene is not enabled in Build Settings: " + rule.nextScenePath, this);
+                    continue;
+                }
                 if (rule.advanceDayWithFade && !progression.TryBeginDayTransition()) continue;
 
                 rule.triggered = true;
                 rule.onTriggered?.Invoke();
                 Debug.Log($"Koşullu etkileşim: {stableId}/{action}, gün {progression.CurrentDay}.", this);
-                if (rule.advanceDayWithFade) transition = StartCoroutine(AdvanceWithFade());
+                if (rule.advanceDayWithFade) transition = StartCoroutine(AdvanceWithFade(rule));
                 RefreshAvailability();
             }
         }
 
-        private IEnumerator AdvanceWithFade()
+        private IEnumerator AdvanceWithFade(Rule rule)
         {
             EnsureFadeCanvas();
             yield return FadeTo(1f);
             if (blackScreenDuration > 0f) yield return new WaitForSecondsRealtime(blackScreenDuration);
+            // A pause during the black hold must not load the next day behind the pause menu.
+            while (Undertow.UI.MenuController.BlocksGameplay) yield return null;
+            if (!string.IsNullOrEmpty(rule.nextScenePath))
+            {
+                yield return SceneManager.LoadSceneAsync(rule.nextScenePath, LoadSceneMode.Single);
+                yield break;
+            }
             progression.CompleteDayTransition();
             RefreshAvailability();
             yield return FadeTo(0f);
