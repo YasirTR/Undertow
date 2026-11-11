@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Undertow.Player
@@ -33,14 +33,14 @@ namespace Undertow.Player
 
         private void Update()
         {
-            if (Undertow.UI.MenuController.BlocksGameplay || Time.timeScale == 0f) return;
+            if (Undertow.UI.MenuController.BlocksGameplay || Time.timeScale == 0f) { SetWalking(false); return; }
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
-            if (keyboard == null || view == null) return;
+            if (keyboard == null || view == null) { SetWalking(false); return; }
             if (Undertow.UI.MenuController.Instance == null && keyboard.escapeKey.wasPressedThisFrame) SetCapture(false);
             if (Application.isFocused && mouse != null && mouse.leftButton.wasPressedThisFrame)
                 SetCapture(true);
-            if (!Application.isFocused || Cursor.lockState != CursorLockMode.Locked) return;
+            if (!Application.isFocused || Cursor.lockState != CursorLockMode.Locked) { SetWalking(false); return; }
             if (keyboard.rKey.wasPressedThisFrame)
             {
                 ResetToSpawn();
@@ -63,8 +63,10 @@ namespace Undertow.Player
             if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
             verticalSpeed += Physics.gravity.y * Time.deltaTime;
             move.y = verticalSpeed;
+            Vector3 beforeMove = transform.position;
             controller.Move(move * Time.deltaTime);
-            if (characterAnimator != null) characterAnimator.SetBool(IsWalking, input.sqrMagnitude > 0.001f && controller.isGrounded);
+            Vector3 actualMove = transform.position - beforeMove; actualMove.y = 0;
+            SetWalking(controller.isGrounded && actualMove.sqrMagnitude > .000001f);
             if (transform.position.y < -8f) ResetToSpawn();
         }
 
@@ -87,10 +89,15 @@ namespace Undertow.Player
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused) SetCapture(false);
+            if (!focused) { SetWalking(false); SetCapture(false); }
         }
 
-        private void OnDisable() => SetCapture(false);
+        private void SetWalking(bool walking)
+        {
+            if (characterAnimator != null && characterAnimator.runtimeAnimatorController != null) characterAnimator.SetBool(IsWalking, walking);
+        }
+
+        private void OnDisable() { SetWalking(false); SetCapture(false); }
 
     }
 }

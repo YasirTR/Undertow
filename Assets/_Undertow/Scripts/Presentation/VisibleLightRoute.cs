@@ -12,6 +12,7 @@ namespace Undertow.Presentation
         public Material material;
         [Min(.1f)] public float width = 1.1f;
         [Min(.05f)] public float height = .5f;
+        public bool crispGroundLine;
         private Mesh generatedMesh;
 
         private void OnEnable() => Rebuild();
@@ -53,11 +54,11 @@ namespace Undertow.Presentation
             var uv = new List<Vector2>();
             var colors = new List<Color>();
             var triangles = new List<int>();
-            for (int layer = 0; layer < 24; layer++)
+            for (int layer = 0; layer < (crispGroundLine ? 1 : 24); layer++)
             {
                 float h = layer / 23f;
                 float halfWidth = width * .5f * Mathf.Sqrt(1f - h * .9f);
-                float alpha = layer == 0 ? .32f : .025f * (1f - h) * (1f - h);
+                float alpha = crispGroundLine ? 1f : layer == 0 ? .32f : .025f * (1f - h) * (1f - h);
                 float distance = 0;
                 int offset = vertices.Count;
                 for (int i = 0; i < path.Count; i++)
