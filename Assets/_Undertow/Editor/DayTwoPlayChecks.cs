@@ -51,7 +51,7 @@ namespace Undertow.EditorTools
             EditorSceneManager.SaveScene(scene);
             SessionState.SetBool(Key,true); SessionState.SetBool(Key+"Finished",false);
             SessionState.SetBool(Key+"Background",Application.runInBackground); Application.runInBackground=true;
-            File.WriteAllText("Artifacts/DayTwoPlayChecks.txt","RUNNING: player-controlled exit and black fade before loading Yasir/day 3.");
+            File.WriteAllText("Artifacts/DayTwoPlayChecks.txt","RUNNING: player-controlled exit and black fade before loading the Day 2 street scene.");
             EditorApplication.EnterPlaymode();
         }
         private static void OnSceneLoaded(Scene scene,LoadSceneMode mode)
@@ -89,8 +89,8 @@ namespace Undertow.EditorTools
                     Require(finished==1 && loadCount==1,"Day end or scene load occurred more than once.");
                     Require(fadeAtFinish>=.999f,"Next scene loaded before the fade reached full black.");
                     Require(controlsAtFinish,"The camera shot disabled player movement before loading.");
-                    File.WriteAllText("Artifacts/DayTwoPlayChecks.txt","PASS: E-only HUD; light/objective gates; one pickup/dust trace; INSIDE camera with player controls; waits for manual exit; door closes; full-black fade; one day-finished event; Yasir/day 3 loaded once. Frames="+Time.frameCount);
-                    Debug.Log("UNDERTOW_DAY_TWO_TO_DAY_THREE_PLAY_CHECKS_PASS");
+                    File.WriteAllText("Artifacts/DayTwoPlayChecks.txt","PASS: E-only HUD; light/objective gates; one pickup/dust trace; INSIDE camera with player controls; waits for manual exit; door closes; full-black fade; one day-finished event; Day 2 street scene loaded once. Frames="+Time.frameCount);
+                    Debug.Log("UNDERTOW_DAY_TWO_HOUSE_TO_STREET_PLAY_CHECKS_PASS");
                     SessionState.SetBool(Key+"Finished",true); EditorApplication.ExitPlaymode(); step=6;
                     return;
                 }
@@ -99,7 +99,7 @@ namespace Undertow.EditorTools
                     flow=UnityEngine.Object.FindFirstObjectByType<DayTwoFlow>();
                     if(flow==null) return;
                     expectedScenePath=flow.nextScenePath;
-                    Require(expectedScenePath==DayTwoSceneSetup.NextPath,"Day-two next scene is not Yasir/day 3.");
+                    Require(expectedScenePath==DayTwoSceneSetup.NextPath,"Day-two next scene is not the street sequence.");
                     flow.dayFinished.AddListener(()=>
                     {
                         finished++; fadeAtFinish=flow.fade!=null ? flow.fade.alpha : 0;

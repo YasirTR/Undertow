@@ -13,6 +13,12 @@ namespace Undertow.Player
         [SerializeField] private Material handSurface;
         [SerializeField] private Shader smokeShader;
         [SerializeField] private AudioClip breathClip;
+        [SerializeField] private bool separateMirrorHands;
+
+        internal const int FirstPersonHandLayer = 30;
+        private const int ReflectionOnlyLayer = 31;
+        private SkinnedMeshRenderer[] worldRenderers;
+        private int[] worldLayers;
 
         private const float LiftTime = .48f;
         private const float MinimumHoldTime = .82f;
@@ -55,6 +61,7 @@ namespace Undertow.Player
             holdTime = breathClip ? Mathf.Clamp(breathClip.length * .42f, MinimumHoldTime, 1.55f) : MinimumHoldTime;
             inhaled = false;
             emittedPuffs = 0;
+            if (separateMirrorHands && firstPersonHand && handSurface) MoveBodyToReflectionLayer();
             playing = true;
         }
 
@@ -73,6 +80,7 @@ namespace Undertow.Player
             if (elapsed >= LowerStart + LowerTime)
             {
                 playing = false;
+                RestoreBodyLayers();
                 RestoreMovement();
                 if (preview) preview.SetActive(false);
                 return;
@@ -105,6 +113,11 @@ namespace Undertow.Player
                 handObject.GetComponent<MeshFilter>().sharedMesh = firstPersonHand;
                 var renderer = handObject.GetComponent<MeshRenderer>();
                 renderer.sharedMaterial = handSurface;
+                if (separateMirrorHands)
+                {
+                    sleeve.gameObject.layer = FirstPersonHandLayer;
+                    palm.gameObject.layer = FirstPersonHandLayer;
+                }
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
 
@@ -246,6 +259,26 @@ namespace Undertow.Player
             poseApplied = false;
         }
 
+        private void MoveBodyToReflectionLayer()
+        {
+            worldRenderers = animator.GetComponentsInChildren<SkinnedMeshRenderer>();
+            worldLayers = new int[worldRenderers.Length];
+            for (int i = 0; i < worldRenderers.Length; i++)
+            {
+                worldLayers[i] = worldRenderers[i].gameObject.layer;
+                worldRenderers[i].gameObject.layer = ReflectionOnlyLayer;
+            }
+        }
+
+        private void RestoreBodyLayers()
+        {
+            if (worldRenderers == null) return;
+            for (int i = 0; i < worldRenderers.Length; i++)
+                if (worldRenderers[i]) worldRenderers[i].gameObject.layer = worldLayers[i];
+            worldRenderers = null;
+            worldLayers = null;
+        }
+
         private void RestoreMovement()
         {
             if (restoreMovement && movement != null)
@@ -264,6 +297,7 @@ namespace Undertow.Player
         {
             RestorePose();
             playing = false;
+            RestoreBodyLayers();
             RestoreMovement();
             if (preview) preview.SetActive(false);
             if (breath) breath.Stop();

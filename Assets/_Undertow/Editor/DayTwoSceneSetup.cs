@@ -18,7 +18,7 @@ namespace Undertow.EditorTools
     public static class DayTwoSceneSetup
     {
         public const string Path="Assets/_Undertow/Scenes/Sandbox/Yasir/day 2.unity";
-        public const string NextPath="Assets/_Undertow/Scenes/Sandbox/Yasir/day 3.unity";
+        public const string NextPath="Assets/_Undertow/Scenes/Sandbox/Ege/Day2_StreetCutscenes.unity";
         [InitializeOnLoadMethod] private static void OnReload()
         {
             EditorApplication.playModeStateChanged+=state=>
@@ -35,14 +35,14 @@ namespace Undertow.EditorTools
             else if(File.Exists("Temp/UndertowDayTwoSetup.request")) EditorApplication.delayCall+=SetupRequested;
             else if(File.Exists("Temp/UndertowDayTwoInspect.request")) EditorApplication.delayCall+=Inspect;
         }
-        [MenuItem("Undertow/Progression/Load day 3 after day-two fade")]
+        [MenuItem("Undertow/Progression/Load street sequence after day-two fade")]
         public static void ConnectNextScene()
         {
             if(EditorApplication.isCompiling || EditorApplication.isUpdating)
             { EditorApplication.delayCall+=ConnectNextScene; return; }
             if(EditorApplication.isPlayingOrWillChangePlaymode) return;
             if(AssetDatabase.LoadAssetAtPath<SceneAsset>(NextPath)==null)
-                throw new InvalidOperationException("Yasir/day 3 scene is missing; source scene was not changed.");
+                throw new InvalidOperationException("Day 2 street scene is missing; source scene was not changed.");
             var scene=SceneManager.GetSceneByPath(Path);
             if(!scene.isLoaded || SceneManager.sceneCount!=1)
             {
@@ -56,7 +56,7 @@ namespace Undertow.EditorTools
                 scene=EditorSceneManager.OpenScene(Path,OpenSceneMode.Single);
             }
             var flow=UnityEngine.Object.FindObjectsByType<DayTwoFlow>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(f=>f.gameObject.scene==scene);
-            Undo.RecordObject(flow,"Load day 3 after fade"); flow.nextScenePath=NextPath;
+            Undo.RecordObject(flow,"Load Day 2 street sequence after fade"); flow.nextScenePath=NextPath;
             var scenes=EditorBuildSettings.scenes.ToList();
             int index=scenes.FindIndex(entry=>entry.path==NextPath);
             if(index<0) scenes.Add(new EditorBuildSettingsScene(NextPath,true));

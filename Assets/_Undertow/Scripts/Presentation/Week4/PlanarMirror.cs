@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Undertow.UI;
+using Undertow.Player;
 namespace Undertow.Presentation
 {
     public sealed class PlanarMirror : MonoBehaviour
@@ -57,7 +58,7 @@ namespace Undertow.Presentation
             Vector3 clipNormal=reflection.worldToCameraMatrix.MultiplyVector(normal).normalized;
             Vector4 clip=new Vector4(clipNormal.x,clipNormal.y,clipNormal.z,-Vector3.Dot(clipPoint,clipNormal));
             reflection.projectionMatrix=viewer.CalculateObliqueMatrix(clip);
-            reflection.cullingMask=(viewer.cullingMask | (1<<reflectionOnlyLayer)) & ~(1<<surface.gameObject.layer);
+            reflection.cullingMask=(viewer.cullingMask | (1<<reflectionOnlyLayer)) & ~(1<<surface.gameObject.layer) & ~(1<<PowderUseGesture.FirstPersonHandLayer);
             material.SetMatrix("_MirrorVP",GL.GetGPUProjectionMatrix(reflection.projectionMatrix,true)*reflection.worldToCameraMatrix);
         }
         void BeginCamera(ScriptableRenderContext context,Camera camera)
