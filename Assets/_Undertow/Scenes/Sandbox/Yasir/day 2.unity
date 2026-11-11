@@ -2099,6 +2099,7 @@ GameObject:
   - component: {fileID: 40548979}
   - component: {fileID: 40548982}
   - component: {fileID: 40548983}
+  - component: {fileID: 40548984}
   m_Layer: 0
   m_Name: Player_Blockout_FirstPerson
   m_TagString: Untagged
@@ -2199,6 +2200,24 @@ MonoBehaviour:
   controller: {fileID: 40548980}
   bedColliders:
   - {fileID: 421265748}
+--- !u!114 &40548984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40548978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e8cb36daca62e438f20cf805a7baa5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Player.PowderUseGesture
+  animator: {fileID: 439428939}
+  view: {fileID: 524544475}
+  firstPersonHand: {fileID: 4300000, guid: 5c088f4cfb185f7458ffed8e2175fd39, type: 2}
+  handSurface: {fileID: 2100000, guid: b84e0f72ffc4cf24d80580b76830da75, type: 2}
+  smokeShader: {fileID: 4800000, guid: e753bdc2813ab464bb7017c8a798474f, type: 3}
+  breathClip: {fileID: 8300000, guid: 2dba72138b361ac47ad482374e5315a7, type: 3}
 --- !u!1 &42465210
 GameObject:
   m_ObjectHideFlags: 0
@@ -39261,6 +39280,7 @@ MonoBehaviour:
   mirror: {fileID: 1398117630}
   jewelry: {fileID: 1470711124}
   entrance: {fileID: 986833269}
+  useGesture: {fileID: 40548984}
   player: {fileID: 40548981}
   breakfastPoint: {fileID: 609962596}
   exitPlane: {fileID: 610234801}

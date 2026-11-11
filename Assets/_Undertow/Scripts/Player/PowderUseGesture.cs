@@ -3,6 +3,7 @@ using UnityEngine;
 namespace Undertow.Player
 {
     /// <summary>Powder use gesture layered over the player's current animation.</summary>
+    [DefaultExecutionOrder(-50)]
     public sealed class PowderUseGesture : MonoBehaviour
     {
         [SerializeField] private Animator animator;
@@ -31,16 +32,25 @@ namespace Undertow.Player
         private AudioSource breath;
         private bool inhaled;
         private int emittedPuffs;
+        private BlockoutFirstPerson movement;
+        private bool restoreMovement;
+        private CursorLockMode previousCursorLock;
+        private bool previousCursorVisible;
 
         public bool IsPlaying => playing;
 
         public void Play()
         {
-            if (playing || !view || !animator || !animator.isHuman) return;
+            if (!isActiveAndEnabled || playing || !view || !animator || !animator.isHuman) return;
             upperArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
             forearm = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
             hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
             if (!upperArm || !forearm || !hand) return;
+            movement = GetComponent<BlockoutFirstPerson>();
+            restoreMovement = movement != null && movement.enabled;
+            previousCursorLock = Cursor.lockState;
+            previousCursorVisible = Cursor.visible;
+            if (movement != null) movement.enabled = false;
             elapsed = 0;
             holdTime = breathClip ? Mathf.Clamp(breathClip.length * .42f, MinimumHoldTime, 1.55f) : MinimumHoldTime;
             inhaled = false;
@@ -48,16 +58,22 @@ namespace Undertow.Player
             playing = true;
         }
 
-        private void Update() => RestorePose();
+        private void Update()
+        {
+            RestorePose();
+            if (playing && movement != null) movement.enabled = false;
+        }
 
         private void LateUpdate()
         {
             if (!playing) return;
+            if (movement != null) movement.enabled = false;
             elapsed += Time.deltaTime;
             UpdateBreath();
             if (elapsed >= LowerStart + LowerTime)
             {
                 playing = false;
+                RestoreMovement();
                 if (preview) preview.SetActive(false);
                 return;
             }
@@ -230,10 +246,25 @@ namespace Undertow.Player
             poseApplied = false;
         }
 
+        private void RestoreMovement()
+        {
+            if (restoreMovement && movement != null)
+            {
+                movement.enabled = true;
+                if (Application.isFocused)
+                {
+                    Cursor.lockState = previousCursorLock;
+                    Cursor.visible = previousCursorVisible;
+                }
+            }
+            restoreMovement = false;
+        }
+
         private void OnDisable()
         {
             RestorePose();
             playing = false;
+            RestoreMovement();
             if (preview) preview.SetActive(false);
             if (breath) breath.Stop();
             if (smoke) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);

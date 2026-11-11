@@ -15,6 +15,7 @@ namespace Undertow.Progression
     {
         public enum Step { Waking, Mirror, Breakfast, Search, ExitReady, Exiting, Complete }
         public InteractionTarget mirror, jewelry, entrance;
+        public PowderUseGesture useGesture;
         public Transform player, breakfastPoint, exitPlane;
         public Camera firstPersonCamera, exitCamera;
         public PlayerInteractor interactor;
@@ -73,6 +74,7 @@ namespace Undertow.Progression
         }
         private IEnumerator Wake()
         {
+            var wakingAvatar=PlayerWakeAnimation.Begin(player);
             float elapsed=0;
             while(elapsed<1.6f)
             {
@@ -88,7 +90,7 @@ namespace Undertow.Progression
             firstPersonCamera.transform.localPosition=cameraPosition;
             // The scene may start with FPS disabled for its inherited sleeping animation.
             // Wake-up hands movement back before any playable day-two objective begins.
-            StandUpAvatar();
+            yield return PlayerWakeAnimation.WaitForEnd(wakingAvatar);
             var driver=player.GetComponent<BlockoutFirstPerson>();
             if(driver!=null) driver.enabled=true;
             SetStep(Step.Mirror,"Aynaya bak."); routine=null;
@@ -129,7 +131,10 @@ namespace Undertow.Progression
         private void OnInteraction(string id,string action)
         {
             if(CurrentStep==Step.Mirror && id==mirror.stableId && action=="Used")
+            {
                 SetStep(Step.Breakfast,"Kahvaltıya git.");
+                useGesture?.Play();
+            }
             else if(CurrentStep==Step.Search && id==jewelry.stableId && action=="Collected")
                 SetStep(Step.ExitReady,"Mücevheri aldın. Evin çıkış kapısına git.");
             else if(CurrentStep==Step.ExitReady && id==entrance.stableId && action=="Opened")

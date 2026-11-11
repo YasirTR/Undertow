@@ -15,6 +15,7 @@ namespace Undertow.Progression
     {
         public enum Step { Waking, LivingRoom, ReturnToRoom, Searching, CollectPowder, CloseAndLock, Mirror, Consume, Blackout }
         public DayEffectProgression effectProgression;
+        public PowderUseGesture useGesture;
         public Transform player, livingRoomPoint, bedroomPoint;
         public Camera view;
         public InteractionTarget roomDoor, entrance, mirror, powder, lockHandle;
@@ -96,6 +97,7 @@ namespace Undertow.Progression
         }
         private IEnumerator Wake()
         {
+            var wakingAvatar=PlayerWakeAnimation.Begin(player);
             float elapsed=0;
             while(elapsed<2f)
             {
@@ -109,10 +111,7 @@ namespace Undertow.Progression
                 yield return null;
             }
             view.transform.localPosition=cameraPosition;
-            var avatar=player.GetComponentInChildren<Animator>();
-            int idle=Animator.StringToHash("Base Layer.idle");
-            if(avatar!=null && avatar.HasState(0,idle))
-            { avatar.ResetTrigger("GettingUp"); avatar.CrossFadeInFixedTime(idle,.1f,0); }
+            yield return PlayerWakeAnimation.WaitForEnd(wakingAvatar);
             var driver=player.GetComponent<BlockoutFirstPerson>(); if(driver!=null) driver.enabled=true;
             SetStep(Step.LivingRoom); routine=null;
         }
@@ -197,6 +196,7 @@ namespace Undertow.Progression
                 {
                     effectProgression?.RecordConsumption();
                     SetStep(Step.Blackout);
+                    useGesture?.Play();
                     routine=StartCoroutine(Blackout());
                 }
             }
@@ -212,6 +212,7 @@ namespace Undertow.Progression
         { CurrentStep=step; Refresh(); Debug.Log("Day 3: "+step,this); }
         private IEnumerator Blackout()
         {
+            while(useGesture!=null && useGesture.IsPlaying) yield return null;
             soundscape?.StopSounds();
             float elapsed=0;
             while(elapsed<2.2f)
