@@ -96,11 +96,8 @@ namespace Undertow.Interaction
             float scale = Mathf.Max(.5f, Screen.height / 1080f);
             GUI.matrix = Matrix4x4.Scale(Vector3.one * scale);
             float width = Screen.width / scale, height = Screen.height / scale;
-            var style = new GUIStyle(GUI.skin.box) { font = Undertow.UI.GameTypography.Font, fontSize = 22, wordWrap = true, alignment = TextAnchor.MiddleCenter };
             if (!onlyInteractionKey) GUI.Label(new Rect(width / 2 - 4, height / 2 - 8, 16, 16), "·", Undertow.UI.GameTypography.Style(GUI.skin.label));
             DrawObjectKeys(scale);
-            if (!onlyInteractionKey && Time.unscaledTime < messageUntil && !string.IsNullOrEmpty(message))
-                GUI.Box(new Rect(width / 2 - 380, height - 240, 760, 110), message, style);
             GUI.matrix = old;
         }
         private void DrawObjectKeys(float scale)
@@ -119,13 +116,11 @@ namespace Undertow.Interaction
             float y = Mathf.Clamp((Screen.height - screen.y) / scale - size / 2f, 8f, Screen.height / scale - totalHeight - 8f);
             bool ready = target.available && !target.IsMoving && !target.locked
                 && (target.requiredContainer == null || target.requiredContainer.IsOpen);
-            if (onlyInteractionKey && (!ready || !view.enabled)) return;
+            if (onlyInteractionKey && ((!ready && !showLock) || !view.enabled)) return;
             DrawKey(new Rect(x,y,size,size), compactLock ? "F" : "E", ready && (!compactLock || showLock));
-            if (!onlyInteractionKey) DrawActionLabel(new Rect(x+size+gap,y,totalWidth-size-gap,size), "Etkileşim", ready);
             if (showLock && !compactLock)
             {
                 DrawKey(new Rect(x,y+size+gap,size,size), "F", true);
-                if (!onlyInteractionKey) DrawActionLabel(new Rect(x+size+gap,y+size+gap,totalWidth-size-gap,size), target.locked ? "Kilidi aç" : "Kilitle", true);
             }
         }
         private static void DrawActionLabel(Rect rect, string text, bool ready)

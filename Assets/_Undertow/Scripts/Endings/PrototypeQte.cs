@@ -62,14 +62,14 @@ namespace Undertow.Endings
         }
         void OnGUI()
         {
-            if (!Running && !Finished && !startOnEnable) { GUI.Box(new Rect(20,20,230,45), "QTE başlat: " + beginKey, Undertow.UI.GameTypography.Style(GUI.skin.box)); return; }
+            if (!Running && !Finished && !startOnEnable) { GUI.Box(new Rect(20,20,230,45), beginKey.ToString(), Undertow.UI.GameTypography.Style(GUI.skin.box)); return; }
             if (!Running || Finished) return;
             var area = new Rect(Screen.width * .25f, Screen.height * .72f, Screen.width * .5f, 130f);
             var label = Undertow.UI.GameTypography.Style(GUI.skin.label);
             GUILayout.BeginArea(area, GUI.skin.box);
-            GUILayout.Label("YARDIM İSTE — " + key + " tuşuna bas", label);
-            GUILayout.Label("İlerleme: " + Presses + " / " + requiredPresses, label);
-            GUILayout.Label("Kalan süre: " + Remaining.ToString("F1") + " sn", label);
+            GUILayout.Label(key.ToString(), label);
+            GUILayout.Label(Presses + " / " + requiredPresses, label);
+            GUILayout.Label(Remaining.ToString("F1") + " s", label);
             GUILayout.EndArea();
         }
     }

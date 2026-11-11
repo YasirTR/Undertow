@@ -11,13 +11,16 @@ namespace Undertow.Presentation
         public PhasePresentation presentation;
         public SearchPhysicsSpill[] spills;
         public CanvasGroup fade;
-        public bool showHelp=true;
+        public bool showHelp=false;
+        // Existing scenes may serialize showHelp=true; every new session starts closed.
+        void Awake() => showHelp=false;
         public bool BlackoutRunning {get;private set;}
         Coroutine blackout;
+        public void ToggleHelp() => showHelp=!showHelp;
         void Update()
         {
             var k=Keyboard.current;if(k==null)return;
-            if(k.f10Key.wasPressedThisFrame)showHelp=!showHelp;
+            if(k.f10Key.wasPressedThisFrame)ToggleHelp();
             if(MenuController.BlocksGameplay || BlackoutRunning)return;
             for(int i=0;i<6;i++)if(k[(Key)((int)Key.F1+i)].wasPressedThisFrame)presentation.SetStage((VisualStage)i);
             if(k.f7Key.wasPressedThisFrame)PreviewBlackout();

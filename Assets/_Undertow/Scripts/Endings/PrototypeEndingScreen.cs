@@ -21,8 +21,7 @@ namespace Undertow.Endings
             label.wordWrap = true;
             GUILayout.BeginArea(rect, GUI.skin.box);
             GUILayout.Label(title, label);
-            GUILayout.Label(description, label);
-            GUILayout.Label("Enter: Ana menü", label);
+            GUILayout.Label("ENTER", label);
             GUILayout.EndArea();
         }
     }
