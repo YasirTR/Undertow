@@ -1091,7 +1091,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 835cea45a90bbe349874c0639008c066, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 0
   baseVolume: 0.4
@@ -1244,6 +1244,10 @@ PrefabInstance:
       propertyPath: m_TrackedDeviceOrientationAction
       value: 
       objectReference: {fileID: 794954129}
+    - target: {fileID: 1679801803391552395, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
+      propertyPath: m_Text
+      value: "EGE DEM\u0130R  /  YAS\u0130R SAKALLI\n"
+      objectReference: {fileID: 0}
     - target: {fileID: 4517664947175091537, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
       propertyPath: m_FontData.m_MaxSize
       value: 76
@@ -1357,7 +1361,8 @@ PrefabInstance:
       value: 1.7777778
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1192315683223470220, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4468650281075542461, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
