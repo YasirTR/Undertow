@@ -2,22 +2,37 @@ using UnityEngine;
 
 namespace Undertow.Player
 {
-    /// <summary>Day 1 prototype gesture layered over the player's current animation.</summary>
+    /// <summary>Powder use gesture layered over the player's current animation.</summary>
     public sealed class PowderUseGesture : MonoBehaviour
     {
         [SerializeField] private Animator animator;
         [SerializeField] private Transform view;
 
-        private const float LiftTime = .32f;
-        private const float HoldTime = .32f;
-        private const float LowerTime = .44f;
+        [SerializeField] private Mesh firstPersonHand;
+        [SerializeField] private Material handSurface;
+        [SerializeField] private Shader smokeShader;
+        [SerializeField] private AudioClip breathClip;
+
+        private const float LiftTime = .48f;
+        private const float MinimumHoldTime = .82f;
+        private const float LowerTime = .70f;
+        private const float PuffInterval = .047f;
+        private const int PuffCount = 12;
+        private static readonly Vector3 NearMouth = new Vector3(.11f, -.12f, .34f);
         private Transform upperArm, forearm, hand;
         private Quaternion upperPose, forearmPose;
-        private float elapsed;
+        private float elapsed, holdTime;
+        private float LowerStart => LiftTime + holdTime;
         private bool playing, poseApplied;
         private GameObject preview;
         private Transform sleeve, palm;
-        private Material sleeveMaterial, handMaterial;
+        private Material sleeveMaterial, smokeMaterial;
+        private ParticleSystem smoke;
+        private AudioSource breath;
+        private bool inhaled;
+        private int emittedPuffs;
+
+        public bool IsPlaying => playing;
 
         public void Play()
         {
@@ -27,6 +42,9 @@ namespace Undertow.Player
             hand = animator.GetBoneTransform(HumanBodyBones.RightHand);
             if (!upperArm || !forearm || !hand) return;
             elapsed = 0;
+            holdTime = breathClip ? Mathf.Clamp(breathClip.length * .42f, MinimumHoldTime, 1.55f) : MinimumHoldTime;
+            inhaled = false;
+            emittedPuffs = 0;
             playing = true;
         }
 
@@ -36,7 +54,8 @@ namespace Undertow.Player
         {
             if (!playing) return;
             elapsed += Time.deltaTime;
-            if (elapsed >= LiftTime + HoldTime + LowerTime)
+            UpdateBreath();
+            if (elapsed >= LowerStart + LowerTime)
             {
                 playing = false;
                 if (preview) preview.SetActive(false);
@@ -44,38 +63,124 @@ namespace Undertow.Player
             }
 
             float lift = Mathf.Clamp01(elapsed / LiftTime);
-            float lower = Mathf.Clamp01((elapsed - LiftTime - HoldTime) / LowerTime);
+            float lower = Mathf.Clamp01((elapsed - LowerStart) / LowerTime);
             float weight = Mathf.SmoothStep(0, 1, lift) * (1 - Mathf.SmoothStep(0, 1, lower));
-            Vector3 nearMouth = view.TransformPoint(new Vector3(.13f, -.16f, .32f));
+            float breathMotion = Mathf.Sin(elapsed * 5.5f) * .006f * weight;
+            float arc = Mathf.Sin(weight * Mathf.PI);
+            Vector3 mouthPose = NearMouth + new Vector3(.028f * arc, .019f * arc, breathMotion);
+            Vector3 nearMouth = view.TransformPoint(mouthPose);
             Vector3 target = Vector3.Lerp(hand.position, nearMouth, weight);
             PoseArm(target);
-            UpdateViewModel(weight);
+            UpdateViewModel(weight, mouthPose);
         }
 
-        private void UpdateViewModel(float weight)
+        private void UpdateViewModel(float weight, Vector3 mouthPose)
         {
+            if (!firstPersonHand || !handSurface) return;
             if (!preview)
             {
-                var shader = Shader.Find("Universal Render Pipeline/Unlit");
-                if (!shader) return;
                 preview = new GameObject("Powder gesture view model");
                 preview.transform.SetParent(view, false);
-                sleeveMaterial = new Material(shader) { color = new Color(.15f, .14f, .17f) };
-                handMaterial = new Material(shader) { color = new Color(.47f, .32f, .27f) };
+                sleeveMaterial = new Material(handSurface.shader) { color = new Color(.10f, .09f, .12f) };
                 sleeve = CreatePreviewPart("Sleeve", PrimitiveType.Capsule, sleeveMaterial);
-                palm = CreatePreviewPart("Hand", PrimitiveType.Sphere, handMaterial);
+                var handObject = new GameObject("Character hand", typeof(MeshFilter), typeof(MeshRenderer));
+                palm = handObject.transform;
+                palm.SetParent(preview.transform, false);
+                handObject.GetComponent<MeshFilter>().sharedMesh = firstPersonHand;
+                var renderer = handObject.GetComponent<MeshRenderer>();
+                renderer.sharedMaterial = handSurface;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
 
             preview.SetActive(true);
-            Vector3 elbow = new Vector3(.31f, -.40f, .38f);
-            Vector3 wrist = Vector3.Lerp(new Vector3(.32f, -.43f, .38f), new Vector3(.13f, -.16f, .32f), weight);
+            Vector3 elbow = Vector3.Lerp(new Vector3(.36f, -.46f, .44f), new Vector3(.31f, -.40f, .41f), weight);
+            Vector3 wrist = Vector3.Lerp(new Vector3(.34f, -.48f, .44f), mouthPose, weight);
             Vector3 forearmAxis = wrist - elbow;
-            sleeve.localPosition = (wrist + elbow) * .5f;
+            sleeve.localPosition = (wrist + elbow) * .5f + forearmAxis.normalized * .016f;
             sleeve.localRotation = Quaternion.FromToRotation(Vector3.up, forearmAxis);
-            sleeve.localScale = new Vector3(.083f, forearmAxis.magnitude * .53f, .078f);
+            sleeve.localScale = new Vector3(.078f, forearmAxis.magnitude * .54f + .011f, .071f);
             palm.localPosition = wrist;
-            palm.localRotation = sleeve.localRotation;
-            palm.localScale = new Vector3(.069f, .086f, .051f);
+            palm.localRotation = sleeve.localRotation * Quaternion.Euler(Mathf.Lerp(7, 27, weight), Mathf.Lerp(-8, -33, weight), -13 * weight);
+        }
+
+        private void UpdateBreath()
+        {
+            if (!inhaled && elapsed >= LiftTime - .05f)
+            {
+                inhaled = true;
+                if (breathClip)
+                {
+                    if (!breath)
+                    {
+                        breath = CreateBreathSource();
+                    }
+                    breath.PlayOneShot(breathClip, .65f * Undertow.UI.MenuSettings.Effects);
+                }
+            }
+
+            if (!smokeShader) return;
+            while (emittedPuffs < PuffCount && elapsed >= LowerStart + .06f + emittedPuffs * PuffInterval)
+            {
+                if (!smoke) CreateSmoke();
+                EmitSmokePuff();
+            }
+        }
+
+        private void EmitSmokePuff()
+        {
+            float progress = emittedPuffs / (float)(PuffCount - 1);
+            float spread = Mathf.Sin(emittedPuffs * 2.4f) * .024f;
+            smoke.Emit(new ParticleSystem.EmitParams
+            {
+                position = view.TransformPoint(new Vector3(.04f + spread, -.115f, .43f)),
+                velocity = view.forward * Mathf.Lerp(.15f, .08f, progress) + Vector3.up * .19f + view.right * spread * 1.4f,
+                startLifetime = Mathf.Lerp(1.18f, 1.48f, progress),
+                startSize = Mathf.Lerp(.10f, .155f, progress),
+                rotation = emittedPuffs * 37f,
+            }, 1);
+            emittedPuffs++;
+        }
+
+        private AudioSource CreateBreathSource()
+        {
+            var audioObject = new GameObject("Powder breath audio");
+            audioObject.transform.SetParent(transform, false);
+            var source = audioObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0;
+            return source;
+        }
+
+        private void CreateSmoke()
+        {
+            var smokeObject = new GameObject("Powder exhale smoke");
+            smokeObject.transform.SetParent(transform, false);
+            smoke = smokeObject.AddComponent<ParticleSystem>();
+            smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = smoke.main;
+            main.playOnAwake = false;
+            main.loop = false;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.startColor = new Color(.62f, .59f, .57f, .32f);
+            main.maxParticles = PuffCount;
+            var emission = smoke.emission;
+            emission.enabled = false;
+            var shape = smoke.shape;
+            shape.enabled = false;
+            var size = smoke.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0, .6f, 1, 1.9f));
+            var tint = smoke.colorOverLifetime;
+            tint.enabled = true;
+            var fade = new Gradient();
+            fade.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) },
+                new[] { new GradientAlphaKey(0, 0), new GradientAlphaKey(1, .18f), new GradientAlphaKey(.55f, .55f), new GradientAlphaKey(0, 1) });
+            tint.color = new ParticleSystem.MinMaxGradient(fade);
+            smokeMaterial = new Material(smokeShader);
+            var renderer = smoke.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = smokeMaterial;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            smoke.Play();
         }
 
         private Transform CreatePreviewPart(string partName, PrimitiveType shape, Material material)
@@ -130,13 +235,17 @@ namespace Undertow.Player
             RestorePose();
             playing = false;
             if (preview) preview.SetActive(false);
+            if (breath) breath.Stop();
+            if (smoke) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         private void OnDestroy()
         {
             if (preview) Destroy(preview);
             if (sleeveMaterial) Destroy(sleeveMaterial);
-            if (handMaterial) Destroy(handMaterial);
+            if (smokeMaterial) Destroy(smokeMaterial);
+            if (smoke) Destroy(smoke.gameObject);
+            if (breath) Destroy(breath.gameObject);
         }
     }
 }

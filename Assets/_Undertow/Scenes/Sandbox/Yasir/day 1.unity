@@ -1400,6 +1400,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Player.PowderUseGesture
   animator: {fileID: 1942377073}
   view: {fileID: 524544475}
+  firstPersonHand: {fileID: 4300000, guid: 5c088f4cfb185f7458ffed8e2175fd39, type: 2}
+  handSurface: {fileID: 2100000, guid: b84e0f72ffc4cf24d80580b76830da75, type: 2}
+  smokeShader: {fileID: 4800000, guid: e753bdc2813ab464bb7017c8a798474f, type: 3}
+  breathClip: {fileID: 8300000, guid: 2dba72138b361ac47ad482374e5315a7, type: 3}
 --- !u!1 &41909732
 GameObject:
   m_ObjectHideFlags: 0

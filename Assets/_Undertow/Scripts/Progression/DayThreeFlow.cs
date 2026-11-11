@@ -38,6 +38,7 @@ namespace Undertow.Progression
         private Vector3 closedDoorPosition, cameraPosition;
         private Transform doorPart;
         private PlayerInteractor playerInteractor;
+        private PowderUseGesture powderGesture;
         private InteractionTarget previousLockKeyTarget;
 
         private void Awake()
@@ -48,6 +49,7 @@ namespace Undertow.Progression
                 closedDoorRotation=doorPart.localRotation; closedDoorPosition=doorPart.localPosition;
             }
             if(view!=null) cameraPosition=view.transform.localPosition;
+            if (player != null) powderGesture = player.GetComponent<PowderUseGesture>();
         }
         private void OnEnable()
         {
@@ -194,6 +196,7 @@ namespace Undertow.Progression
                 if(CurrentStep==Step.CollectPowder) SetStep(Step.CloseAndLock);
                 else if(CurrentStep==Step.Consume && roomDoor.locked && DoorClosed)
                 {
+                    if (powderGesture != null) powderGesture.Play();
                     SetStep(Step.Blackout);
                     routine=StartCoroutine(Blackout());
                 }
@@ -211,6 +214,8 @@ namespace Undertow.Progression
         private IEnumerator Blackout()
         {
             soundscape?.StopSounds();
+            // Let the visible gesture finish before the screen starts to fade.
+            while (powderGesture != null && powderGesture.IsPlaying) yield return null;
             float elapsed=0;
             while(elapsed<2.2f)
             {
