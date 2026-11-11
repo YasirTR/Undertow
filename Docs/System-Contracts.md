@@ -2,6 +2,8 @@
 
 Bu belge mimari sınırları kurar; aşağıdaki adlar henüz C# API değildir. İlk ortak altyapı görevinde Ege/Yasir kesin imzaları birlikte gözden geçirecek. Şimdiden büyük framework, DI paketi veya global event bus kurulmaz.
 
+28.10.2026: Etkileşim prototipinin gerçek API'si ve sabit nesne kimlikleri [INT-01 görev kaydında](Tasks/INT-01.md) tanımlandı. `InteractionTarget.completed(id, action)` ve `InformationArea.entered(id, action)` uygulanmıştır. Aşağıdaki diğer olay adları taslak olarak kalır; progression entegrasyonu henüz yapılmadı.
+
 | Üreten | Bildirdiği bilgi | Dinleyen | Kural |
 |---|---|---|---|
 | Etkileşim | InteractionCompleted: kalıcı nesne kimliği + eylem | Görev akışı | Tek başarılı etkileşime tek bildirim; highlight görev ilerletmez |
@@ -13,6 +15,8 @@ Bu belge mimari sınırları kurar; aşağıdaki adlar henüz C# API değildir. 
 | Ayarlar | EffectIntensityChanged / ses değerleri | Kamera, ekran efektleri, ses | Düşük efekt modunda görev/QTE bilgisi korunur |
 
 ## Durum ve yaşam döngüsü
+29.10.2026 UI-01: `Undertow.UI.MenuController.BlocksGameplay` açık menü/yükleme sırasında oyuncu girişini engeller. Duraklatma `Time.timeScale=0` ve `AudioListener.pause=true` kullanır; gelecekteki unscaled-time QTE/görev kodu ayrıca bu bayrağı kontrol etmelidir. `MenuSettings.Changed` parametresiz olaydır; dinleyenler `Master`, `Music`, `Effects`, `VisualEffects` değerlerini okur. `SettingsAudioSource` müzik/efekt kanal seviyesini AudioSource'a uygular; genel ses AudioListener üzerinden uygulanır. Görsel konfor mevcut Volume'ların çalışma zamanı kopyalarında uygulanır; sonradan oluşturulan Volume veya kamera sallanması henüz bu adaptöre bağlı değildir. Ayrıntılar: [UI-01](Tasks/UI-01.md).
+
 - Evre, alınan eşya ve tamamlanan görev durumunun tek sahibi progression katmanıdır; diğer bileşenler kendi çelişkili kopyalarını tutmaz.
 - İşlem tekrar çağrıldığında çift eşya, çift gün geçişi veya çift final üretmemeli.
 - Subscribe/unsubscribe yaşam döngüsü simetrik olmalı; sahne yeniden açılınca eski dinleyici kalmamalı.

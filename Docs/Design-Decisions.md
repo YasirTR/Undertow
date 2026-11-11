@@ -7,7 +7,7 @@ Kaynak sırası: kullanıcının açık kararı > onaylı karar kaydı > GDD ref
 | D01 | Platform | Onaylandı, 19.10.2026 | PC. Mobil hedeflenmiyor. Mevcut Mobile_RPAsset bu nedenle otomatik silinmez. |
 | D02 | Editor / pipeline | Mevcut temel korundu | Unity 6000.3.9f1, URP 17.3.0; sürüm değişimi ayrı görev. |
 | D03 | Git akışı | Kullanıcının isteğiyle kuruldu | Görev bazlı branch; yeni görevde branch sorusu, testten sonra commit sorusu. |
-| D04 | Kamera | Karar bekliyor | Birinci şahıs öneri. Ayna ve hastane finali için ihtiyaçlar kararlaştırılmadan karakter/animasyon üretimi kilitlenmez. |
+| D04 | Kamera | Onaylandı, 20.10.2026 | Ege birinci şahıs (karakterin gözünden) seçti. Ayna için görünür karakter modeli ve hastane kamera hareketleri ayrıca üretilecek. |
 | D05 | PC işletim sistemi | Karar bekliyor | Windows öneri; macOS/Linux desteği ayrıca kararlaştırılacak. Build modülü henüz değiştirilmedi. |
 | D06 | Kontroller | Öneri | Klavye/fare temel alınacak; gamepad ve yeniden tuş atama kapsamı açık. |
 | D07 | Karakterler | Karar bekliyor | Ana karakter, anne, satıcı; arkadaş grubu kaç kişi ve görünür mü? Toplam sayı kesin değil. |

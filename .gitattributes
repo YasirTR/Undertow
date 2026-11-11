@@ -24,3 +24,6 @@ Assets/_Undertow/**/*.wav filter=lfs diff=lfs merge=lfs -text
 Assets/_Undertow/**/*.ogg filter=lfs diff=lfs merge=lfs -text
 Assets/_Undertow/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
 Docs/References/*.pdf filter=lfs diff=lfs merge=lfs -text
+
+# Unity LightingData ikili veridir; satır sonu dönüştürme uygulanmaz.
+Assets/_Undertow/**/LightingData.asset -text
