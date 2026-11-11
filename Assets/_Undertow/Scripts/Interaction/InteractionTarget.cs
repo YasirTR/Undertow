@@ -29,6 +29,7 @@ namespace Undertow.Interaction
         public Transform dustAnchor;
         public InteractionTarget requiredContainer;
         public InteractionSignal completed = new InteractionSignal();
+        public event Action<bool> MotionStarted;
         public bool Collected { get; private set; }
         public bool IsOpen => progress >= .99f;
         public bool IsMoving => !Mathf.Approximately(progress, goal);
@@ -132,6 +133,7 @@ namespace Undertow.Interaction
                 if (locked) { message = "Kapı kilitli."; return false; }
                 goal = progress > .5f ? 0f : 1f;
                 pendingAction = goal == 1f ? "Opened" : "Closed";
+                MotionStarted?.Invoke(goal == 1f);
                 RefreshPlayerPassage(true);
                 return true;
             }

@@ -10,6 +10,7 @@ namespace Undertow.Presentation
     {
         [SerializeField] private Material haloMaterial;
         private MaterialPropertyBlock outerHalo;
+        private MaterialPropertyBlock doorInnerHalo, doorOuterHalo;
         private readonly List<Entry> entries = new List<Entry>();
         private sealed class Source
         {
@@ -40,6 +41,13 @@ namespace Undertow.Presentation
                 var color = haloMaterial.GetColor("_Color"); color.a *= .2f;
                 outerHalo.SetColor("_Color", color);
                 outerHalo.SetFloat("_Width", haloMaterial.GetFloat("_Width") * 2.6f);
+                var doorColor=haloMaterial.GetColor("_Color");
+                doorColor.r*=2.2f; doorColor.g*=2.2f; doorColor.b*=2.2f;
+                doorInnerHalo=new MaterialPropertyBlock(); doorInnerHalo.SetColor("_Color",doorColor);
+                doorInnerHalo.SetFloat("_Width",haloMaterial.GetFloat("_Width")*1.4f);
+                doorColor.a*=.35f;
+                doorOuterHalo=new MaterialPropertyBlock(); doorOuterHalo.SetColor("_Color",doorColor);
+                doorOuterHalo.SetFloat("_Width",haloMaterial.GetFloat("_Width")*1.4f*2.6f);
             }
             foreach (var target in FindObjectsByType<InteractionTarget>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -84,9 +92,9 @@ namespace Undertow.Presentation
                     for (int submesh=0; submesh<source.mesh.subMeshCount; submesh++)
                     {
                         Graphics.DrawMesh(source.mesh, renderer.localToWorldMatrix, haloMaterial, renderer.gameObject.layer,
-                            null, submesh, outerHalo, ShadowCastingMode.Off, false);
+                            null, submesh, entry.target.kind==InteractionKind.Door ? doorOuterHalo : outerHalo, ShadowCastingMode.Off, false);
                         Graphics.DrawMesh(source.mesh, renderer.localToWorldMatrix, haloMaterial, renderer.gameObject.layer,
-                            null, submesh, null, ShadowCastingMode.Off, false);
+                            null, submesh, entry.target.kind==InteractionKind.Door ? doorInnerHalo : null, ShadowCastingMode.Off, false);
                     }
                 }
             }

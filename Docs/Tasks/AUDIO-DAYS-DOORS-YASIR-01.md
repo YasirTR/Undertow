@@ -1,0 +1,37 @@
+# AUDIO-DAYS-DOORS-YASIR-01 — Gün müzikleri ve kapı sesleri
+
+- Sorumlu / tek sahne düzenleyicisi: Yasir/Codex; inceleyen Ege.
+- Durum: Uygulandı; commit onayı bekliyor.
+- Kullanıcı yeni branch yerine mevcut branch'ten devam edilmesini istedi. Diskte doğrulanan branch `de4`, başlangıç HEAD `77c79d25c65fdcb12f83e988ed0988ba8ed942da`.
+- Başlangıç kullanıcı değişikliği: `Assets/_Undertow/Art/DayFour/MAT_PerimeterWire.mat`. Korunacak, görevin commit kapsamına alınmayacak.
+- Kapsam: Yasir `day 1.unity`–`day 4.unity` müzik kontrolü/eksik bağlama; bu dört sahnedeki etkileşimli kapılara prosedürel ahşap açılma/kapanma/mandal WAV sesleri. Mevcut müzik/kalp atışı/yürüme/nefes korunur; paket ve sürüm değişmez.
+- İzin verilen dosyalar: bu kayıt, Scripts/Presentation/DoorAudio.cs, Scripts/Interaction/InteractionTarget.cs, Editor/DayDoorAudioSetup.cs, Audio/Doors WAV dosyaları, Unity metaları ve dört gün sahnesi. Başka sahne/prefab düzenlenmeyecek.
+- Sözleşme: InteractionTarget.MotionStarted(bool opens) yalnız kabul edilen kapı/çekmece hareket isteğinde yayımlanır; kilitli, meşgul veya kullanılamayan etkileşimde yayımlanmaz. DoorAudio yalnız Door türünü dinler; kapanış mandalı tamamlanan Closed olayında çalar. Görev/evre kararı vermez.
+- Ses üretimi: yerel deterministik sinyal sentezi; harici model/paket/script indirme yok. Mono WAV, 48 kHz; kapı kaynağı 3D ve mevcut SettingsAudioSource Effects kanalında.
+- Kabul: dört günde tek aktif döngü müziği; ilerleyen müzik örnekleri; aç/kapat ve kilitli kapı sessizliği; Efektler mute/seviye; pause/resume; missing script artışı yok, kullanıcı materyali korunur.
+
+## Kontroller / teslim
+- Gün 1'in müzik AudioSource alanı gerçekten boş ve playOnAwake kapalıydı. `evre 1` bağlandı, döngü ve açılışta çalma etkinleştirildi. Gün 2 `evre 2`, Gün 3 ve 4 `yalnızlık`; taban Music seviyesi ilk üç gün .40, dördüncü gün .28. Mevcut Gün 4 kalp atışı ve bütün yürüme/nefes kayıtları korunur. Music/Effects kullanıcı tercihleri değiştirilmez.
+- Dört sahnede sırasıyla 5/5/8/5 DoorAudio bileşeni bağlandı (aktif olmayan eski/prototip kapılar dahil 23). Mono 48 kHz/16 bit WAV: WoodDoorOpen .65 sn, WoodDoorClose .55 sn, WoodDoorLatch .28 sn. 3D kaynağın Effects taban seviyesi .65, mesafesi 1.5–14 m, Doppler 0. Kilitli/kullanılamayan/meşgul etkileşim ses başlatmaz; mandal sadece tamamlanan kapanışta çalar.
+- Sonradan kullanıcı tarafından yapılan Gün 2/3 sahne değişiklikleri de uygulamadan önce vardı. `Artifacts/DayDoorAudio/UserSceneChangesBefore.diff` ve `Before_day1–4.unity` yerel yedeklerinde korundu. Bu sahnelerdeki kullanıcı farkları commit onayında ayrıca dikkate alınmalı; tüm sahne farkı yalnız bu görevin üretimi değildir. MAT_PerimeterWire.mat farkı başlangıçtakiyle aynı.
+- PASS: açık Unity 6000.3.9f1 derlemesi ve gerçek Play Mode testi, dört günün tümünde tek Music loop, doğru klip ve ilerleyen timeSamples; Music/Effects mute ve seviye çarpımı; kapıların bütün klip referansları; her günde etkin bir kapıda kilitli/meşgul/aç/kapat/mandal ve pause/resume. 240 ilerleyen kare. `Artifacts/DayDoorAudio/PlayChecks.txt`.
+- İlk testte Gün 2 hikâye sistemi gözlem kareleri sırasında kapının available alanını tekrar kapattığı için kapanış denemesi reddedildi. Ses testi, kapıyı kapanıştan hemen önce yeniden kullanılabilir yapacak şekilde düzeltildi; kalıcı hikâye kapıları/koşulları değiştirilmedi. Eski hata `FirstTestError.txt`, son test PASS.
+- PASS: dört sahnede missing script 0; bütün yerel serialized fileID referansları çözümleniyor. Yürüme bileşeni ve AudioSource JSON'ları uygulamadan önce/sonra aynı. WAV tepe .75, RMS .095–.182, boş/clipped PCM yok. `Apply.txt`, `AssetChecks.txt`.
+- PASS: scene blok kimliği bazında önce/sonra karşılaştırmada hiçbir mevcut blok silinmedi; değişiklikler ses bileşeni/çocuk bağlantıları ve müzik alanları. Unity Gün 4'te mevcut scriptlerin varsayılan walkingInterference/shadowLift/screenGrain/trackPlayer/eyeContactInterference alanlarını da serialize etti. Çevre/yerleşim blokları korunuyor. `SceneChanges.txt`. Büyük satır diff'inin bir bölümü Unity serialization sıralamasından kaynaklanır.
+- PASS: `Tools/Check-Foundation.ps1 -PythonPath C:/Users/yasir/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`. Bundled Python 3.12 bulundu; sistem Python Store alias'ına ihtiyaç yok.
+- PASS: aynı Python ile `-B -m unittest discover -s Tools/tests -v`, 13 test. İlk sandbox denemesinde geçici klasör erişim engeli oluştu; normal izinlerle tekrar çalıştırılan son testler geçti.
+- PASS: değişen C# dosyalarında diff whitespace kontrolü. Genel `git diff --check` Unity'nin serialize ettiği boş alanlarda trailing-whitespace bildiriyor; genel kontrol temiz olarak raporlanmıyor. Sahne dosyaları yalnız biçim için topluca yeniden yazılmadı.
+- YAPILMADI: tam hikâye/yürüyüş turu, PC build ve insan tarafından hoparlör/kulaklıkla miks değerlendirmesi. Otomatik test ses motorunun oynatma durumunu ve veri ilerlemesini doğrular; fiziksel çıkış cihazının sesini ölçmez.
+- Test sonunda başlangıç sahnesi day 3 geri açıldı ve tercihler geri yüklendi. Son UI gözleminde kullanıcı day 1 Play Mode'a geçmişti; kullanıcının oynatımı durdurulmadı.
+- Sonraki adım: kullanıcı sesleri dinleyip miks tercihini değerlendirir; commit onayı beklenir. Commit/push yapılmadı.
+
+## Kullanıcının kapı kayıtları — 11.11.2026
+- Kullanıcı UndertowSounds içindeki `kapı açma.mp3` ve `kapı kitleme.mp3` kayıtlarını mevcut ses görevine bağlamamı istedi; aynı `de4` branch'inde devam edildi. Yeni kayıtların kaynak dosyaları/metaları değiştirilmedi.
+- DoorAudio.opening kullanıcı açma kaydını oynatır; yeni locking alanı yalnız başarılı `Locked` olayında kullanıcı kilitleme kaydını oynatır. Başarısız kilitleme, kilitli kapıda E ve Unlock olayı bu kaydı çalmaz. Mevcut kapanma/mandal ve Music/Effects seviyesi korunur.
+- DayDoorAudioSetup `recordings` işlemi dört günün 23 mevcut DoorAudio bileşenine yalnız iki referansı bağlar; müzikleri yeniden kurmaz. Kaydetme öncesi sahneler `Artifacts/DayDoorAudio/BeforeRecordings_day1–4.unity` içinde korunur. Kanıt: Recordings.txt.
+- Mevcut kullanıcı UI prefabı, Day2_StreetCutscenes, materyal ve sahne değişiklikleri korunur. Diğer kilit/parlama görevinin bekleyen testi bu ses testiyle aynı anda çalışmaması için iptal edildi; o görevin son test sonucu halen tamamlanmış sayılmaz.
+- İlk yeni kayıt testi kilitlenebilir olmayan ilk kapıyı seçti; test kilitlenebilir etkin kapıyı seçecek şekilde düzeltildi. Üretim kapılarının canLock kuralları değiştirilmedi.
+- Foundation ve 13 Python regresyon testi geçti. Kaynak kliplerin fiziksel hoparlör/kulaklıkta baştan sona dinlemesi ve PC build yapılmadı. Commit/push yok.
+- Gün 3 başlangıcında progression canLock alanını kapattığı için ses testi oda kapısının canLock/available durumunu yalnız geçici Play Mode örneğinde hazırlıyor; kalıcı sahne kapıları değiştirilmiyor. Ses testi hikâye önkoşullarının testi değildir.
+- PASS son kayıt testi: dört günde kullanıcının açma ve F-kilitleme kayıtları, kilitli E sessizliği, müzik/efekt mute-seviye ve pause/resume; 240 ilerleyen kare. Güncel PlayChecks.txt 11.11.2026 23:44:22. İki ara test hatası FirstRecordingTestError/SecondRecordingTestError içinde korunur; son test PASS. Commit onayı bekleniyor.
+- Kullanıcı son olarak “hepsini commit at” diyerek ses kayıtları ve önceki kullanıcı farkları dahil kalan tüm takipli/izlenmeyen proje değişikliklerinin commit edilmesini onayladı; push yapılmaz.

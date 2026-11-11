@@ -13,6 +13,10 @@ namespace Undertow.Progression
         [SerializeField, Min(1)] private int requiredDay = 1;
 
         [SerializeField] private PowderUseGesture useGesture;
+        [SerializeField] private InteractionTarget requiredLockedDoor;
+
+        private bool DoorSecured => requiredLockedDoor == null ||
+            (requiredLockedDoor.locked && !requiredLockedDoor.IsOpen && !requiredLockedDoor.IsMoving);
 
         private bool used;
 
@@ -52,21 +56,34 @@ namespace Undertow.Progression
             }
 
             target.completed.AddListener(OnCompleted);
-            target.SetAvailable(!used && progression.CurrentDay == requiredDay && !progression.DrugConsumed);
+            if (requiredLockedDoor != null) requiredLockedDoor.completed.AddListener(OnDoorChanged);
+            RefreshAvailability();
+        }
+
+        private void Update() { if (requiredLockedDoor != null) RefreshAvailability(); }
+        private void OnDoorChanged(string id, string action) => RefreshAvailability();
+        private void RefreshAvailability()
+        {
+            if (target == null || progression == null) return;
+            target.SetAvailable(!used && progression.CurrentDay == requiredDay && !progression.DrugConsumed && DoorSecured);
+            if (requiredLockedDoor != null && !DoorSecured)
+                target.unavailableMessage = "Önce oda kapısını kapatıp [F] ile kilitle.";
         }
 
         private void OnDisable()
         {
             if (target != null) target.completed.RemoveListener(OnCompleted);
+            if (requiredLockedDoor != null) requiredLockedDoor.completed.RemoveListener(OnDoorChanged);
         }
 
         private void OnCompleted(string id, string action)
         {
             if (used || target == null || progression == null || id != target.stableId
-                || action != "Used" || progression.CurrentDay != requiredDay || progression.DrugConsumed)
+                || action != "Used" || progression.CurrentDay != requiredDay || progression.DrugConsumed || !DoorSecured)
                 return;
 
             used = true;
+            target.SetAvailable(false);
             progression.MarkDrugConsumed();
             if (useGesture != null) useGesture.Play();
             gameObject.SetActive(false);

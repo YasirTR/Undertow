@@ -74,10 +74,12 @@ namespace Undertow.Presentation
                     halo.lightProbeUsage=LightProbeUsage.Off; halo.reflectionProbeUsage=ReflectionProbeUsage.Off;
                     var properties=new MaterialPropertyBlock();
                     var color=haloMaterial.GetColor("_Color");
-                    if (layer==0) color.a *= .2f;
+                    bool door=target.kind==InteractionKind.Door;
+                    if (door) { color.r*=2.2f; color.g*=2.2f; color.b*=2.2f; }
+                    if (layer==0) color.a *= door ? .35f : .2f;
                     if (layer<0) color=Color.clear;
                     properties.SetColor("_Color",color);
-                    properties.SetFloat("_Width",layer<0 ? 0f : width*(layer==0 ? 2.6f : 1f));
+                    properties.SetFloat("_Width",layer<0 ? 0f : width*(door ? 1.4f : 1f)*(layer==0 ? 2.6f : 1f));
                     halo.SetPropertyBlock(properties);
                     overlays.Add(new Overlay { source=source, halo=halo });
                 }
