@@ -8297,7 +8297,7 @@ Transform:
   m_GameObject: {fileID: 297815908}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -20.197336, y: 2.196632, z: -12.55}
+  m_LocalPosition: {x: -20.197336, y: 2.196632, z: -12.7}
   m_LocalScale: {x: 0.67, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -53138,7 +53138,7 @@ Transform:
   m_GameObject: {fileID: 1680272745}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 1.7436638, y: 0.7848291, z: 0.24725056}
+  m_LocalPosition: {x: 1.7436638, y: 0.7848291, z: -0.70274925}
   m_LocalScale: {x: 1.2060597, y: 0.9802883, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -57187,7 +57187,7 @@ Transform:
   m_GameObject: {fileID: 1783274224}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -20.197336, y: 2.136632, z: -11.65}
+  m_LocalPosition: {x: -20.197336, y: 2.136632, z: -10.65}
   m_LocalScale: {x: 0.56, y: 0.84, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -59391,7 +59391,7 @@ Transform:
   m_GameObject: {fileID: 1851550182}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 1.7436638, y: 0.7866319, z: 0.8442497}
+  m_LocalPosition: {x: 1.7436638, y: 0.7866319, z: -0.105750084}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -67124,6 +67124,62 @@ PrefabInstance:
     - target: {fileID: 8231361281800195380, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
       propertyPath: m_Name
       value: DayOne_EV_HouseTrial
+      objectReference: {fileID: 0}
+    - target: {fileID: 1300503483046519827, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5011177
+      objectReference: {fileID: 0}
+    - target: {fileID: 1300503483046519827, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7436638
+      objectReference: {fileID: 0}
+    - target: {fileID: 1300503483046519827, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.9505596
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468585646209359806, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7436638
+      objectReference: {fileID: 0}
+    - target: {fileID: 6468585646209359806, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.09999943
+      objectReference: {fileID: 0}
+    - target: {fileID: 7672628844242155157, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6199999
+      objectReference: {fileID: 0}
+    - target: {fileID: 7672628844242155157, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7436638
+      objectReference: {fileID: 0}
+    - target: {fileID: 7672628844242155157, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.3099995
+      objectReference: {fileID: 0}
+    - target: {fileID: 7803594767513979386, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5011177
+      objectReference: {fileID: 0}
+    - target: {fileID: 7803594767513979386, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7436638
+      objectReference: {fileID: 0}
+    - target: {fileID: 7803594767513979386, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.9505596
+      objectReference: {fileID: 0}
+    - target: {fileID: 8117107540844383000, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6199999
+      objectReference: {fileID: 0}
+    - target: {fileID: 8117107540844383000, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7436638
+      objectReference: {fileID: 0}
+    - target: {fileID: 8117107540844383000, guid: 732da874f87c5cc468e92d59a30f7465, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.3099995
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
