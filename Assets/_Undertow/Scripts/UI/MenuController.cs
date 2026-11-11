@@ -31,6 +31,7 @@ namespace Undertow.UI
         private void Awake()
         {
             Instance = this;
+            ConfigurePauseSettings();
             CurrentPage = gameplay ? Page.Hidden : Page.Home;
             MenuSettings.Apply();
         }
@@ -40,6 +41,45 @@ namespace Undertow.UI
             RefreshSliders();
             Show(gameplay ? Page.Hidden : Page.Home);
             if (!gameplay && PlayerPrefs.HasKey(MenuSettings.Prefix + "Width")) ApplyDisplay(false);
+        }
+        private void ConfigurePauseSettings()
+        {
+            if (pausePanel == null) return;
+            bool hasSettings = false;
+            foreach (var button in pausePanel.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+            {
+                // Older authored menus link their pause shortcut directly to Display.
+                // Keep every other menu button and every unrelated callback intact.
+                var label = button.GetComponentInChildren<UnityEngine.UI.Text>(true);
+                bool displayShortcut = label != null && label.text.IndexOf("Görüntü", StringComparison.OrdinalIgnoreCase) >= 0;
+                bool directDisplay = HasDisplayCallback(button);
+                for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+                    if (button.onClick.GetPersistentTarget(i) == this && button.onClick.GetPersistentMethodName(i) == nameof(OpenSettings)) hasSettings = true;
+                if (!displayShortcut && !directDisplay) continue;
+                button.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+                button.onClick.AddListener(OpenSettings);
+                if (label != null) label.text = "Ayarlar";
+                hasSettings = true;
+            }
+            if (hasSettings) return;
+            var existing = pausePanel.GetComponentsInChildren<UnityEngine.UI.Button>(true);
+            if (existing.Length == 0) return;
+            var template = existing[0];
+            foreach (var candidate in existing)
+                if (((RectTransform)candidate.transform).anchoredPosition.y < ((RectTransform)template.transform).anchoredPosition.y) template = candidate;
+            var settings = Instantiate(template, template.transform.parent, false);
+            settings.name = "Settings";
+            ((RectTransform)settings.transform).anchoredPosition += Vector2.down * 80f;
+            settings.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            settings.onClick.AddListener(OpenSettings);
+            var text = settings.GetComponentInChildren<UnityEngine.UI.Text>(true);
+            if (text != null) text.text = "Ayarlar";
+        }
+        private bool HasDisplayCallback(UnityEngine.UI.Button button)
+        {
+            for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+                if (button.onClick.GetPersistentTarget(i) == this && button.onClick.GetPersistentMethodName(i) == nameof(OpenDisplay)) return true;
+            return false;
         }
         private void Update()
         {

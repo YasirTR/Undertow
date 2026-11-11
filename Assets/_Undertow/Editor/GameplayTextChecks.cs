@@ -40,6 +40,7 @@ public static class GameplayTextChecks
                 Require(All<Button>().Length>0&&All<MenuController>().Length==1,"Menu/buttons missing");
                 foreach(var menu in All<MenuController>())Require(menu.GetComponentsInChildren<Text>(true).Any(t=>!string.IsNullOrWhiteSpace(t.text)),"Menu labels missing");
                 foreach(var panel in All<Week4Sandbox>())Require(!panel.showHelp,"Effect panel starts visible");
+                if(index>0) CheckPauseSettings();
                 File.AppendAllText(Output+"/Result.txt","PASS "+Paths[index]+" hidden explanation labels="+labels.Length+"; menus/buttons/text preserved; effect panel starts closed\n");
                 if(index==1)
                 {
@@ -57,6 +58,23 @@ public static class GameplayTextChecks
         catch(Exception e){Directory.CreateDirectory(Output);File.WriteAllText(Output+"/Error.txt",e.ToString());Debug.LogException(e);if(EditorApplication.isPlaying&&SessionState.GetBool(Key,false))EditorApplication.ExitPlaymode();}
     }
     static void Next(){index++;stage=0;frame=Time.frameCount;if(index==Paths.Length){File.AppendAllText(Output+"/Result.txt","PASS ALL five scenes\n");EditorApplication.ExitPlaymode();}else SceneManager.LoadScene(Paths[index],LoadSceneMode.Single);}
+    static void CheckPauseSettings()
+    {
+        var menu=MenuController.Instance;menu.Pause();
+        var button=menu.pausePanel.GetComponentsInChildren<Button>(true).Single(b=>b.GetComponentInChildren<Text>(true)?.text=="Ayarlar");
+        button.onClick.Invoke();
+        Require(menu.CurrentPage==MenuController.Page.Settings&&Time.timeScale==0&&AudioListener.pause,"Pause Ayarlar did not open general settings while paused");
+        foreach(var method in new[]{"OpenSound","OpenDisplay"})
+        {
+            var sub=menu.settingsPanel.GetComponentsInChildren<Button>(true).Single(b=>Enumerable.Range(0,b.onClick.GetPersistentEventCount()).Any(i=>b.onClick.GetPersistentMethodName(i)==method));
+            sub.onClick.Invoke();
+            Require(menu.CurrentPage==(method=="OpenSound"?MenuController.Page.Sound:MenuController.Page.Display),"Settings subpage broken");
+            menu.Back();Require(menu.CurrentPage==MenuController.Page.Settings,"Subpage back broken");
+        }
+        menu.Back();Require(menu.CurrentPage==MenuController.Page.Pause&&Time.timeScale==0,"Settings back did not restore pause");
+        menu.Resume();Require(menu.CurrentPage==MenuController.Page.Hidden&&Time.timeScale==1&&!AudioListener.pause,"Resume broken");
+        File.AppendAllText(Output+"/Result.txt","PASS actual pause Ayarlar button -> Settings; actual Sound/Display buttons; back stack; paused audio/time and resume\n");
+    }
     static void State(PlayModeStateChange state)
     {
         if(!SessionState.GetBool(Key,false))return;
