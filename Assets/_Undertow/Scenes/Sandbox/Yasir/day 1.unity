@@ -26744,6 +26744,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3908681b91aef7f479568dc5d95e25fd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 790583958}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3908681b91aef7f479568dc5d95e25fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 790583959}
   m_SourcePrefab: {fileID: 100100000, guid: 3908681b91aef7f479568dc5d95e25fd, type: 3}
 --- !u!4 &790583956 stripped
 Transform:
@@ -26777,6 +26780,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &790583959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790583957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b598aff25ba3f6f43b6936732491e6a9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.NPC.DealerHandReach
 --- !u!1 &796170884
 GameObject:
   m_ObjectHideFlags: 0

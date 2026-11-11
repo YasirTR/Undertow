@@ -29,7 +29,8 @@ namespace Undertow.NPC
             if (used || target == null || id != target.stableId || action != "Used") return;
             used = true;
             if (playerAnimator != null) playerAnimator.SetTrigger("Get");
-            if (dealerAnimator != null) dealerAnimator.SetTrigger("Get");
+            if (dealerAnimator != null)
+                dealerAnimator.GetComponent<DealerHandReach>()?.Play(playerAnimator != null ? playerAnimator.transform : null);
             target.SetAvailable(false);
         }
     }
