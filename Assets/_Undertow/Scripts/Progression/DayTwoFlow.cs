@@ -66,7 +66,7 @@ namespace Undertow.Progression
             presentation?.SetStage(VisualStage.Withdrawal);
             if(music!=null)
             {
-                music.pitch=.75f;
+                music.pitch=originalPitch;
                 if(music.clip!=null && !music.isPlaying) music.Play();
             }
             SetStep(Step.Waking,"Uyanıyorsun…");
