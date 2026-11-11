@@ -24672,7 +24672,7 @@ Animator:
   m_GameObject: {fileID: 790583957}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 3908681b91aef7f479568dc5d95e25fd, type: 3}
-  m_Controller: {fileID: 9100000, guid: 2177e0955128c53498749bd234a6b05c, type: 2}
+  m_Controller: {fileID: 9100000, guid: cde02a3b87f2fa94e8b4a8e3ec6bca02, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -49488,7 +49488,7 @@ GameObject:
   - component: {fileID: 1603461451}
   - component: {fileID: 1603461450}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: "Torbac\u0131"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
