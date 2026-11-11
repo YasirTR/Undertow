@@ -34,7 +34,8 @@ namespace Undertow.Progression
         private Animator[] parkActors;
         private SkinnedMeshRenderer[] playerMeshes;
         private float shotTime;
-        private int nextPuff;
+        private int nextPuff, nextCough;
+        private AudioSource[] parkCoughs;
 
         private IEnumerator Start()
         {
@@ -53,6 +54,7 @@ namespace Undertow.Progression
             playerRight = new Arm(playerActor);
             dealerRight = new Arm(dealerActor);
             parkActors = new[] { playerActor, friends[0], friends[1], friends[2] };
+            parkCoughs = new AudioSource[parkActors.Length];
             parkArms = new[] { playerRight, new Arm(friends[0]), new Arm(friends[1]), new Arm(friends[2]) };
             dealer.completed.AddListener(OnDealerInteraction);
             dealer.SetAvailable(false);
@@ -92,7 +94,8 @@ namespace Undertow.Progression
             yield return FadeTo(1, .85f);
             CurrentBeat = Beat.Finished;
             yield return null;
-            while (MenuController.BlocksGameplay) yield return null;
+            while (MenuController.BlocksGameplay ||
+                System.Array.Exists(parkCoughs, source => source && source.isPlaying)) yield return null;
             SceneManager.LoadSceneAsync(nextScenePath, LoadSceneMode.Single);
         }
 
@@ -221,17 +224,35 @@ namespace Undertow.Progression
                 Vector3 mouth = arm.Head.position + actor.forward * .1f - Vector3.up * .065f;
                 float reach = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.35f, 1.16f, time)) *
                               (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.15f, 3.12f, time)));
-                arm.Reach(mouth + actor.right * .025f + actor.forward * .045f, reach);
+                float inhale = Mathf.Sin(time * 5f + i) * .007f * reach;
+                arm.Reach(mouth + actor.right * .025f + actor.forward * .045f + Vector3.up * inhale, reach);
                 cigarettes[i].SetPositionAndRotation(arm.Hand.position + actor.forward * .04f,
-                    Quaternion.LookRotation(actor.forward, Vector3.up));
+                    Quaternion.LookRotation(actor.forward + Vector3.up * Mathf.Lerp(.23f, -.10f, reach), Vector3.up));
                 if (i == nextPuff && time >= 2.14f && !MenuController.BlocksGameplay)
                 {
-                    smoke.Emit(new ParticleSystem.EmitParams
+                    for (int puff = 0; puff < 5; puff++)
                     {
-                        position = mouth,
-                        velocity = Vector3.up * .21f + actor.forward * .11f
-                    }, 5);
+                        float spread = (puff - 2) * .035f;
+                        smoke.Emit(new ParticleSystem.EmitParams
+                        {
+                            position = mouth + actor.right * spread * .22f,
+                            velocity = Vector3.up * (.19f + puff * .018f) + actor.forward * .12f + actor.right * spread,
+                            startSize = .08f + puff * .018f
+                        }, 1);
+                    }
                     nextPuff++;
+                }
+
+                if (i == nextCough && time >= 2.46f && !MenuController.BlocksGameplay)
+                {
+                    var cough = SmokingCough.CreateSource(arm.Head, .42f, true);
+                    parkCoughs[i] = cough;
+                    if (cough)
+                    {
+                        cough.pitch = .94f + i * .04f;
+                        cough.Play();
+                    }
+                    nextCough++;
                 }
             }
         }
@@ -244,6 +265,9 @@ namespace Undertow.Progression
         private void OnDisable()
         {
             if (dealer) dealer.completed.RemoveListener(OnDealerInteraction);
+            if (parkCoughs != null)
+                foreach (var source in parkCoughs)
+                    if (source) Destroy(source.gameObject);
             RestoreArmPoses();
         }
 

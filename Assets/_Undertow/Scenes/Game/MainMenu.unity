@@ -1352,11 +1352,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: UndertowMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 8554217545219706163, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
+      propertyPath: m_AspectRatio
+      value: 1.7777778
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4468650281075542461, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2530045398797490145}
   m_SourcePrefab: {fileID: 100100000, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
+--- !u!1 &2530045398797490144 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4468650281075542461, guid: 30497ac9d160f324e869f43c9660327e, type: 3}
+  m_PrefabInstance: {fileID: 2530045398797490143}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2530045398797490145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2530045398797490144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c69a3e67a08c5b4687404d58951418b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.AnimatedMenuBackground
+  clip: {fileID: 32900000, guid: 21574069166c286498523e7d36eef4e7, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

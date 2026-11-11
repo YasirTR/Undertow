@@ -17,10 +17,12 @@ namespace Undertow.Endings
         void OnGUI()
         {
             var rect = new Rect(Screen.width * .2f, Screen.height * .35f, Screen.width * .6f, 180f);
+            var label = Undertow.UI.GameTypography.Style(GUI.skin.label);
+            label.wordWrap = true;
             GUILayout.BeginArea(rect, GUI.skin.box);
-            GUILayout.Label(title);
-            GUILayout.Label(description);
-            GUILayout.Label("Enter: Ana menü");
+            GUILayout.Label(title, label);
+            GUILayout.Label(description, label);
+            GUILayout.Label("Enter: Ana menü", label);
             GUILayout.EndArea();
         }
     }

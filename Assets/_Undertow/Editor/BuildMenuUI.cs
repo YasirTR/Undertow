@@ -31,7 +31,7 @@ namespace Undertow.EditorTools
             importer.textureType=TextureImporterType.Sprite; importer.spriteImportMode=SpriteImportMode.Single;
             importer.mipmapEnabled=false; importer.maxTextureSize=2048; importer.SaveAndReimport();
             var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(backgroundPath);
-            font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font=Undertow.UI.GameTypography.Font;
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var camera=new GameObject("Menu Camera").AddComponent<Camera>();
             camera.tag="MainCamera"; camera.clearFlags=CameraClearFlags.SolidColor; camera.backgroundColor=Color.black;
@@ -175,7 +175,7 @@ namespace Undertow.EditorTools
         }
         public static void RenderPreviews()
         {
-            EditorSceneManager.OpenScene(MainScene);font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            EditorSceneManager.OpenScene(MainScene);font=Undertow.UI.GameTypography.Font;
             var controller=UnityEngine.Object.FindFirstObjectByType<MenuController>();var canvas=controller.GetComponent<Canvas>();var camera=Camera.main;
             canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
             var rt=new RenderTexture(1280,720,24);camera.targetTexture=rt;

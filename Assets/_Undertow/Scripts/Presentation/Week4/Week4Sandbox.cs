@@ -46,8 +46,8 @@ namespace Undertow.Presentation
         void OnGUI()
         {
             if(!showHelp || MenuController.BlocksGameplay)return;
-            GUI.Box(new Rect(12,12,565,73),"4. HAFTA EFEKT TESTİ — "+presentation.Stage);
-            GUI.Label(new Rect(22,35,545,45),"F1 Normal · F2 İlk kullanım · F3 Yoksunluk · F4 Arama\nF5 Çöküş · F6 Hastane · F7 Blackout · F9 Eşyaları sıfırla · F11 Ayarlar · F10 Gizle");
+            GUI.Box(new Rect(12,12,565,73),"4. HAFTA EFEKT TESTİ — "+presentation.Stage,GameTypography.Style(GUI.skin.box));
+            GUI.Label(new Rect(22,35,545,45),"F1 Normal · F2 İlk kullanım · F3 Yoksunluk · F4 Arama\nF5 Çöküş · F6 Hastane · F7 Blackout · F9 Eşyaları sıfırla · F11 Ayarlar · F10 Gizle",GameTypography.Style(GUI.skin.label));
         }
     }
 }

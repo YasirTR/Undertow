@@ -221,7 +221,7 @@ namespace Undertow.Progression
                 yield return null;
             }
             fade.alpha=1; yield return null;
-            while(MenuController.BlocksGameplay) yield return null;
+            while(MenuController.BlocksGameplay || (useGesture!=null && useGesture.IsCoughPlaying)) yield return null;
             dayFinished.Invoke(); routine=null;
             if(!NextSceneLoadStarted && !string.IsNullOrWhiteSpace(nextScenePath))
             {

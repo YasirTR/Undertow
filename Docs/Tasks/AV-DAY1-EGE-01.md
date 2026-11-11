@@ -41,3 +41,11 @@
 - Kasa arkasına üç sabit kapı dayama çıtası eklendi; kalan ince aralıktan karşı taraf görünmez. Çıtalar görseldir, geçişe yeni collider eklemez.
 - PASS: üç kapıda yan/üst/alt açıklık ölçümü; kanıt Artifacts/DoorCameraFix/GapFit.txt (izole proje).
 - PASS: son ölçülerle Play Mode üç kapı aç/kapat regresyonu, kamera/ses testleri, kapalı giriş render incelemesi, Foundation ve 13 test. Tam karakter geçiş senaryoları ayrıca denenmedi.
+
+## Day 1 ve Day 2 kamera ve sigara animasyonu rötuşu
+
+- Ege. Yerel branch `Cutscene+yasir-birleştirme3`, temel `9fb9dc6`. Birinci şahıs görüntüsü Day 1, Day 2 ev ve Day 2 sokak için ayarlandı.
+- Retro görüntü 400 satır örnekleme, hafif ekran greni ve sınırlı sıcak gölge açması kullanır. Yürüme paraziti yalnız yerde yatay hareket algılandığında kısa aralıklarla çalışır. Parazit ve gren görsel efekt yoğunluğu ayarına bağlıdır.
+- Anne paraziti iki tarafın birbirine bakması, yakın mesafe ve açık görüş hattı koşullarıyla kısa bir kez çalışır. Day 1 ve Day 3’te mevcut anne pozu korunur. Day 2’deki baş takibi kullanılır.
+- Day 1–3 birinci şahıs sigara hareketinde el bileği, sigara modeli, köz ve duman düzenlendi. Dünya eli ile birinci şahıs eli farklı kamera katmanlarında. Day 2 park çekiminde dört karakterin el hareketi ve dumanı da düzenlendi.
+- İzole Unity Play Mode kontrolü geçti. Yürüyüş paraziti hareketle açılıp durunca kesildi. Göz teması engel varken tetiklenmedi, görüş açılınca kısa darbe üretti. Day 1, Day 2 ve Day 3’te sigara modeli, Day 2’de ayna katmanları ve park geçişi doğrulandı. Foundation ve 13 Python testi geçti. PC build alınmadı.

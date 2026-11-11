@@ -189,6 +189,8 @@ namespace Undertow.EditorTools
             obj.transform.position = position;
             obj.transform.rotation = Quaternion.Euler(xRotation, 0, 0);
             var label = obj.AddComponent<TextMesh>();
+            label.font = Undertow.UI.GameTypography.Font;
+            obj.GetComponent<MeshRenderer>().sharedMaterial = label.font.material;
             label.text = text;
             label.characterSize = size;
             label.fontSize = 48;

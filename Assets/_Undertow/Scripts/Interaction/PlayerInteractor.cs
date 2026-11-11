@@ -96,8 +96,8 @@ namespace Undertow.Interaction
             float scale = Mathf.Max(.5f, Screen.height / 1080f);
             GUI.matrix = Matrix4x4.Scale(Vector3.one * scale);
             float width = Screen.width / scale, height = Screen.height / scale;
-            var style = new GUIStyle(GUI.skin.box) { fontSize = 22, wordWrap = true, alignment = TextAnchor.MiddleCenter };
-            if (!onlyInteractionKey) GUI.Label(new Rect(width / 2 - 4, height / 2 - 8, 16, 16), "·");
+            var style = new GUIStyle(GUI.skin.box) { font = Undertow.UI.GameTypography.Font, fontSize = 22, wordWrap = true, alignment = TextAnchor.MiddleCenter };
+            if (!onlyInteractionKey) GUI.Label(new Rect(width / 2 - 4, height / 2 - 8, 16, 16), "·", Undertow.UI.GameTypography.Style(GUI.skin.label));
             DrawObjectKeys(scale);
             if (!onlyInteractionKey && Time.unscaledTime < messageUntil && !string.IsNullOrEmpty(message))
                 GUI.Box(new Rect(width / 2 - 380, height - 240, 760, 110), message, style);
@@ -130,7 +130,7 @@ namespace Undertow.Interaction
         }
         private static void DrawActionLabel(Rect rect, string text, bool ready)
         {
-            var label = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleLeft };
+            var label = new GUIStyle(GUI.skin.label) { font = Undertow.UI.GameTypography.Font, fontSize = 22, alignment = TextAnchor.MiddleLeft };
             label.normal.textColor = Color.black;
             GUI.Label(new Rect(rect.x+1,rect.y+1,rect.width,rect.height),text,label);
             label.normal.textColor = ready ? Color.white : Color.gray;
@@ -144,7 +144,7 @@ namespace Undertow.Interaction
             GUI.color = new Color(.045f,.045f,.045f,.95f);
             GUI.DrawTexture(new Rect(rect.x+2,rect.y+2,rect.width-4,rect.height-4), Texture2D.whiteTexture);
             GUI.color = ready ? Color.white : Color.gray;
-            var label = new GUIStyle(GUI.skin.label) { fontSize = 24, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+            var label = new GUIStyle(GUI.skin.label) { font = Undertow.UI.GameTypography.Font, fontSize = 24, fontStyle = FontStyle.Normal, alignment = TextAnchor.MiddleCenter };
             label.normal.textColor = Color.white;
             GUI.Label(rect,key,label);
             GUI.color = oldColor;

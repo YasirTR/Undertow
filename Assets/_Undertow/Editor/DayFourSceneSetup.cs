@@ -174,7 +174,7 @@ namespace Undertow.EditorTools
         {
             var item=new GameObject(name,typeof(RectTransform),typeof(UnityEngine.UI.Text)); item.transform.SetParent(parent,false);
             var rect=item.GetComponent<RectTransform>(); rect.anchorMin=rect.anchorMax=anchor; rect.sizeDelta=size; rect.anchoredPosition=Vector2.zero;
-            var text=item.GetComponent<UnityEngine.UI.Text>(); text.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); text.fontSize=fontSize; text.alignment=TextAnchor.MiddleCenter; text.color=Color.white; text.raycastTarget=false; text.text=value;
+            var text=item.GetComponent<UnityEngine.UI.Text>(); text.font=Undertow.UI.GameTypography.Font; text.fontSize=fontSize; text.alignment=TextAnchor.MiddleCenter; text.color=Color.white; text.raycastTarget=false; text.text=value;
             return text;
         }
         private static RectTransform Bar(Transform parent,string name,Vector2 anchor,Color color)
