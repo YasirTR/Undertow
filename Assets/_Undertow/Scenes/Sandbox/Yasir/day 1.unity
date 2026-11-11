@@ -1188,6 +1188,7 @@ GameObject:
   - component: {fileID: 40548982}
   - component: {fileID: 40548984}
   - component: {fileID: 40548983}
+  - component: {fileID: 40548985}
   m_Layer: 0
   m_Name: Player_Blockout_FirstPerson
   m_TagString: Untagged
@@ -1385,6 +1386,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &40548985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40548978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e8cb36daca62e438f20cf805a7baa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Player.PowderUseGesture
+  animator: {fileID: 1942377073}
+  view: {fileID: 524544475}
 --- !u!1 &41909732
 GameObject:
   m_ObjectHideFlags: 0
@@ -35028,6 +35043,7 @@ MonoBehaviour:
   progression: {fileID: 2100000003}
   target: {fileID: 1154724211}
   requiredDay: 1
+  useGesture: {fileID: 40548985}
 --- !u!114 &1154724211
 MonoBehaviour:
   m_ObjectHideFlags: 0

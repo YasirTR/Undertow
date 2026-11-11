@@ -1,4 +1,5 @@
 using Undertow.Interaction;
+using Undertow.Player;
 using UnityEngine;
 
 namespace Undertow.Progression
@@ -10,6 +11,8 @@ namespace Undertow.Progression
         [SerializeField] private PrototypeDayProgression progression;
         [SerializeField] private InteractionTarget target;
         [SerializeField, Min(1)] private int requiredDay = 1;
+
+        [SerializeField] private PowderUseGesture useGesture;
 
         private bool used;
 
@@ -65,6 +68,7 @@ namespace Undertow.Progression
 
             used = true;
             progression.MarkDrugConsumed();
+            if (useGesture != null) useGesture.Play();
             gameObject.SetActive(false);
         }
     }
