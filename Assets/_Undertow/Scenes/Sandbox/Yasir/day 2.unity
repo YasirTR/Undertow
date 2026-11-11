@@ -1151,7 +1151,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9eddd0453d3663c49a6a0bbe62f3df8d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Player.BlockoutAtmosphereTrial
   intensity: 0.65
   fogColor: {r: 0.025, g: 0.04, b: 0.075, a: 1}
@@ -1178,7 +1178,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 5
@@ -2098,6 +2098,7 @@ GameObject:
   - component: {fileID: 40548980}
   - component: {fileID: 40548979}
   - component: {fileID: 40548982}
+  - component: {fileID: 40548983}
   m_Layer: 0
   m_Name: Player_Blockout_FirstPerson
   m_TagString: Untagged
@@ -2115,7 +2116,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ef445040b98790449d644cb44b7c411, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Player.BlockoutFirstPerson
   view: {fileID: 522701715}
   walkSpeed: 3.5
@@ -2155,12 +2156,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 40548978}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.6087614, z: 0, w: 0.7933533}
-  m_LocalPosition: {x: -19.75, y: 0.8266319, z: -11.85}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18.307428, y: 0.8266319, z: -13.501118}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1942377072}
+  - {fileID: 522701715}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &40548982
@@ -2173,7 +2175,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c0cebb63605cf5f4da35c369cca9a315, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.PlayerInteractor
   view: {fileID: 524544477}
   reach: 2.2
@@ -2183,6 +2185,21 @@ MonoBehaviour:
     m_Bits: 4294967295
   onlyInteractionKey: 1
   lockKeyTarget: {fileID: 0}
+--- !u!114 &40548983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 40548978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e656ecbd44faaa4ea7d69def6ada137, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Player.BedStartClearance
+  controller: {fileID: 40548980}
+  bedColliders:
+  - {fileID: 421265748}
 --- !u!1 &42465210
 GameObject:
   m_ObjectHideFlags: 0
@@ -2458,7 +2475,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 3e8c5f662f4b3934cac0e9c06ac4ec2a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: af00797284f78134db420445f5058c3d, type: 2}
     - target: {fileID: 919132149155446097, guid: 3e8c5f662f4b3934cac0e9c06ac4ec2a, type: 3}
       propertyPath: m_Name
@@ -3423,7 +3440,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 835cea45a90bbe349874c0639008c066, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 1
   baseVolume: 1
@@ -3876,7 +3893,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.search.0
   displayName: "Foto\u011Fraf"
@@ -4244,7 +4261,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.wardrobe.search.0
   displayName: "Dolab\u0131 ara\u015Ft\u0131r"
@@ -4549,7 +4566,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -5819,7 +5836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -6477,7 +6494,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -6941,7 +6958,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 25119b3b397f30b4cbbe0dddf5c2e6e2, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: f40aa777b156de1469e3e5b360ba1837, type: 2}
     - target: {fileID: 919132149155446097, guid: 25119b3b397f30b4cbbe0dddf5c2e6e2, type: 3}
       propertyPath: m_Name
@@ -7755,7 +7772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -8682,7 +8699,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0370a949490435a4f89c947279649fb3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e20b9489b6bebbf438ff45c1ee33e686, type: 2}
     - target: {fileID: 919132149155446097, guid: 0370a949490435a4f89c947279649fb3, type: 3}
       propertyPath: m_Name
@@ -9482,7 +9499,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -10267,7 +10284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -10946,7 +10963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: ca4e4aafa6b4ead43a36411e812374a4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: a696aa9e3e58c68448d15efcef972569, type: 2}
     - target: {fileID: 919132149155446097, guid: ca4e4aafa6b4ead43a36411e812374a4, type: 3}
       propertyPath: m_Name
@@ -11661,7 +11678,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -11883,7 +11900,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 25119b3b397f30b4cbbe0dddf5c2e6e2, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: f40aa777b156de1469e3e5b360ba1837, type: 2}
     - target: {fileID: 919132149155446097, guid: 25119b3b397f30b4cbbe0dddf5c2e6e2, type: 3}
       propertyPath: m_Name
@@ -11953,6 +11970,7 @@ Transform:
   - {fileID: 510331239}
   - {fileID: 462473378}
   - {fileID: 610099145}
+  - {fileID: 1702815410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &280075730
@@ -12317,7 +12335,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -13127,6 +13145,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300976505}
   m_Mesh: {fileID: 5461320835613783329, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
+--- !u!1 &301258996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 301258998}
+  - component: {fileID: 301258997}
+  m_Layer: 0
+  m_Name: Day_EffectProgression
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &301258997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301258996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12db380074b9aae47a2e1de52efccf82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.DayEffectProgression
+  day: 2
+  presentation: {fileID: 888040429}
+  consumptionStage: 3
+  hasConsumption: 0
+  fallbackProfile: {fileID: 11400000, guid: c43a1a49d59fca4429c5ac27b71b657d, type: 2}
+  fallbackStage: 1
+  fallbackLevel: 1
+  fallbackGlitchIntensity: 0
+  fallbackColorIntensity: 0.65
+  fallbackColorSpeed: 0.65
+--- !u!4 &301258998
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301258996}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &303750536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13263,7 +13335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: d5e7d9e42b1b7064b9ed1046d6d3ae52, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 14764dbebab5c914f97bb6dc2c2793a5, type: 2}
     - target: {fileID: 919132149155446097, guid: d5e7d9e42b1b7064b9ed1046d6d3ae52, type: 3}
       propertyPath: m_Name
@@ -13309,13 +13381,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 305550758}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0.47856373, y: 0.52055436, z: 0.52055424, w: 0.47856373}
+  m_LocalPosition: {x: 0.611, y: 0, z: 2.568}
   m_LocalScale: {x: 35.82924, y: 35.829247, z: 35.829247}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2016867096}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 94.813}
 --- !u!23 &305550760
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14109,7 +14181,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -14944,7 +15016,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 619e5a8991191984390e82e506306d8e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PlanarMirror
   viewer: {fileID: 524544477}
   surface: {fileID: 344338698}
@@ -15054,7 +15126,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.search.1
   displayName: Belge
@@ -15138,7 +15210,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -15284,7 +15356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 500f5479c112cea4b9154bf8ffa42a5b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e1c1743fb3a580845aba1969397d5b0d, type: 2}
     - target: {fileID: 919132149155446097, guid: 500f5479c112cea4b9154bf8ffa42a5b, type: 3}
       propertyPath: m_Name
@@ -15776,7 +15848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 4ff42666353da40458e38212daa7a36f, type: 2}
     - target: {fileID: 919132149155446097, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
       propertyPath: m_Name
@@ -15854,7 +15926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e6c03e922d938a84ebaf179b28161dd7, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 4b15d527f042ab04eb41d9e33a6091ea, type: 2}
     - target: {fileID: 919132149155446097, guid: e6c03e922d938a84ebaf179b28161dd7, type: 3}
       propertyPath: m_Name
@@ -16982,7 +17054,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -17322,7 +17394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 41952617d08b15e439e65a7d1884ba74, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 7f0c9402230ab594ea5810304d255e32, type: 2}
     - target: {fileID: 919132149155446097, guid: 41952617d08b15e439e65a7d1884ba74, type: 3}
       propertyPath: m_Name
@@ -17876,7 +17948,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -18467,7 +18539,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
     m_Mode: 3
@@ -18507,10 +18579,10 @@ MonoBehaviour:
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName:
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &414211504
@@ -18523,7 +18595,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.115, b: 0.1, a: 0.92}
@@ -19145,7 +19217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: cec308d76a58f7c41948490be96d63ed, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 0d7923ac4eb9d3248a17cbf9e39a6801, type: 2}
     - target: {fileID: 919132149155446097, guid: cec308d76a58f7c41948490be96d63ed, type: 3}
       propertyPath: m_Name
@@ -19739,7 +19811,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -20064,7 +20136,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d0d9a0425d64cc46a7b19fcbde6d0bd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.VisibleLightRoute
   waypoints:
   - {fileID: 1754667258}
@@ -20220,7 +20292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 09238ad98b6f2fc41b15dede6ba1bfba, type: 2}
     - target: {fileID: 919132149155446097, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: m_Name
@@ -20465,7 +20537,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
@@ -20666,7 +20738,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -21229,7 +21301,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 59e87e38f63b3644fa7506afb963f63a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 541b11f427f9bad458977361d34886dd, type: 2}
     - target: {fileID: 919132149155446097, guid: 59e87e38f63b3644fa7506afb963f63a, type: 3}
       propertyPath: m_Name
@@ -21617,7 +21689,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.61, g: 0.49, b: 0.3, a: 1}
@@ -21917,7 +21989,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -22123,7 +22195,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -22420,7 +22492,7 @@ Transform:
   m_GameObject: {fileID: 485433974}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071069, y: 0, z: 0, w: 0.7071067}
-  m_LocalPosition: {x: 0.04345736, y: -0.061, z: -0.223}
+  m_LocalPosition: {x: 0.38051575, y: -0.061170198, z: -0.9493057}
   m_LocalScale: {x: 39.0419, y: 39.0419, z: 39.0419}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22600,7 +22672,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e7a3506f45c7874f9be6b0a28bfe0f2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.SearchPhysicsSpill
   drawer: {fileID: 644320002}
   presentation: {fileID: 888040429}
@@ -23457,7 +23529,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -23737,7 +23809,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 063cbaf8a5baf434986c0020862a7530, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 0755ecc6670badf4488e2ba6528d253c, type: 2}
     - target: {fileID: 919132149155446097, guid: 063cbaf8a5baf434986c0020862a7530, type: 3}
       propertyPath: m_Name
@@ -24171,7 +24243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -24249,7 +24321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: f54bc38ed6cf4324d88fec2d869ad260, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 1d2d7c8429f61434987bd3452a533fe4, type: 2}
     - target: {fileID: 919132149155446097, guid: f54bc38ed6cf4324d88fec2d869ad260, type: 3}
       propertyPath: m_Name
@@ -24723,7 +24795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -24749,7 +24821,7 @@ GameObject:
   m_Component:
   - component: {fileID: 522701715}
   m_Layer: 0
-  m_Name: Week4_ViewPivot
+  m_Name: Day2_StableView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24763,13 +24835,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522701714}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1271573, y: 0.023981897, z: 0.04916076, w: 0.99037325}
-  m_LocalPosition: {x: -0.033504874, y: 0.08930656, z: 0.08830108}
-  m_LocalScale: {x: 0.55555564, y: 0.5555556, z: 0.55555564}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.62, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 535883667}
-  m_Father: {fileID: 2007538328}
+  m_Father: {fileID: 40548981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &523700326
 GameObject:
@@ -24955,6 +25027,7 @@ GameObject:
   - component: {fileID: 524544477}
   - component: {fileID: 524544476}
   - component: {fileID: 524544478}
+  - component: {fileID: 524544479}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -25047,7 +25120,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
@@ -25081,6 +25154,23 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &524544479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 524544474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68e27dc0d3b498e42ab5e6516f9fa7f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.RetroCameraLook
+  shader: {fileID: 4800000, guid: 6719a0f6125da1440a5622142b853328, type: 3}
+  pixelHeight: 480
+  pixelStrength: 0.65
+  burstInterval: {x: 18, y: 35}
+  burstDuration: 0.28
 --- !u!1 &526477912
 GameObject:
   m_ObjectHideFlags: 0
@@ -25355,7 +25445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: d122d65140341954cbc2e619f56b3c74, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 293f93a1ac996c442808c156caec6bd2, type: 2}
     - target: {fileID: 919132149155446097, guid: d122d65140341954cbc2e619f56b3c74, type: 3}
       propertyPath: m_Name
@@ -25441,7 +25531,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -25554,7 +25644,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80087e3839130a742bd15bfd01c17d92, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.CameraNoiseLayer
   presentation: {fileID: 888040429}
   maxDegrees: 0.25
@@ -25844,7 +25934,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8753370285664273335, guid: 7a77705ebdf9dd641ae10816ab47a4af, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 24a743e9013314a46a3507e80bd61c1a, type: 2}
     - target: {fileID: -8679921383154817045, guid: 7a77705ebdf9dd641ae10816ab47a4af, type: 3}
       propertyPath: m_LocalScale.x
@@ -25908,11 +25998,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1454568849419671780, guid: 7a77705ebdf9dd641ae10816ab47a4af, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b1f53f316d0cc284a972db4964ab9fc3, type: 2}
     - target: {fileID: 6341232440523022669, guid: 7a77705ebdf9dd641ae10816ab47a4af, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ee2c8fe98f3549047bab0af2cf80bb9c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26256,7 +26346,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &554418920
@@ -26269,7 +26359,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.2.1
   displayName: Belgeyi kenara it
@@ -26637,7 +26727,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 4461f77aba06d354f8fc1392d8201297, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 422289e60587b884497baf965cff984c, type: 2}
     - target: {fileID: 919132149155446097, guid: 4461f77aba06d354f8fc1392d8201297, type: 3}
       propertyPath: m_Name
@@ -27503,7 +27593,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 05821571db2840540bcd8ad298fa2678, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: eb352457c213eeb4cbca9eb0b7cd915f, type: 2}
     - target: {fileID: 919132149155446097, guid: 05821571db2840540bcd8ad298fa2678, type: 3}
       propertyPath: m_Name
@@ -28192,7 +28282,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6f1ea79273efc6547a980f40d8817455, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e71824164ea7b164cbb6b5a8a8652cfc, type: 2}
     - target: {fileID: 919132149155446097, guid: 6f1ea79273efc6547a980f40d8817455, type: 3}
       propertyPath: m_Name
@@ -29685,7 +29775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 8533c8f94239e79438f0c73ea29e782a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 4736819b98c078a43a6d74f405fa5d4e, type: 2}
     - target: {fileID: 919132149155446097, guid: 8533c8f94239e79438f0c73ea29e782a, type: 3}
       propertyPath: m_Name
@@ -30665,12 +30755,12 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.drawer.1
   displayName: "\xC7ekmece 2"
   kind: 1
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
@@ -30749,7 +30839,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -30995,7 +31085,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -31112,7 +31202,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -31471,7 +31561,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -32134,7 +32224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 4ff42666353da40458e38212daa7a36f, type: 2}
     - target: {fileID: 919132149155446097, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
       propertyPath: m_Name
@@ -33117,7 +33207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -33428,7 +33518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: eb60144a6fe2f7443b6c34fcc3e3a81b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 26211aadb10e2104088690b26e3dc3f5, type: 2}
     - target: {fileID: 919132149155446097, guid: eb60144a6fe2f7443b6c34fcc3e3a81b, type: 3}
       propertyPath: m_Name
@@ -33746,7 +33836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: fc3b30559450d5d4693a728049675e4e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 89cad30ecc2777c4f9f87c8cda56dd67, type: 2}
     - target: {fileID: 919132149155446097, guid: fc3b30559450d5d4693a728049675e4e, type: 3}
       propertyPath: m_Name
@@ -34034,7 +34124,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -34407,7 +34497,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: a232420ed07e94d4185a3a25c24ffa58, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 753918ca4f1175d4fbc38532f5ca829d, type: 2}
     - target: {fileID: 919132149155446097, guid: a232420ed07e94d4185a3a25c24ffa58, type: 3}
       propertyPath: m_Name
@@ -34471,12 +34561,12 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.drawer.0
   displayName: "\xC7ekmece 1"
   kind: 1
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
@@ -35090,15 +35180,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2664098864995057252, guid: 5c48a180aaea16a45992d03792bd73da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 320ff8e1f3b73774ab155be1280db56c, type: 2}
     - target: {fileID: 5866666021909216657, guid: 5c48a180aaea16a45992d03792bd73da, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: d1da8e1fd38dc0540b4214c6f26ba7e5, type: 2}
     - target: {fileID: 5866666021909216657, guid: 5c48a180aaea16a45992d03792bd73da, type: 3}
       propertyPath: m_WarningMessage
-      value:
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 5c48a180aaea16a45992d03792bd73da, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -36694,12 +36784,12 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.drawer.2
   displayName: "\xC7ekmece 3"
   kind: 1
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
@@ -36829,7 +36919,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: f433c1c0f4e56f445b0ebf26ae54916f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 1464ed0692f61fd4fb6ead595ae21977, type: 2}
     - target: {fileID: 919132149155446097, guid: f433c1c0f4e56f445b0ebf26ae54916f, type: 3}
       propertyPath: m_Name
@@ -37165,7 +37255,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 02a4fa7fbc0a98745b55cae3c34bb55e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 8b7fa26e7451f184290a3ca5d275cd86, type: 2}
     - target: {fileID: 919132149155446097, guid: 02a4fa7fbc0a98745b55cae3c34bb55e, type: 3}
       propertyPath: m_Name
@@ -37454,7 +37544,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 5e51f1c6eeb9e5c46a47565468c450ef, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 7ebfe14d7c3261845bbf6c98a7f5b307, type: 2}
     - target: {fileID: 919132149155446097, guid: 5e51f1c6eeb9e5c46a47565468c450ef, type: 3}
       propertyPath: m_Name
@@ -37753,7 +37843,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd18bb110644ce64ab247848047770c7, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.DayTwoFlow
   mirror: {fileID: 1398117630}
   jewelry: {fileID: 1470711124}
@@ -37961,7 +38051,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -38542,7 +38632,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 454bde99be3df6e4080560b23fdf55c9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: a9f78c70412d403498ee8dc0499d0128, type: 2}
     - target: {fileID: 919132149155446097, guid: 454bde99be3df6e4080560b23fdf55c9, type: 3}
       propertyPath: m_Name
@@ -39509,7 +39599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6b3619123ff9ccb469a220c2ab6fb320, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 49c9b78f1eb7f0a42a341e68b6217241, type: 2}
     - target: {fileID: 919132149155446097, guid: 6b3619123ff9ccb469a220c2ab6fb320, type: 3}
       propertyPath: m_Name
@@ -39587,7 +39677,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1c2af1bfa7ea1a544bc93c7c4ee7883e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: eac6a23cedbda49489462be3df691983, type: 2}
     - target: {fileID: 919132149155446097, guid: 1c2af1bfa7ea1a544bc93c7c4ee7883e, type: 3}
       propertyPath: m_Name
@@ -39809,7 +39899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: fdb782aa9b1df2e48a92fd04682bdcd4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 3c660c7b37bab1740b0d6af7c629ad1a, type: 2}
     - target: {fileID: 919132149155446097, guid: fdb782aa9b1df2e48a92fd04682bdcd4, type: 3}
       propertyPath: m_Name
@@ -40426,7 +40516,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -40572,7 +40662,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: b0f7ded02ef73aa44859f5a4a752c3a4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: fae6d3420435ea84c8ece053688baa4f, type: 2}
     - target: {fileID: 919132149155446097, guid: b0f7ded02ef73aa44859f5a4a752c3a4, type: 3}
       propertyPath: m_Name
@@ -40913,12 +41003,12 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.wardrobe.1
   displayName: "Dolap kapa\u011F\u0131"
   kind: 0
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
@@ -41615,7 +41705,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -41946,7 +42036,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 20
@@ -42127,7 +42217,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcfe03294ea9d3a48a06c62a5590b098, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.Week4Sandbox
   presentation: {fileID: 888040429}
   spills:
@@ -42146,7 +42236,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a9b39d115ffe764da03547cd2a8ba7c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PickupDustTrace
   item: {fileID: 1470711124}
   trace: {fileID: 376612867}
@@ -42161,7 +42251,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 100
@@ -42178,7 +42268,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 513ee6c73286fba4f9193ca5b26c2d97, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PhasePresentation
   targetVolume: {fileID: 888040428}
   profiles:
@@ -42503,7 +42593,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -42923,7 +43013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -43537,7 +43627,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -44682,7 +44772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -45768,7 +45858,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 3e8c5f662f4b3934cac0e9c06ac4ec2a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: af00797284f78134db420445f5058c3d, type: 2}
     - target: {fileID: 919132149155446097, guid: 3e8c5f662f4b3934cac0e9c06ac4ec2a, type: 3}
       propertyPath: m_Name
@@ -45827,7 +45917,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -45973,7 +46063,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6171244fbb7bd7740b30b68255e61735, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: bbc16b93fcd14514db4809ebfbe21d7b, type: 2}
     - target: {fileID: 919132149155446097, guid: 6171244fbb7bd7740b30b68255e61735, type: 3}
       propertyPath: m_Name
@@ -46126,7 +46216,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 0.88, g: 0.85, b: 0.76, a: 1}
@@ -46387,7 +46477,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e7a3506f45c7874f9be6b0a28bfe0f2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.SearchPhysicsSpill
   drawer: {fileID: 724545297}
   presentation: {fileID: 888040429}
@@ -46665,12 +46755,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.entrance
   displayName: "Giri\u015F kap\u0131s\u0131"
   kind: 0
-  description:
+  description: 
   available: 0
   unavailableMessage: "\xC7\u0131kmadan \xF6nce satacak bir \u015Fey bul."
   canLock: 0
@@ -46837,7 +46927,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &987098350
@@ -46850,7 +46940,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.1.1
   displayName: Belgeyi kenara it
@@ -47265,7 +47355,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &997883375
@@ -47278,7 +47368,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.2.0
   displayName: "Foto\u011Fraf\u0131 kenara it"
@@ -48245,7 +48335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -49477,7 +49567,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 921240545502d1f42aff69cde32ecc06, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: de3085d013862e143a125f5b37152371, type: 2}
     - target: {fileID: 919132149155446097, guid: 921240545502d1f42aff69cde32ecc06, type: 3}
       propertyPath: m_Name
@@ -49839,7 +49929,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6ba08fe513fb94a46828c23c0a7e5400, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: cf8977e54f40e0449bbf8b6d89553e48, type: 2}
     - target: {fileID: 919132149155446097, guid: 6ba08fe513fb94a46828c23c0a7e5400, type: 3}
       propertyPath: m_Name
@@ -50039,11 +50129,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2664098864995057252, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b84e0f72ffc4cf24d80580b76830da75, type: 2}
     - target: {fileID: 5866666021909216657, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: 2177e0955128c53498749bd234a6b05c, type: 2}
     - target: {fileID: 5866666021909216657, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -50086,7 +50176,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 824bdf12b48d8ce4682ab6848512cedc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.InteractionObjectGlow
   target: {fileID: 1046492825}
   haloMaterial: {fileID: 2100000, guid: c8a2f66d920df3f45aad6f0740827db8, type: 2}
@@ -50101,7 +50191,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16145812ed413ed49bff43663fe828ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.NPC.DealerGetOnce
   playerAnimator: {fileID: 0}
 --- !u!114 &1046492825
@@ -50114,7 +50204,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: street.dealer
   displayName: "Torbac\u0131"
@@ -50143,7 +50233,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 1236996034}
@@ -50155,7 +50245,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 0}
@@ -50167,7 +50257,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
 --- !u!136 &1046492826
@@ -50435,7 +50525,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 59e87e38f63b3644fa7506afb963f63a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 541b11f427f9bad458977361d34886dd, type: 2}
     - target: {fileID: 919132149155446097, guid: 59e87e38f63b3644fa7506afb963f63a, type: 3}
       propertyPath: m_Name
@@ -51083,7 +51173,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -51321,7 +51411,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3dcae0f6c94beb34ab6e8380df22d606, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.MenuController
 --- !u!224 &1074836621 stripped
 RectTransform:
@@ -51985,7 +52075,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -52590,7 +52680,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -52740,7 +52830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: fe6f4acd114a4da47895fdff68a29b64, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: c32413589cfb0484999ca8a209d788eb, type: 2}
     - target: {fileID: 919132149155446097, guid: fe6f4acd114a4da47895fdff68a29b64, type: 3}
       propertyPath: m_Name
@@ -52990,7 +53080,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -53197,7 +53287,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -54404,7 +54494,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &1161179761
@@ -54417,7 +54507,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.1.2
   displayName: "K\xE2\u011F\u0131d\u0131 kenara it"
@@ -54679,7 +54769,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -55152,7 +55242,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: ee994cdd718aedd4f8f891a59a8ba826, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e337e1adb97564844b47cdbeda34a767, type: 2}
     - target: {fileID: 919132149155446097, guid: ee994cdd718aedd4f8f891a59a8ba826, type: 3}
       propertyPath: m_Name
@@ -55230,7 +55320,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6ba08fe513fb94a46828c23c0a7e5400, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: cf8977e54f40e0449bbf8b6d89553e48, type: 2}
     - target: {fileID: 919132149155446097, guid: 6ba08fe513fb94a46828c23c0a7e5400, type: 3}
       propertyPath: m_Name
@@ -55308,7 +55398,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 60f5e72d337954d4f8eef2afa568bdc4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 7b16c0a8e6296b74fab3d168fe5ab513, type: 2}
     - target: {fileID: 919132149155446097, guid: 60f5e72d337954d4f8eef2afa568bdc4, type: 3}
       propertyPath: m_Name
@@ -56599,7 +56689,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e7a3506f45c7874f9be6b0a28bfe0f2, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.SearchPhysicsSpill
   drawer: {fileID: 782185845}
   presentation: {fileID: 888040429}
@@ -56688,7 +56778,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -56939,7 +57029,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -57333,7 +57423,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d0d9a0425d64cc46a7b19fcbde6d0bd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.VisibleLightRoute
   waypoints:
   - {fileID: 767005698}
@@ -57494,7 +57584,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -57789,7 +57879,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.wardrobe.search.1
   displayName: "Dolab\u0131 ara\u015Ft\u0131r"
@@ -58681,7 +58771,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: b0f7ded02ef73aa44859f5a4a752c3a4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: fae6d3420435ea84c8ece053688baa4f, type: 2}
     - target: {fileID: 919132149155446097, guid: b0f7ded02ef73aa44859f5a4a752c3a4, type: 3}
       propertyPath: m_Name
@@ -58763,12 +58853,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.bed
   displayName: Yatak
   kind: 4
-  description:
+  description: 
   available: 0
   unavailableMessage: "Yatak \u2014 \xD6nce yapmam gerekenleri tamamlamal\u0131y\u0131m."
   canLock: 0
@@ -59083,7 +59173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 09238ad98b6f2fc41b15dede6ba1bfba, type: 2}
     - target: {fileID: 919132149155446097, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: m_Name
@@ -59557,7 +59647,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 983b222b9c493df4bb0ec0addbfdee6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 6ec8fb9c664d4374f81c7e59b22ef8f5, type: 2}
     - target: {fileID: 919132149155446097, guid: 983b222b9c493df4bb0ec0addbfdee6f, type: 3}
       propertyPath: m_Name
@@ -59751,7 +59841,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6171244fbb7bd7740b30b68255e61735, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: bbc16b93fcd14514db4809ebfbe21d7b, type: 2}
     - target: {fileID: 919132149155446097, guid: 6171244fbb7bd7740b30b68255e61735, type: 3}
       propertyPath: m_Name
@@ -60832,7 +60922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: ca4e4aafa6b4ead43a36411e812374a4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 7779801dd12f79e4fb5f73fe133b51f3, type: 2}
     - target: {fileID: 919132149155446097, guid: ca4e4aafa6b4ead43a36411e812374a4, type: 3}
       propertyPath: m_Name
@@ -61291,7 +61381,7 @@ Transform:
   m_GameObject: {fileID: 1315623168}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.52257574, y: -0.00026387224, z: -1.1260653}
   m_LocalScale: {x: 15.617697, y: 15.617701, z: 15.617701}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61416,7 +61506,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -62157,7 +62247,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e15c9c460d640c43b801b0383c19b54, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Endings.PrototypeQte
   successScene: Assets/_Undertow/Scenes/Game/EndingHospital.unity
   failureScene: Assets/_Undertow/Scenes/Game/EndingDeath.unity
@@ -62400,7 +62490,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 835cea45a90bbe349874c0639008c066, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 0
   baseVolume: 1
@@ -63240,7 +63330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 25119b3b397f30b4cbbe0dddf5c2e6e2, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: f40aa777b156de1469e3e5b360ba1837, type: 2}
     - target: {fileID: 919132149155446097, guid: 25119b3b397f30b4cbbe0dddf5c2e6e2, type: 3}
       propertyPath: m_Name
@@ -63327,7 +63417,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 505205e5a758ae640a10c6fb0bc90eb9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InformationArea
   stableId: home.entry.info
   message: "E: etkile\u015Fim. Kap\u0131 kapal\u0131yken F: oda kap\u0131s\u0131n\u0131
@@ -63903,7 +63993,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -64231,7 +64321,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -64647,7 +64737,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &1386763119
@@ -64660,7 +64750,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.1.0
   displayName: "Foto\u011Fraf\u0131 kenara it"
@@ -65196,7 +65286,7 @@ Transform:
   m_GameObject: {fileID: 1393480887}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071069, y: 0, z: 0, w: 0.7071067}
-  m_LocalPosition: {x: 0.04094121, y: -0.05282981, z: -0.2526943}
+  m_LocalPosition: {x: 0.378, y: -0.053, z: -0.979}
   m_LocalScale: {x: 39.0419, y: 39.0419, z: 39.0419}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -65321,7 +65411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -65615,12 +65705,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.mirror
   displayName: Ayna
   kind: 4
-  description:
+  description: 
   available: 0
   unavailableMessage: "\xD6nce uyanmal\u0131s\u0131n."
   canLock: 0
@@ -65675,7 +65765,6 @@ Transform:
   - {fileID: 376612870}
   - {fileID: 2128134292}
   - {fileID: 724607810}
-  - {fileID: 1702815410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1400843467
@@ -65721,7 +65810,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -66627,7 +66716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: aa702148fc64ea0409d4405ed2ac54b6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 6fe495f1e247b394f8413a4b934be7a1, type: 2}
     - target: {fileID: 919132149155446097, guid: aa702148fc64ea0409d4405ed2ac54b6, type: 3}
       propertyPath: m_Name
@@ -67942,7 +68031,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -68536,7 +68625,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 71d45771a13cdc045ac34679655b7f77, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 1741fbb11c65bea4db6499a88b7e16a7, type: 2}
     - target: {fileID: 919132149155446097, guid: 71d45771a13cdc045ac34679655b7f77, type: 3}
       propertyPath: m_Name
@@ -68721,12 +68810,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.jewelry
   displayName: "M\xFCcevher"
   kind: 2
-  description:
+  description: 
   available: 0
   unavailableMessage: "\xD6nce aynaya bak ve kahvalt\u0131ya git."
   canLock: 0
@@ -68954,7 +69043,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03888b1a38bcd4f478957e34ea461c08, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.InteractionAvailabilityGlow
   haloMaterial: {fileID: 2100000, guid: c8a2f66d920df3f45aad6f0740827db8, type: 2}
 --- !u!4 &1476096752
@@ -69468,12 +69557,12 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.wardrobe.0
   displayName: "Dolap kapa\u011F\u0131"
   kind: 0
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
@@ -70146,7 +70235,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e26bcd10680f1304e83da64db8eee9d5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 7b6afbd943a21354cafed7e4b264c638, type: 2}
     - target: {fileID: 919132149155446097, guid: e26bcd10680f1304e83da64db8eee9d5, type: 3}
       propertyPath: m_Name
@@ -70421,7 +70510,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e3b21377ab29b041bedb8b8673b6168, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingFromTextures
   front: {fileID: 945970678, guid: 1635d195ade92564ab2973de9a9ccbcb, type: 3}
   back: {fileID: 1016876714, guid: 1635d195ade92564ab2973de9a9ccbcb, type: 3}
@@ -70996,11 +71085,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 4eafc489f31ddf64e82634f31ae40081, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: c85ec1f0b1d4dc04f9b3e085c8a6befd, type: 2}
     - target: {fileID: 6602508436842350390, guid: 4eafc489f31ddf64e82634f31ae40081, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8ccef3574ce1e643ad2f34a3303e5bf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -71168,7 +71257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -71346,7 +71435,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -71534,7 +71623,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -71593,7 +71682,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -72084,7 +72173,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -72566,7 +72655,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 692c856616b28e845b98f372dcfac5bd, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: d7c9923dd754fca42b9aa8ca976896d0, type: 2}
     - target: {fileID: 919132149155446097, guid: 692c856616b28e845b98f372dcfac5bd, type: 3}
       propertyPath: m_Name
@@ -73263,7 +73352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -73341,7 +73430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 4ff42666353da40458e38212daa7a36f, type: 2}
     - target: {fileID: 919132149155446097, guid: 1bd9f3ea7d7932348ad367f3f027424d, type: 3}
       propertyPath: m_Name
@@ -73501,7 +73590,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -73989,7 +74078,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: d3c85591ddce30c4195c6bb9068c0ee1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 5d5ff1b9628dad44aa18ecf380a00773, type: 2}
     - target: {fileID: 919132149155446097, guid: d3c85591ddce30c4195c6bb9068c0ee1, type: 3}
       propertyPath: m_Name
@@ -74067,7 +74156,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -74950,7 +75039,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -75453,7 +75542,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -76864,7 +76953,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 608321761475470972, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.7069371
+      value: 0.706937
       objectReference: {fileID: 0}
     - target: {fileID: 608321761475470972, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.y
@@ -76872,7 +76961,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 608321761475470972, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.015448277
+      value: -0.015448275
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_Name
@@ -76900,7 +76989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2559285840627121667, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.003988212
+      value: -0.0039882115
       objectReference: {fileID: 0}
     - target: {fileID: 2559285840627121667, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.y
@@ -76908,7 +76997,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2559285840627121667, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.70712405
+      value: 0.707124
       objectReference: {fileID: 0}
     - target: {fileID: 2563496969622287784, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -76932,7 +77021,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2664098864995057252, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: dc56320eaca240a4bae5d261f3975db1, type: 2}
     - target: {fileID: 6000407479487422213, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -76952,19 +77041,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9698696
+      value: 0.9698697
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.06049894
+      value: -0.060498945
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.025316605
+      value: -0.025316607
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.23463117
+      value: -0.23463118
       objectReference: {fileID: 0}
     - target: {fileID: 6515712193588681746, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -77283,7 +77372,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -77525,12 +77614,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.bedroom.door
   displayName: "Oda kap\u0131s\u0131"
   kind: 0
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 1
@@ -78166,7 +78255,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -78312,7 +78401,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 59e87e38f63b3644fa7506afb963f63a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 541b11f427f9bad458977361d34886dd, type: 2}
     - target: {fileID: 919132149155446097, guid: 59e87e38f63b3644fa7506afb963f63a, type: 3}
       propertyPath: m_Name
@@ -78390,7 +78479,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -78499,7 +78588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: f433c1c0f4e56f445b0ebf26ae54916f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 1464ed0692f61fd4fb6ead595ae21977, type: 2}
     - target: {fileID: 919132149155446097, guid: f433c1c0f4e56f445b0ebf26ae54916f, type: 3}
       propertyPath: m_Name
@@ -78577,7 +78666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 09238ad98b6f2fc41b15dede6ba1bfba, type: 2}
     - target: {fileID: 919132149155446097, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: m_Name
@@ -78643,7 +78732,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 31534949a9f306d4bb6e282cec199f70, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 758f5fcd90fb36947bd470a2dbf3d696, type: 2}
     - target: {fileID: 919132149155446097, guid: 31534949a9f306d4bb6e282cec199f70, type: 3}
       propertyPath: m_Name
@@ -78685,8 +78774,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702815409}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.57864046, z: -0, w: 0.81558275}
-  m_LocalPosition: {x: -2.5, y: 0.80163187, z: 0.39999962}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -3.9512253, y: 0.6677027, z: 0.6502323}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -78707,7 +78796,7 @@ Transform:
   - {fileID: 422907327}
   - {fileID: 1657644962}
   - {fileID: 1675680584}
-  m_Father: {fileID: 1398577370}
+  m_Father: {fileID: 278334255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1702815411
 MonoBehaviour:
@@ -78719,7 +78808,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0ecd5a71febca541ae2399aded5f0b1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.NPC.MotherDayTwoLook
   head: {fileID: 986005307}
   body: {fileID: 1702815410}
@@ -79526,7 +79615,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &1719491819
@@ -79539,7 +79628,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.2.2
   displayName: "K\xE2\u011F\u0131d\u0131 kenara it"
@@ -79971,7 +80060,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6e708cd8e413a47458b48641524bb110, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 19d706e80410d744e8e88c22d053316c, type: 2}
     - target: {fileID: 919132149155446097, guid: 6e708cd8e413a47458b48641524bb110, type: 3}
       propertyPath: m_Name
@@ -80291,7 +80380,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -80405,7 +80494,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e691ada5a5c07814a8e70f24b5f01a51, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: dc7d8158f8ec6cb4b89f02df7ae187df, type: 2}
     - target: {fileID: 919132149155446097, guid: e691ada5a5c07814a8e70f24b5f01a51, type: 3}
       propertyPath: m_Name
@@ -80573,7 +80662,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 09238ad98b6f2fc41b15dede6ba1bfba, type: 2}
     - target: {fileID: 919132149155446097, guid: 6461409a11bbeb4419d85244a460b0e3, type: 3}
       propertyPath: m_Name
@@ -80722,7 +80811,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -80872,7 +80961,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: d1a881d9ba61e5d41bb397b13c1d79b9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b31e12dda2c5d0347af525bc54e8b41b, type: 2}
     - target: {fileID: 919132149155446097, guid: d1a881d9ba61e5d41bb397b13c1d79b9, type: 3}
       propertyPath: m_Name
@@ -81302,7 +81391,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &1769520706
@@ -81315,7 +81404,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.0.2
   displayName: "K\xE2\u011F\u0131d\u0131 kenara it"
@@ -82053,7 +82142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -82221,7 +82310,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e90f27f9b25b1394d9049994d574dfc1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e6ea532bd1d57b545bc1e931404aa9da, type: 2}
     - target: {fileID: 919132149155446097, guid: e90f27f9b25b1394d9049994d574dfc1, type: 3}
       propertyPath: m_Name
@@ -82701,7 +82790,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 505205e5a758ae640a10c6fb0bc90eb9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InformationArea
   stableId: home.search.info
   message: "\xC7ekmeceleri a\xE7\u0131p i\xE7lerindeki foto\u011Fraf ve belgeleri
@@ -82977,11 +83066,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 4eafc489f31ddf64e82634f31ae40081, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: 060eb162c16ae2c4aa258b7fd4b325b2, type: 2}
     - target: {fileID: 6602508436842350390, guid: 4eafc489f31ddf64e82634f31ae40081, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8ccef3574ce1e643ad2f34a3303e5bf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83421,7 +83510,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &1828518606
@@ -83434,7 +83523,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.0.0
   displayName: "Foto\u011Fraf\u0131 kenara it"
@@ -83642,7 +83731,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -84361,7 +84450,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -84685,7 +84774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: d1a881d9ba61e5d41bb397b13c1d79b9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b31e12dda2c5d0347af525bc54e8b41b, type: 2}
     - target: {fileID: 919132149155446097, guid: d1a881d9ba61e5d41bb397b13c1d79b9, type: 3}
       propertyPath: m_Name
@@ -85111,12 +85200,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.living.door
   displayName: "Salon kap\u0131s\u0131"
   kind: 0
-  description:
+  description: 
   available: 1
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
@@ -86174,7 +86263,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: b19e31c9a27909d459487b461cbab7e4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b2329123b90dae34fb0d1d3328f8ae7f, type: 2}
     - target: {fileID: 919132149155446097, guid: b19e31c9a27909d459487b461cbab7e4, type: 3}
       propertyPath: m_Name
@@ -86310,7 +86399,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 86a403737cbf6104c8269ca45c7f141c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 68391d7b6e74e9b4f870fdb89a0876ee, type: 2}
     - target: {fileID: 919132149155446097, guid: 86a403737cbf6104c8269ca45c7f141c, type: 3}
       propertyPath: m_Name
@@ -86744,7 +86833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: b19e31c9a27909d459487b461cbab7e4, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b2329123b90dae34fb0d1d3328f8ae7f, type: 2}
     - target: {fileID: 919132149155446097, guid: b19e31c9a27909d459487b461cbab7e4, type: 3}
       propertyPath: m_Name
@@ -87141,7 +87230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 8f2eb90ece554264ea0e133e444daccd, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e971fe47e43d576428f96da33f525d2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 8f2eb90ece554264ea0e133e444daccd, type: 3}
       propertyPath: m_Name
@@ -87294,7 +87383,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -87384,7 +87473,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 403a0795e92ec204486f504b6be530a5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e2843592ca14fde41a58aff8d51379b8, type: 2}
     - target: {fileID: 919132149155446097, guid: 403a0795e92ec204486f504b6be530a5, type: 3}
       propertyPath: m_Name
@@ -87411,6 +87500,7 @@ GameObject:
   - component: {fileID: 1915022417}
   - component: {fileID: 1915022415}
   - component: {fileID: 1915022416}
+  - component: {fileID: 1915022418}
   m_Layer: 0
   m_Name: DayTwo_ExitCamera
   m_TagString: Untagged
@@ -87479,7 +87569,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
@@ -87521,13 +87611,30 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1915022414}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.09807619, y: 0.24205486, z: -0.024601372, w: 0.96497947}
-  m_LocalPosition: {x: -22.45, y: 2.436632, z: -12.15}
+  m_LocalRotation: {x: 0.087225124, y: -0, z: -0, w: 0.99618864}
+  m_LocalPosition: {x: -20.956335, y: 2.436632, z: -12.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 798823177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1915022418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915022414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68e27dc0d3b498e42ab5e6516f9fa7f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.RetroCameraLook
+  shader: {fileID: 4800000, guid: 6719a0f6125da1440a5622142b853328, type: 3}
+  pixelHeight: 480
+  pixelStrength: 0.65
+  burstInterval: {x: 18, y: 35}
+  burstDuration: 0.28
 --- !u!1 &1915791936
 GameObject:
   m_ObjectHideFlags: 0
@@ -87572,7 +87679,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: home.search.2
   displayName: "\xC7ekmeceyi ara\u015Ft\u0131r"
@@ -88621,7 +88728,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0c75b0140b7bad34aa7547f8794ab591, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e78ac129ec235814aae8d565aeb2e921, type: 2}
     - target: {fileID: 919132149155446097, guid: 0c75b0140b7bad34aa7547f8794ab591, type: 3}
       propertyPath: m_Name
@@ -88911,11 +89018,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2664098864995057252, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: b84e0f72ffc4cf24d80580b76830da75, type: 2}
     - target: {fileID: 5866666021909216657, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: f78f092f9c3bfc54c95055a5164d18d5, type: 2}
     - target: {fileID: 5866666021909216657, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -88927,10 +89034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -3321919801592875672, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 522701715}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
 --- !u!4 &1942377072 stripped
@@ -89005,7 +89109,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: ea032e87c6ee900408530523f7a40192, type: 2}
     - target: {fileID: 919132149155446097, guid: 2708bff57878c7747b6951ccee36bc31, type: 3}
       propertyPath: m_Name
@@ -89777,7 +89881,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
@@ -89948,7 +90052,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 3ce8fbc54edbf8b4ea335cff270aa4fb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 91706d40b62db304c876ac64bb256e3f, type: 2}
     - target: {fileID: 919132149155446097, guid: 3ce8fbc54edbf8b4ea335cff270aa4fb, type: 3}
       propertyPath: m_Name
@@ -91329,11 +91433,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2006144818}
   m_Mesh: {fileID: 5461320835613783329, guid: 05821571db2840540bcd8ad298fa2678, type: 3}
---- !u!4 &2007538328 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -3321919801592875672, guid: a167cb00447ddd340b36bda8b64c9c04, type: 3}
-  m_PrefabInstance: {fileID: 1942377071}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2007787761
 GameObject:
   m_ObjectHideFlags: 0
@@ -91580,7 +91679,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -92041,7 +92140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 6b3619123ff9ccb469a220c2ab6fb320, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 49c9b78f1eb7f0a42a341e68b6217241, type: 2}
     - target: {fileID: 919132149155446097, guid: 6b3619123ff9ccb469a220c2ab6fb320, type: 3}
       propertyPath: m_Name
@@ -92213,7 +92312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3336152666366407747, guid: 54c8a921e6a1203449ccb12ab480a3de, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 5ffc2c87587f8b8468fc65f7e4a5e0d5, type: 2}
     - target: {fileID: 919132149155446097, guid: 54c8a921e6a1203449ccb12ab480a3de, type: 3}
       propertyPath: m_Name
@@ -92233,7 +92332,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7485242654619041881, guid: 54c8a921e6a1203449ccb12ab480a3de, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 5ffc2c87587f8b8468fc65f7e4a5e0d5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -94114,7 +94213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -94921,7 +95020,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a457bd76f1b6d94693451791ad9ae27, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.PushableSearchProp
   viewer: {fileID: 524544477}
 --- !u!114 &2095043886
@@ -94934,7 +95033,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89cc1950b244e4043a124559a132a93f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Interaction.InteractionTarget
   stableId: week4.spill.home.drawer.0.1
   displayName: Belgeyi kenara it
@@ -95289,9 +95388,10 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7035992e840440eba78548172ca04b7d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.PrototypeDayProgression
   currentDay: 1
+  effectProgression: {fileID: 0}
 --- !u!114 &2100000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95302,7 +95402,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fd259fd801fd4793b631ed6a58e7722c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.GddInteractionConditionsPrototype
   progression: {fileID: 2100000003}
   playerRoot: {fileID: 40548981}
@@ -95314,7 +95414,7 @@ MonoBehaviour:
     requireDrugConsumed: 1
     triggerOnce: 1
     advanceDayWithFade: 1
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95325,7 +95425,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95336,7 +95436,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 0
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95347,7 +95447,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95358,7 +95458,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95369,7 +95469,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95380,7 +95480,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -95391,7 +95491,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
-    nextScenePath:
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -97000,7 +97100,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: e8b79e2b882289b4d9a7f3891d98bedc, type: 2}
     - target: {fileID: 919132149155446097, guid: bbcba2b58ca14d94c9ce0ee874315eae, type: 3}
       propertyPath: m_Name
@@ -97173,7 +97273,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -97283,7 +97383,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0f642f655525dba42b0b73c00884ec6b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: 26de60fc2d8dc794dac78069753c2891, type: 2}
     - target: {fileID: 919132149155446097, guid: 0f642f655525dba42b0b73c00884ec6b, type: 3}
       propertyPath: m_Name
@@ -97365,7 +97465,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: f7ea9ca60138dbe4c98d62a796174e75, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
-      value:
+      value: 
       objectReference: {fileID: 2100000, guid: c339d551c6033064fb125d19c5f87e80, type: 2}
     - target: {fileID: 919132149155446097, guid: f7ea9ca60138dbe4c98d62a796174e75, type: 3}
       propertyPath: m_Name
@@ -97654,3 +97754,4 @@ SceneRoots:
   - {fileID: 1867314126}
   - {fileID: 278334255}
   - {fileID: 1398577370}
+  - {fileID: 301258998}

@@ -1589,8 +1589,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 40548978}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.6087614, z: 0, w: 0.7933533}
-  m_LocalPosition: {x: -19.75, y: 0.8266319, z: -11.85}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -18.307428, y: 0.8266319, z: -13.501118}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8676,6 +8676,60 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.99, y: 2.08, z: 0.07}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &210491137
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 210491139}
+  - component: {fileID: 210491138}
+  m_Layer: 0
+  m_Name: Day_EffectProgression
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &210491138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210491137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12db380074b9aae47a2e1de52efccf82, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.DayEffectProgression
+  day: 4
+  presentation: {fileID: 888040429}
+  consumptionStage: 3
+  hasConsumption: 0
+  fallbackProfile: {fileID: 11400000, guid: 6f9e8c9c00ea4174aa4b8554e620ea0b, type: 2}
+  fallbackStage: 3
+  fallbackLevel: 2
+  fallbackGlitchIntensity: 0.4
+  fallbackColorIntensity: 0.9
+  fallbackColorSpeed: 0.85
+--- !u!4 &210491139
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210491137}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &214207177
 GameObject:
   m_ObjectHideFlags: 0
@@ -42369,6 +42423,7 @@ Transform:
   - {fileID: 973923329}
   - {fileID: 1549113843}
   - {fileID: 1645194788}
+  - {fileID: 1702815410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &925872428
@@ -56699,6 +56754,7 @@ GameObject:
   - component: {fileID: 1226518864}
   - component: {fileID: 1226518866}
   - component: {fileID: 1226518865}
+  - component: {fileID: 1226518868}
   m_Layer: 0
   m_Name: DayFour_Camera
   m_TagString: MainCamera
@@ -56817,13 +56873,30 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1226518863}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.03785667, y: -0.31597567, z: -0.012618879, w: 0.9479278}
-  m_LocalPosition: {x: -0.6499996, y: 0.7866318, z: -1.1500006}
+  m_LocalRotation: {x: 0.04105566, y: -0.3368372, z: 0.01470314, w: 0.9405525}
+  m_LocalPosition: {x: 0.792572, y: 1.2293931, z: -2.801118}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2049765684}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1226518868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226518863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68e27dc0d3b498e42ab5e6516f9fa7f4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Undertow.Presentation.RetroCameraLook
+  shader: {fileID: 4800000, guid: 6719a0f6125da1440a5622142b853328, type: 3}
+  pixelHeight: 480
+  pixelStrength: 0.65
+  burstInterval: {x: 18, y: 35}
+  burstDuration: 0.28
 --- !u!1 &1226886614
 GameObject:
   m_ObjectHideFlags: 0
@@ -60885,7 +60958,6 @@ Transform:
   - {fileID: 376612870}
   - {fileID: 1867060394}
   - {fileID: 1168141041}
-  - {fileID: 1702815410}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1301855835
@@ -71023,7 +71095,7 @@ Transform:
   m_GameObject: {fileID: 1514707189}
   serializedVersion: 2
   m_LocalRotation: {x: -0.012424655, y: -0.6586349, z: -0.010877991, w: 0.7522814}
-  m_LocalPosition: {x: -19.75, y: 1.2866318, z: -11.85}
+  m_LocalPosition: {x: -18.307428, y: 1.7293931, z: -13.501118}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -78469,7 +78541,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 608321761475470972, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.7069371
+      value: 0.706937
       objectReference: {fileID: 0}
     - target: {fileID: 608321761475470972, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.y
@@ -78477,7 +78549,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 608321761475470972, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.015448277
+      value: -0.015448275
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_Name
@@ -78505,7 +78577,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2559285840627121667, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.003988212
+      value: -0.0039882115
       objectReference: {fileID: 0}
     - target: {fileID: 2559285840627121667, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.y
@@ -78513,7 +78585,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2559285840627121667, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.70712405
+      value: 0.707124
       objectReference: {fileID: 0}
     - target: {fileID: 2563496969622287784, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -78557,19 +78629,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9698696
+      value: 0.9698697
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.06049894
+      value: -0.060498945
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.025316605
+      value: -0.025316607
       objectReference: {fileID: 0}
     - target: {fileID: 6502182839619065283, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.23463117
+      value: -0.23463118
       objectReference: {fileID: 0}
     - target: {fileID: 6515712193588681746, guid: 461a60687302da341aa04e4b7183483f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -80179,8 +80251,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702815409}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.57864046, z: -0, w: 0.81558275}
-  m_LocalPosition: {x: -3.9500008, y: 0.6677027, z: 0.14888191}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -3.9512253, y: 0.6677027, z: 0.6502323}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -80201,7 +80273,7 @@ Transform:
   - {fileID: 422907327}
   - {fileID: 1657644962}
   - {fileID: 1675680584}
-  m_Father: {fileID: 1301516223}
+  m_Father: {fileID: 921862161}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1702815411
 MonoBehaviour:
@@ -96105,6 +96177,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.PrototypeDayProgression
   currentDay: 1
+  effectProgression: {fileID: 0}
 --- !u!114 &2100000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98663,3 +98736,4 @@ SceneRoots:
   - {fileID: 1271987482}
   - {fileID: 921862161}
   - {fileID: 1301516223}
+  - {fileID: 210491139}

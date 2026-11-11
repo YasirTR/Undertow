@@ -14,6 +14,7 @@ namespace Undertow.Progression
     public sealed class DayThreeFlow : MonoBehaviour
     {
         public enum Step { Waking, LivingRoom, ReturnToRoom, Searching, CollectPowder, CloseAndLock, Mirror, Consume, Blackout }
+        public DayEffectProgression effectProgression;
         public Transform player, livingRoomPoint, bedroomPoint;
         public Camera view;
         public InteractionTarget roomDoor, entrance, mirror, powder, lockHandle;
@@ -194,6 +195,7 @@ namespace Undertow.Progression
                 if(CurrentStep==Step.CollectPowder) SetStep(Step.CloseAndLock);
                 else if(CurrentStep==Step.Consume && roomDoor.locked && DoorClosed)
                 {
+                    effectProgression?.RecordConsumption();
                     SetStep(Step.Blackout);
                     routine=StartCoroutine(Blackout());
                 }

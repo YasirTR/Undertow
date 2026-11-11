@@ -20,11 +20,29 @@ namespace Undertow.Presentation
         [Range(0,1)] public float colorDriftIntensity = .85f;
         [Range(.05f,1)] public float colorDriftSpeed = .3f;
         public VisualStage Stage { get; private set; }
-        public float ShakeStrength => Stage == VisualStage.Search ? .85f : Stage == VisualStage.Collapse ? .65f : Stage == VisualStage.Withdrawal ? .15f : 0;
-        public float GlitchStrength => (Stage == VisualStage.Search ? 1f : Stage == VisualStage.Collapse ? .85f : Stage == VisualStage.Withdrawal ? .25f : 0) * glitchIntensity;
+        public sealed class EffectState
+        {
+            public VolumeProfile profile;
+            public VisualStage stage;
+            public float shake, glitch, mirror, colorIntensity, colorSpeed;
+        }
+        private EffectState carriedEffects;
+        public VisualStage EffectStage => carriedEffects != null ? carriedEffects.stage : Stage;
+        public VolumeProfile EffectProfile => carriedEffects != null ? carriedEffects.profile : profiles != null && profiles.Length > (int)Stage ? profiles[(int)Stage] : null;
+        static float ShakeFor(VisualStage stage) => stage == VisualStage.Search ? .85f : stage == VisualStage.Collapse ? .65f : stage == VisualStage.Withdrawal ? .15f : 0;
+        static float GlitchFor(VisualStage stage) => stage == VisualStage.Search ? 1f : stage == VisualStage.Collapse ? .85f : stage == VisualStage.Withdrawal ? .25f : 0;
+        static float MirrorFor(VisualStage stage) => stage == VisualStage.Normal || stage == VisualStage.Hospital ? 0 : stage == VisualStage.FirstUse ? .12f : stage == VisualStage.Withdrawal ? .3f : .65f;
+        public float ShakeStrength => carriedEffects != null ? carriedEffects.shake : ShakeFor(Stage);
+        public float GlitchStrength => carriedEffects != null ? carriedEffects.glitch : GlitchFor(Stage) * glitchIntensity;
         // Irregular short bursts without flashing the exposure or the UI.
         public float GlitchPulse => Mathf.Pow(Mathf.Max(0, Mathf.Sin(pulseTime * 1.9f + Mathf.Sin(pulseTime * .67f))), 12);
-        public float MirrorStrength => Stage == VisualStage.Normal || Stage == VisualStage.Hospital ? 0 : Stage == VisualStage.FirstUse ? .12f : Stage == VisualStage.Withdrawal ? .3f : .65f;
+        public float MirrorStrength => carriedEffects != null ? carriedEffects.mirror : MirrorFor(Stage);
+        public EffectState CaptureEffects(VisualStage stage)
+        {
+            return new EffectState { profile = profiles[(int)stage], stage = stage, shake = ShakeFor(stage),
+                glitch = GlitchFor(stage) * glitchIntensity, mirror = MirrorFor(stage), colorIntensity = colorDriftIntensity, colorSpeed = colorDriftSpeed };
+        }
+        public void ApplyEffects(EffectState state) { carriedEffects = state; transitionElapsed = 0; }
         VolumeProfile runtime;
         float pulseTime, transitionElapsed;
         bool stageInitialized;
@@ -65,19 +83,20 @@ namespace Undertow.Presentation
         }
         public void Evaluate(float delta)
         {
-            if (runtime == null || profiles == null || profiles.Length <= (int)Stage || profiles[(int)Stage] == null) return;
-            var source = profiles[(int)Stage];
+            if (runtime == null) return;
+            var source = EffectProfile;
+            if (source == null) return;
             float t = 1 - Mathf.Exp(-Mathf.Max(0, delta) * 4 / Mathf.Max(.1f, transitionSeconds));
             float comfort = MenuSettings.VisualEffects;
             float glitch = GlitchStrength * comfort;
             float burst = GlitchPulse;
             transitionElapsed += Mathf.Max(0,delta);
-            float colorGain = colorDriftIntensity * comfort;
-            float wave=.5f+.5f*Mathf.Sin(pulseTime*colorDriftSpeed);
+            float colorGain = (carriedEffects != null ? carriedEffects.colorIntensity : colorDriftIntensity) * comfort;
+            float wave=.5f+.5f*Mathf.Sin(pulseTime*(carriedEffects != null ? carriedEffects.colorSpeed : colorDriftSpeed));
             float changing=Mathf.Sin(Mathf.Clamp01(transitionElapsed/Mathf.Max(.1f,transitionSeconds))*Mathf.PI);
             Color tintA=Color.white,tintB=Color.white,shadow=Color.gray,highlight=Color.gray;
             float hue=0,temperature=0,whiteTint=0,saturationDrift=0;
-            switch(Stage)
+            switch(EffectStage)
             {
                 case VisualStage.FirstUse:
                     tintA=new Color(1,.67f,.85f);tintB=new Color(.76f,.66f,1);

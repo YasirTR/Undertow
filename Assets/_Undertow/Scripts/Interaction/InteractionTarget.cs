@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,6 +19,8 @@ namespace Undertow.Interaction
         public string unavailableMessage = "Şu anda kullanılamıyor.";
         public bool canLock;
         public bool locked;
+        [Tooltip("House doors: let the player pass the moving/open leaf; closing waits for an occupied doorway.")]
+        public bool smoothPlayerPassage;
         public Transform movingPart;
         public Vector3 openOffset;
         public Vector3 openEuler;
@@ -37,6 +40,46 @@ namespace Undertow.Interaction
         private float progress, goal;
         private bool initialized;
         private string pendingAction;
+        private sealed class PassagePair
+        {
+            public Collider leaf;
+            public CharacterController character;
+            public bool previouslyIgnored;
+        }
+        private readonly List<PassagePair> passagePairs = new List<PassagePair>();
+        private float nextPassageScan;
+
+        private void RefreshPlayerPassage(bool scanNow = false)
+        {
+            if (!smoothPlayerPassage || kind != InteractionKind.Door || (!IsMoving && !IsOpen))
+            { RestorePlayerPassage(); return; }
+            if (scanNow || Time.unscaledTime >= nextPassageScan)
+            {
+                nextPassageScan = Time.unscaledTime + .25f;
+                foreach (var character in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
+                {
+                    if (!character.enabled || character.gameObject.scene != gameObject.scene) continue;
+                    foreach (var leaf in movingPart.GetComponentsInChildren<Collider>())
+                    {
+                        if (!leaf.enabled || leaf.isTrigger) continue;
+                        if (passagePairs.Exists(p => p.leaf == leaf && p.character == character)) continue;
+                        passagePairs.Add(new PassagePair { leaf = leaf, character = character,
+                            previouslyIgnored = Physics.GetIgnoreCollision(leaf, character) });
+                    }
+                }
+            }
+            foreach (var pair in passagePairs)
+                if (pair.leaf != null && pair.character != null && pair.character.enabled && !Physics.GetIgnoreCollision(pair.leaf, pair.character))
+                    Physics.IgnoreCollision(pair.leaf, pair.character, true);
+        }
+        private void RestorePlayerPassage()
+        {
+            foreach (var pair in passagePairs)
+                if (pair.leaf != null && pair.character != null)
+                    Physics.IgnoreCollision(pair.leaf, pair.character, pair.previouslyIgnored);
+            passagePairs.Clear(); nextPassageScan = 0;
+        }
+        private void OnDisable() => RestorePlayerPassage();
 
         public void Initialize()
         {
@@ -89,6 +132,7 @@ namespace Undertow.Interaction
                 if (locked) { message = "Kapı kilitli."; return false; }
                 goal = progress > .5f ? 0f : 1f;
                 pendingAction = goal == 1f ? "Opened" : "Closed";
+                RefreshPlayerPassage(true);
                 return true;
             }
             if (kind == InteractionKind.Pickup)
@@ -107,14 +151,18 @@ namespace Undertow.Interaction
         private void Update() => Tick(Time.deltaTime);
         public void Tick(float deltaTime)
         {
+            RefreshPlayerPassage();
             if (!IsMoving || deltaTime <= 0f) return;
             float remaining = Mathf.Min(deltaTime, 2f);
             while (remaining > 0f && IsMoving)
             {
                 float step = Mathf.Min(remaining, .02f);
+                float beforeStep = progress;
                 Advance(step);
                 remaining -= step;
+                if (smoothPlayerPassage && kind == InteractionKind.Door && goal == 0 && progress == beforeStep) break;
             }
+            RefreshPlayerPassage();
         }
         private void Advance(float deltaTime)
         {
@@ -124,14 +172,19 @@ namespace Undertow.Interaction
             Physics.SyncTransforms();
             foreach (var c in movingPart.GetComponentsInChildren<BoxCollider>())
             {
+                if (smoothPlayerPassage && kind == InteractionKind.Door && goal > 0) continue;
                 Vector3 scale = c.transform.lossyScale;
                 Vector3 half = Vector3.Scale(c.size * .5f, new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z)));
                 foreach (var other in Physics.OverlapBox(c.transform.TransformPoint(c.center), half, c.transform.rotation, ~0, QueryTriggerInteraction.Ignore))
                 {
                     if (other.GetComponentInParent<CharacterController>() == null) continue;
                     progress = previous;
-                    goal = previous;
-                    pendingAction = null;
+                    // A house door waits and retries closing instead of cancelling mid-swing.
+                    if (!smoothPlayerPassage || kind != InteractionKind.Door)
+                    {
+                        goal = previous;
+                        pendingAction = null;
+                    }
                     ApplyPose();
                     Physics.SyncTransforms();
                     return;

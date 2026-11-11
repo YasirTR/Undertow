@@ -6,6 +6,7 @@ namespace Undertow.Progression
     public sealed class PrototypeDayProgression : MonoBehaviour
     {
         [SerializeField, Min(1)] private int currentDay = 1;
+        public DayEffectProgression effectProgression;
 
         private bool drugConsumed;
         private bool transitionInProgress;
@@ -17,6 +18,7 @@ namespace Undertow.Progression
         {
             if (drugConsumed || transitionInProgress) return;
             drugConsumed = true;
+            effectProgression?.RecordConsumption();
             Debug.Log("Prototip: tüketim kaydedildi; aynayla etkileşilebilir.", this);
         }
 
