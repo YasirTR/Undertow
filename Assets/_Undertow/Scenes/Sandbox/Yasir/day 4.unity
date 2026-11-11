@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 16
   m_LinearFogEnd: 73.84615
-  m_AmbientSkyColor: {r: 0.09599999, g: 0.11400001, b: 0.16, a: 1}
+  m_AmbientSkyColor: {r: 0.078999996, g: 0.09600001, b: 0.14, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -2715,7 +2715,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 1
-  baseVolume: 1
+  baseVolume: 0.42
 --- !u!82 &76310803
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2727,11 +2727,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
+  m_Resource: {fileID: 8300000, guid: 3c1c2794fc5a5414d8dfbf818ffe36f6, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -29845,7 +29845,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 175d35afb4a4b864b8f554652332a9eb, type: 2}
+  - {fileID: 2100000, guid: df858d5e17d37f1449d8d9e44ca248e1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -41942,7 +41942,6 @@ Transform:
   - {fileID: 540387624}
   - {fileID: 1135058695}
   - {fileID: 1407185130}
-  - {fileID: 2130132774}
   - {fileID: 722013963}
   - {fileID: 851727754}
   m_Father: {fileID: 921862161}
@@ -47106,7 +47105,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 175d35afb4a4b864b8f554652332a9eb, type: 2}
+  - {fileID: 2100000, guid: df858d5e17d37f1449d8d9e44ca248e1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -59837,7 +59836,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 175d35afb4a4b864b8f554652332a9eb, type: 2}
+  - {fileID: 2100000, guid: df858d5e17d37f1449d8d9e44ca248e1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -66161,7 +66160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 0
-  baseVolume: 1
+  baseVolume: 0.28
 --- !u!82 &1345782913
 AudioSource:
   m_ObjectHideFlags: 0
@@ -66173,8 +66172,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
+  m_Resource: {fileID: 8300000, guid: 56613be99ee7cfc4d8f0287e0310ecfe, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -95767,6 +95766,7 @@ MonoBehaviour:
   doorPoint: {fileID: 1902539963}
   presentation: {fileID: 888040429}
   soundscape: {fileID: 1969583781}
+  heartbeat: {fileID: 76310803}
   fade: {fileID: 1364057705}
   qteHud: {fileID: 1161680662}
   timeFill: {fileID: 1875006339}
@@ -102206,80 +102206,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2129323018}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &2130132773
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 875077990}
-    m_Modifications:
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.46211305
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.46211305
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.46211305
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.059887
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.9082615
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.3490982
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8860214499189530072, guid: 475c1643988edaa4891678288b956991, type: 3}
-      propertyPath: m_Name
-      value: Bedroom_StorageChest
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 475c1643988edaa4891678288b956991, type: 3}
---- !u!4 &2130132774 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 867580158874864154, guid: 475c1643988edaa4891678288b956991, type: 3}
-  m_PrefabInstance: {fileID: 2130132773}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2132346700
 PrefabInstance:
   m_ObjectHideFlags: 0

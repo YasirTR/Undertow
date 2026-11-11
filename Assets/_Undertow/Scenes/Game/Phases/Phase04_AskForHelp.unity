@@ -1131,6 +1131,8 @@ MonoBehaviour:
   layers:
     serializedVersion: 2
     m_Bits: 4294967295
+  onlyInteractionKey: 0
+  lockKeyTarget: {fileID: 0}
 --- !u!1 &45200096
 GameObject:
   m_ObjectHideFlags: 0
@@ -1853,6 +1855,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 84318174}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -2091,6 +2094,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 91985082}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -6855,6 +6859,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 345390012}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -14651,6 +14656,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 644320001}
   openOffset: {x: 0, y: 0, z: -0.42}
   openEuler: {x: 0, y: 0, z: 0}
@@ -16552,6 +16558,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 724545296}
   openOffset: {x: 0, y: 0, z: -0.42}
   openEuler: {x: 0, y: 0, z: 0}
@@ -17576,6 +17583,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 782185844}
   openOffset: {x: 0, y: 0, z: -0.42}
   openEuler: {x: 0, y: 0, z: 0}
@@ -19718,6 +19726,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 868987049}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 105, z: 0}
@@ -21077,6 +21086,7 @@ MonoBehaviour:
   unavailableMessage: "Bu etkile\u015Fim zaten ger\xE7ekle\u015Fti."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -22242,6 +22252,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 986833268}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 100, z: 0}
@@ -27815,6 +27826,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1241702875}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -28401,6 +28413,7 @@ MonoBehaviour:
   unavailableMessage: "Yatak \u2014 \xD6nce yapmam gerekenleri tamamlamal\u0131y\u0131m."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1265839142}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -30118,7 +30131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 0
-  baseVolume: 1
+  baseVolume: 0.4
 --- !u!82 &1345782913
 AudioSource:
   m_ObjectHideFlags: 0
@@ -30130,8 +30143,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
+  m_Resource: {fileID: 8300000, guid: 56613be99ee7cfc4d8f0287e0310ecfe, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -31339,6 +31352,7 @@ MonoBehaviour:
   unavailableMessage: "Ayna \u2014 \xD6nce yapmam gerekenleri tamamlamal\u0131y\u0131m."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1398117627}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -32632,6 +32646,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1470711121}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -32968,6 +32983,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1487579647}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: -105, z: 0}
@@ -37208,6 +37224,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 1
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1680272746}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 100, z: 0}
@@ -42067,6 +42084,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1915791937}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -45703,6 +45721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.Progression.PrototypeDayProgression
   currentDay: 4
+  effectProgression: {fileID: 0}
 --- !u!114 &2100000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45725,6 +45744,7 @@ MonoBehaviour:
     requireDrugConsumed: 1
     triggerOnce: 1
     advanceDayWithFade: 1
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45735,6 +45755,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45745,6 +45766,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 0
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45755,6 +45777,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45765,6 +45788,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45775,6 +45799,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45785,6 +45810,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []
@@ -45795,6 +45821,7 @@ MonoBehaviour:
     requireDrugConsumed: 0
     triggerOnce: 1
     advanceDayWithFade: 0
+    nextScenePath: 
     onTriggered:
       m_PersistentCalls:
         m_Calls: []

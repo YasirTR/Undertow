@@ -15,6 +15,7 @@ namespace Undertow.Progression
         public Transform startPoint, doorPoint;
         public PhasePresentation presentation;
         public DayThreeSoundscape soundscape;
+        public AudioSource heartbeat;
         public CanvasGroup fade, qteHud;
         public RectTransform timeFill, progressFill;
         public UnityEngine.UI.Text keyText;
@@ -99,7 +100,7 @@ namespace Undertow.Progression
         {
             if(CurrentStage!=Stage.Crawling) return;
             Success=success; CurrentStage=Stage.Blackout; stageTime=0; qteHud.alpha=0;
-            soundscape?.StopSounds(); Resolved?.Invoke(success);
+            soundscape?.StopSounds(); heartbeat?.Stop(); Resolved?.Invoke(success);
         }
         private void UpdateBars()
         {
