@@ -26765,7 +26765,7 @@ Animator:
   m_GameObject: {fileID: 790583957}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 3908681b91aef7f479568dc5d95e25fd, type: 3}
-  m_Controller: {fileID: 9100000, guid: cde02a3b87f2fa94e8b4a8e3ec6bca02, type: 2}
+  m_Controller: {fileID: 9100000, guid: 3199e660f297b0243a328e06fe76e08a, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -53803,6 +53803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.NPC.DealerGetOnce
   playerAnimator: {fileID: 1942377073}
+  dealerAnimator: {fileID: 790583958}
 --- !u!1 &1604157315
 GameObject:
   m_ObjectHideFlags: 0

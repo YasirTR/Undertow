@@ -2326,7 +2326,7 @@ MonoBehaviour:
   handSurface: {fileID: 2100000, guid: b84e0f72ffc4cf24d80580b76830da75, type: 2}
   smokeShader: {fileID: 4800000, guid: e753bdc2813ab464bb7017c8a798474f, type: 3}
   breathClip: {fileID: 8300000, guid: 08c32880d3296c74c91ae3ebaf3e3f3e, type: 3}
-  separateMirrorHands: 0
+  separateMirrorHands: 1
 --- !u!114 &40548985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54197,6 +54197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.NPC.DealerGetOnce
   playerAnimator: {fileID: 0}
+  dealerAnimator: {fileID: 0}
 --- !u!114 &1046492825
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -7,6 +7,7 @@ namespace Undertow.NPC
     public sealed class DealerGetOnce : MonoBehaviour
     {
         [SerializeField] private Animator playerAnimator;
+        [SerializeField] private Animator dealerAnimator;
         private InteractionTarget target;
         private bool used;
 
@@ -25,9 +26,10 @@ namespace Undertow.NPC
 
         private void OnCompleted(string id, string action)
         {
-            if (used || action != "Used" || playerAnimator == null) return;
+            if (used || target == null || id != target.stableId || action != "Used") return;
             used = true;
-            playerAnimator.SetTrigger("Get");
+            if (playerAnimator != null) playerAnimator.SetTrigger("Get");
+            if (dealerAnimator != null) dealerAnimator.SetTrigger("Get");
             target.SetAvailable(false);
         }
     }
