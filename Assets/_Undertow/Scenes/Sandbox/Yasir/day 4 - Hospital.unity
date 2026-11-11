@@ -27902,6 +27902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.NPC.DealerGetOnce
   playerAnimator: {fileID: 0}
+  dealerAnimator: {fileID: 0}
 --- !u!114 &1046492825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35315,7 +35316,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Undertow.UI.SettingsAudioSource
   channel: 0
-  baseVolume: 1
+  baseVolume: 0.42
 --- !u!82 &1345782913
 AudioSource:
   m_ObjectHideFlags: 0
@@ -35327,8 +35328,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
+  m_Resource: {fileID: 8300000, guid: cb17ae05e3e0f0e4589f28fa55c8e638, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -44767,6 +44768,8 @@ MonoBehaviour:
   maxYaw: 65
   maxPitch: 20
   smoothing: 5
+  trackPlayer: 1
+  eyeContactInterference: 0
 --- !u!136 &1702815412
 CapsuleCollider:
   m_ObjectHideFlags: 0

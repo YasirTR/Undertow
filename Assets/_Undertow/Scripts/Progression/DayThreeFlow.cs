@@ -191,7 +191,11 @@ namespace Undertow.Progression
             }
             if(id==powder.stableId && action=="Used")
             {
-                if(CurrentStep==Step.CollectPowder) SetStep(Step.CloseAndLock);
+                if(CurrentStep==Step.CollectPowder)
+                {
+                    view.GetComponentInParent<CameraNoiseLayer>()?.PlayDizziness();
+                    SetStep(Step.CloseAndLock);
+                }
                 else if(CurrentStep==Step.Consume && roomDoor.locked && DoorClosed)
                 {
                     effectProgression?.RecordConsumption();
