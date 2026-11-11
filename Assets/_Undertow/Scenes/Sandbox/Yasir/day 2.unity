@@ -3903,6 +3903,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 84318174}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -4271,6 +4272,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 91985082}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -8830,7 +8832,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 210188531}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0.495, y: 1.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8840,7 +8842,7 @@ Transform:
   - {fileID: 928957056}
   - {fileID: 468015289}
   m_Father: {fileID: 986833268}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!65 &210188533
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15136,6 +15138,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 345390012}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -22492,7 +22495,7 @@ Transform:
   m_GameObject: {fileID: 485433974}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071069, y: 0, z: 0, w: 0.7071067}
-  m_LocalPosition: {x: 0.38051575, y: -0.061170198, z: -0.9493057}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 39.0419, y: 39.0419, z: 39.0419}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26369,6 +26372,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -30765,6 +30769,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 644320001}
   openOffset: {x: 0, y: 0, z: -0.42}
   openEuler: {x: 0, y: 0, z: 0}
@@ -34571,6 +34576,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 724545296}
   openOffset: {x: 0, y: 0, z: -0.42}
   openEuler: {x: 0, y: 0, z: 0}
@@ -36794,6 +36800,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 782185844}
   openOffset: {x: 0, y: 0, z: -0.42}
   openEuler: {x: 0, y: 0, z: 0}
@@ -41013,6 +41020,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 868987049}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 105, z: 0}
@@ -46737,7 +46745,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 986833267}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.44091415, y: 0.7848291, z: 2.1400003}
   m_LocalScale: {x: 1.2060598, y: 0.9802885, z: 1}
   m_ConstrainProportionsScale: 0
@@ -46765,9 +46773,10 @@ MonoBehaviour:
   unavailableMessage: "\xC7\u0131kmadan \xF6nce satacak bir \u015Fey bul."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 986833268}
   openOffset: {x: 0, y: 0, z: 0}
-  openEuler: {x: 0, y: 90, z: 0}
+  openEuler: {x: 0, y: -90, z: 0}
   duration: 0.65
   visual: {fileID: 0}
   dustAnchor: {fileID: 0}
@@ -46950,6 +46959,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -47378,6 +47388,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -48237,7 +48248,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1025603624}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0.495, y: 1.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -48247,7 +48258,7 @@ Transform:
   - {fileID: 1807142380}
   - {fileID: 105060647}
   m_Father: {fileID: 1680272746}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!65 &1025603626
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -50214,6 +50225,7 @@ MonoBehaviour:
   unavailableMessage: "Bu etkile\u015Fim zaten ger\xE7ekle\u015Fti."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -54517,6 +54529,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -57889,6 +57902,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1241702875}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -58863,6 +58877,7 @@ MonoBehaviour:
   unavailableMessage: "Yatak \u2014 \xD6nce yapmam gerekenleri tamamlamal\u0131y\u0131m."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1265839142}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -62706,7 +62721,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1349047355}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0.495, y: 1.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -62716,7 +62731,7 @@ Transform:
   - {fileID: 322314372}
   - {fileID: 178224390}
   m_Father: {fileID: 1848998863}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!65 &1349047357
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -63601,7 +63616,7 @@ Transform:
   m_GameObject: {fileID: 1365494373}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.3600237, y: 1.1227589, z: -1.265934}
+  m_LocalPosition: {x: 2.959, y: 0.899, z: -2.97}
   m_LocalScale: {x: 0.90000004, y: 0.90000004, z: 0.90000004}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -63628,7 +63643,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.49999976, y: 0.51139617, z: 0.31670886}
-  m_Center: {x: 0.07775148, y: -0.1044431, z: -0.4267396}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1368057400
 GameObject:
   m_ObjectHideFlags: 0
@@ -64760,6 +64775,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -65286,7 +65302,7 @@ Transform:
   m_GameObject: {fileID: 1393480887}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071069, y: 0, z: 0, w: 0.7071067}
-  m_LocalPosition: {x: 0.378, y: -0.053, z: -0.979}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 39.0419, y: 39.0419, z: 39.0419}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -65715,6 +65731,7 @@ MonoBehaviour:
   unavailableMessage: "\xD6nce uyanmal\u0131s\u0131n."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1398117627}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -68820,6 +68837,7 @@ MonoBehaviour:
   unavailableMessage: "\xD6nce aynaya bak ve kahvalt\u0131ya git."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1470711121}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -69567,6 +69585,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1487579647}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: -105, z: 0}
@@ -77624,6 +77643,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 1
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1680272746}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 90, z: 0}
@@ -79638,6 +79658,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -81414,6 +81435,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -83533,6 +83555,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -85182,14 +85205,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1848998862}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.34366417, y: 0.7848291, z: 1.4527483}
   m_LocalScale: {x: 1.2060579, y: 0.9802885, z: 1.0000002}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1349047356}
   m_Father: {fileID: 1398577370}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &1848998864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85210,6 +85233,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1848998863}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 90, z: 0}
@@ -87689,6 +87713,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 1915791937}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
@@ -95043,6 +95068,7 @@ MonoBehaviour:
   unavailableMessage: "\u015Eu anda kullan\u0131lam\u0131yor."
   canLock: 0
   locked: 0
+  smoothPlayerPassage: 0
   movingPart: {fileID: 0}
   openOffset: {x: 0, y: 0, z: 0}
   openEuler: {x: 0, y: 0, z: 0}
