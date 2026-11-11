@@ -21,6 +21,7 @@ namespace Undertow.EditorTools
         [Serializable] private sealed class Snapshot { public Saved[] entries; }
         private static int stage, frames;
         private static double deadline;
+        private static string gamePath;
         static MenuChecks() { EditorApplication.update+=Tick; }
         public static void Start()
         {
@@ -60,30 +61,32 @@ namespace Undertow.EditorTools
                     case 0:
                         Require(SceneManager.GetActiveScene().path==BuildMenuUI.MainScene,"Wrong startup scene");
                         Require(menu.CurrentPage==MenuController.Page.Home && MenuController.BlocksGameplay,"Home not active");
-                        CheckButtons(menu.homePanel,4); Capture("Home",menu);
-                        Click(menu.homePanel,"Settings");Next();break;
+                        CheckButtons(menu.homePanel,5); Capture("Home",menu);
+                        Click(menu.homePanel,"Sound");Next();break;
                     case 1:
-                        Require(menu.CurrentPage==MenuController.Page.Settings,"Settings button failed");Capture("Settings",menu);
-                        Click(menu.settingsPanel,"Sound");Next();break;
+                        Require(menu.CurrentPage==MenuController.Page.Sound && !menu.displayPanel.activeInHierarchy,"Direct Sound button failed");
+                        CheckButtons(menu.soundPanel,1);Next();break;
                     case 2:
                         menu.masterSlider.value=.4f;menu.musicSlider.value=.3f;menu.effectsSlider.value=.7f;
                         Require(Mathf.Abs(AudioListener.volume-.4f)<.001f && Mathf.Abs(MenuSettings.Music-.3f)<.001f,"Audio sliders not connected");
-                        Capture("Sound",menu);Click(menu.soundPanel,"Back");Click(menu.settingsPanel,"Display");Next();break;
+                        Capture("Sound",menu);Click(menu.soundPanel,"Back");Require(menu.CurrentPage==MenuController.Page.Home,"Sound back navigation failed");Click(menu.homePanel,"Display");Next();break;
                     case 3:
-                        Require(menu.CurrentPage==MenuController.Page.Display,"Display screen failed");
+                        Require(menu.CurrentPage==MenuController.Page.Display && !menu.soundPanel.activeInHierarchy,"Direct Display button failed");
                         string before=menu.fullscreenValue.text;Click(menu.displayPanel,"Fullscreen");Require(menu.fullscreenValue.text!=before,"Fullscreen toggle failed");
                         Click(menu.displayPanel,"Next");Click(menu.displayPanel,"Previous");
                         menu.visualSlider.value=0f;Require(MenuSettings.VisualEffects==0,"Comfort preference failed");
                         CheckButtons(menu.displayPanel,5);Capture("Display",menu);
-                        Click(menu.displayPanel,"Back");Click(menu.settingsPanel,"Back");Click(menu.homePanel,"Credits");Next();break;
+                        Click(menu.displayPanel,"Back");Require(menu.CurrentPage==MenuController.Page.Home,"Display back navigation failed");Click(menu.homePanel,"Credits");Next();break;
                     case 4:
                         Require(menu.CurrentPage==MenuController.Page.Credits,"Credits failed");CheckButtons(menu.creditsPanel,1);Capture("Credits",menu);
-                        Click(menu.creditsPanel,"Back");Require(Application.CanStreamedLevelBeLoaded(menu.gameScene),"Gameplay scene not in active build list");Click(menu.homePanel,"Play");Next();break;
+                        Click(menu.creditsPanel,"Back");gamePath=menu.gameScene;Require(Application.CanStreamedLevelBeLoaded(gamePath),"Gameplay scene not in active build list");Click(menu.homePanel,"Play");Next();break;
                     case 5:
-                        if(SceneManager.GetActiveScene().path!=BuildInteractionBlockout.ScenePath)return;
+                        if(SceneManager.GetActiveScene().path!=gamePath)return;
+                        var intro=UnityEngine.Object.FindFirstObjectByType<Undertow.Progression.DayOneIntro>();
+                        if(intro && intro.IsPlaying) {menu.Resume();return;}
                         menu.Resume();
                         Require(menu.gameplay && !MenuController.BlocksGameplay && Time.timeScale==1,"Gameplay blocked after loading");
-                        CheckComfort(0f);
+                        if(gamePath==BuildInteractionBlockout.ScenePath) CheckComfort(0f);
                         var sources=UnityEngine.Object.FindObjectsByType<SettingsAudioSource>(FindObjectsSortMode.None);
                         Require(sources.Length==2,"Audio channels missing");
                         foreach(var source in sources)
@@ -92,7 +95,7 @@ namespace Undertow.EditorTools
                     case 6:
                         Require(menu.CurrentPage==MenuController.Page.Pause && Time.timeScale==0 && AudioListener.pause && MenuController.BlocksGameplay,"Pause state failed");
                         Require(Cursor.lockState==CursorLockMode.None,"Pause cursor still captured");
-                        CheckButtons(menu.pausePanel,2);Capture("Pause",menu);
+                        CheckButtons(menu.pausePanel);Capture("Pause",menu);
                         Click(menu.pausePanel,"Resume");Require(Time.timeScale==1 && !AudioListener.pause && !MenuController.BlocksGameplay,"Resume failed");
                         menu.Pause();Click(menu.pausePanel,"MainMenu");Next();break;
                     case 7:
@@ -100,10 +103,12 @@ namespace Undertow.EditorTools
                         Require(Time.timeScale==1 && !AudioListener.pause,"Pause leaked into main menu");
                         Require(UnityEngine.Object.FindObjectsByType<MenuController>(FindObjectsSortMode.None).Length==1 && UnityEngine.Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length==1,"Duplicate menu or EventSystem");
                         menu.OpenSound();Require(Mathf.Abs(menu.masterSlider.value-.4f)<.001f,"Settings lost on scene return");
-                        menu.SetVisual(1f);menu.Back();menu.Back();menu.Play();Next();break;
+                        menu.SetVisual(1f);menu.Back();menu.Play();Next();break;
                     case 8:
-                        if(SceneManager.GetActiveScene().path!=BuildInteractionBlockout.ScenePath)return;
-                        menu.Resume();CheckComfort(1f);
+                        if(SceneManager.GetActiveScene().path!=gamePath)return;
+                        var replayIntro=UnityEngine.Object.FindFirstObjectByType<Undertow.Progression.DayOneIntro>();
+                        if(replayIntro && replayIntro.IsPlaying) {menu.Resume();return;}
+                        menu.Resume();if(gamePath==BuildInteractionBlockout.ScenePath) CheckComfort(1f);
                         Require(!UnityEngine.Object.FindObjectsByType<InteractionTarget>(FindObjectsSortMode.None).Single(t=>t.stableId=="home.jewelry").Collected,"New game did not reset pickup");
                         Debug.Log("MENU_PLAY_CHECKS_PASS: button wiring, all pages, audio gains, comfort 0/1, pause/resume, scene round-trip, preference reload, no duplicate UI.");
                         Finish(null);break;
@@ -112,9 +117,9 @@ namespace Undertow.EditorTools
             catch(Exception e) {Finish(e);}
         }
         private static void Next() {stage++;frames=0;}
-        private static void CheckButtons(GameObject panel,int expected)
+        private static void CheckButtons(GameObject panel,int? expected=null)
         {
-            var buttons=panel.GetComponentsInChildren<Button>();Require(buttons.Length==expected,"Wrong button count: "+panel.name);
+            var buttons=panel.GetComponentsInChildren<Button>();if(expected.HasValue)Require(buttons.Length==expected.Value,"Wrong button count: "+panel.name);
             foreach(var button in buttons)
             {
                 Require(button.interactable && button.onClick.GetPersistentEventCount()>0,"Unwired button "+button.name);

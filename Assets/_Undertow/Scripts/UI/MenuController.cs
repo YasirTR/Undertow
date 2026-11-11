@@ -24,6 +24,7 @@ namespace Undertow.UI
         public Text masterValue, musicValue, effectsValue, visualValue, resolutionValue, fullscreenValue, status;
         public Page CurrentPage { get; private set; }
         private bool loading, fullscreen;
+        private Page settingsReturnPage = Page.Settings;
         private int resolutionIndex;
         private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
 
@@ -70,8 +71,15 @@ namespace Undertow.UI
             }
         }
         public void OpenSettings() { RefreshSliders(); Show(Page.Settings); }
-        public void OpenSound() { RefreshSliders(); Show(Page.Sound); }
-        public void OpenDisplay() { RefreshSliders(); Show(Page.Display); }
+        public void OpenSound() => OpenSettingsPanel(Page.Sound);
+        public void OpenDisplay() => OpenSettingsPanel(Page.Display);
+
+        private void OpenSettingsPanel(Page page)
+        {
+            settingsReturnPage = CurrentPage == Page.Home ? Page.Home : Page.Settings;
+            RefreshSliders();
+            Show(page);
+        }
         public void OpenCredits() => Show(Page.Credits);
         public void Pause() { if (gameplay && !loading) Show(Page.Pause); }
         public void Resume() { if (gameplay && !loading) Show(Page.Hidden); }
@@ -82,7 +90,7 @@ namespace Undertow.UI
             {
                 case Page.Hidden: Pause(); break;
                 case Page.Pause: Resume(); break;
-                case Page.Sound: case Page.Display: Show(Page.Settings); break;
+                case Page.Sound: case Page.Display: Show(settingsReturnPage); break;
                 case Page.Settings: case Page.Credits: Show(gameplay ? Page.Pause : Page.Home); break;
             }
         }

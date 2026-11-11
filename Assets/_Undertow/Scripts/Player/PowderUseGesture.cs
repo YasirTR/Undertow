@@ -20,9 +20,9 @@ namespace Undertow.Player
         private SkinnedMeshRenderer[] worldRenderers;
         private int[] worldLayers;
 
-        private const float LiftTime = .48f;
-        private const float MinimumHoldTime = .82f;
-        private const float LowerTime = .70f;
+        private const float LiftTime = .62f;
+        private const float MinimumHoldTime = .91f;
+        private const float LowerTime = .78f;
         private const float PuffInterval = .047f;
         private const int PuffCount = 12;
         private static readonly Vector3 NearMouth = new Vector3(.11f, -.12f, .34f);
@@ -32,10 +32,11 @@ namespace Undertow.Player
         private float LowerStart => LiftTime + holdTime;
         private bool playing, poseApplied;
         private GameObject preview;
-        private Transform sleeve, palm;
-        private Material sleeveMaterial, smokeMaterial;
+        private Transform sleeve, palm, reflectedCigarette;
+        private Material sleeveMaterial, smokeMaterial, cigarettePaper, cigaretteFilter, cigaretteEmber;
         private ParticleSystem smoke;
-        private AudioSource breath;
+        private int smokeLayer;
+        private AudioSource breath, cough;
         private bool inhaled;
         private int emittedPuffs;
         private BlockoutFirstPerson movement;
@@ -44,8 +45,12 @@ namespace Undertow.Player
         private bool previousCursorVisible;
 
         public bool IsPlaying => playing;
+        public bool IsCoughPlaying => cough && cough.isPlaying;
 
-        public void Play()
+        public void Play() => Begin(0);
+        public void PlayForeground() => Begin(FirstPersonHandLayer);
+
+        private void Begin(int layer)
         {
             if (!isActiveAndEnabled || playing || !view || !animator || !animator.isHuman) return;
             upperArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
@@ -57,6 +62,8 @@ namespace Undertow.Player
             previousCursorLock = Cursor.lockState;
             previousCursorVisible = Cursor.visible;
             if (movement != null) movement.enabled = false;
+            smokeLayer = layer;
+            if (smoke) smoke.gameObject.layer = layer;
             elapsed = 0;
             holdTime = breathClip ? Mathf.Clamp(breathClip.length * .42f, MinimumHoldTime, 1.55f) : MinimumHoldTime;
             inhaled = false;
@@ -80,9 +87,11 @@ namespace Undertow.Player
             if (elapsed >= LowerStart + LowerTime)
             {
                 playing = false;
+                if (!cough) cough = SmokingCough.CreateSource(transform, .70f, false);
+                if (cough) cough.Play();
                 RestoreBodyLayers();
                 RestoreMovement();
-                if (preview) preview.SetActive(false);
+                HideGestureModels();
                 return;
             }
 
@@ -91,11 +100,12 @@ namespace Undertow.Player
             float weight = Mathf.SmoothStep(0, 1, lift) * (1 - Mathf.SmoothStep(0, 1, lower));
             float breathMotion = Mathf.Sin(elapsed * 5.5f) * .006f * weight;
             float arc = Mathf.Sin(weight * Mathf.PI);
-            Vector3 mouthPose = NearMouth + new Vector3(.028f * arc, .019f * arc, breathMotion);
+            Vector3 mouthPose = NearMouth + new Vector3(.037f * arc, .031f * arc + breathMotion, -.019f * weight);
             Vector3 nearMouth = view.TransformPoint(mouthPose);
             Vector3 target = Vector3.Lerp(hand.position, nearMouth, weight);
             PoseArm(target);
             UpdateViewModel(weight, mouthPose);
+            UpdateReflectedCigarette();
         }
 
         private void UpdateViewModel(float weight, Vector3 mouthPose)
@@ -119,6 +129,8 @@ namespace Undertow.Player
                     palm.gameObject.layer = FirstPersonHandLayer;
                 }
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                CreateCigarette(palm, new Vector3(.019f, .103f, -.025f),
+                    Quaternion.Euler(0, 0, -57), separateMirrorHands ? FirstPersonHandLayer : 0);
             }
 
             preview.SetActive(true);
@@ -129,7 +141,54 @@ namespace Undertow.Player
             sleeve.localRotation = Quaternion.FromToRotation(Vector3.up, forearmAxis);
             sleeve.localScale = new Vector3(.078f, forearmAxis.magnitude * .54f + .011f, .071f);
             palm.localPosition = wrist;
-            palm.localRotation = sleeve.localRotation * Quaternion.Euler(Mathf.Lerp(7, 27, weight), Mathf.Lerp(-8, -33, weight), -13 * weight);
+            palm.localRotation = sleeve.localRotation * Quaternion.Euler(Mathf.Lerp(7, 36, weight), Mathf.Lerp(-8, -38, weight), -16 * weight + 8 * Mathf.Sin(weight * Mathf.PI));
+        }
+
+        private void UpdateReflectedCigarette()
+        {
+            if (!separateMirrorHands || !preview) return;
+            if (!reflectedCigarette)
+                reflectedCigarette = CreateCigarette(transform, Vector3.zero, Quaternion.identity, ReflectionOnlyLayer);
+            reflectedCigarette.gameObject.SetActive(true);
+            Vector3 direction = view.forward + view.up * .38f;
+            reflectedCigarette.SetPositionAndRotation(hand.position + direction * .025f,
+                Quaternion.FromToRotation(Vector3.up, direction));
+        }
+
+        private Transform CreateCigarette(Transform parent, Vector3 position, Quaternion rotation, int layer)
+        {
+            if (!cigarettePaper)
+            {
+                var shader = handSurface.shader;
+                cigarettePaper = new Material(shader) { color = new Color(.76f, .72f, .63f) };
+                cigaretteFilter = new Material(shader) { color = new Color(.43f, .26f, .13f) };
+                cigaretteEmber = new Material(shader) { color = new Color(.27f, .078f, .027f) };
+                cigaretteEmber.EnableKeyword("_EMISSION");
+                cigaretteEmber.SetColor("_EmissionColor", new Color(.64f, .15f, .035f));
+            }
+
+            var cigarette = new GameObject("Cigarette").transform;
+            cigarette.SetParent(parent, false);
+            cigarette.SetLocalPositionAndRotation(position, rotation);
+            AddCigaretteSection(cigarette, "Paper", cigarettePaper, .022f, .026f, layer);
+            AddCigaretteSection(cigarette, "Filter", cigaretteFilter, -.013f, .009f, layer);
+            AddCigaretteSection(cigarette, "Ember", cigaretteEmber, .049f, .003f, layer);
+            return cigarette;
+        }
+
+        private void AddCigaretteSection(Transform cigarette, string name, Material material,
+            float center, float halfLength, int layer)
+        {
+            var part = CreatePreviewPart(name, PrimitiveType.Cylinder, material, cigarette);
+            part.gameObject.layer = layer;
+            part.localPosition = Vector3.up * center;
+            part.localScale = new Vector3(.009f, halfLength, .009f);
+        }
+
+        private void HideGestureModels()
+        {
+            if (preview) preview.SetActive(false);
+            if (reflectedCigarette) reflectedCigarette.gameObject.SetActive(false);
         }
 
         private void UpdateBreath()
@@ -158,11 +217,11 @@ namespace Undertow.Player
         private void EmitSmokePuff()
         {
             float progress = emittedPuffs / (float)(PuffCount - 1);
-            float spread = Mathf.Sin(emittedPuffs * 2.4f) * .024f;
+            float spread = Mathf.Sin(emittedPuffs * 2.4f) * .036f;
             smoke.Emit(new ParticleSystem.EmitParams
             {
                 position = view.TransformPoint(new Vector3(.04f + spread, -.115f, .43f)),
-                velocity = view.forward * Mathf.Lerp(.15f, .08f, progress) + Vector3.up * .19f + view.right * spread * 1.4f,
+                velocity = view.forward * Mathf.Lerp(.15f, .08f, progress) + Vector3.up * Mathf.Lerp(.18f, .25f, progress) + view.right * spread * 1.4f,
                 startLifetime = Mathf.Lerp(1.18f, 1.48f, progress),
                 startSize = Mathf.Lerp(.10f, .155f, progress),
                 rotation = emittedPuffs * 37f,
@@ -184,13 +243,14 @@ namespace Undertow.Player
         {
             var smokeObject = new GameObject("Powder exhale smoke");
             smokeObject.transform.SetParent(transform, false);
+            smokeObject.layer = smokeLayer;
             smoke = smokeObject.AddComponent<ParticleSystem>();
             smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = smoke.main;
             main.playOnAwake = false;
             main.loop = false;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.startColor = new Color(.62f, .59f, .57f, .32f);
+            main.startColor = new Color(.66f, .64f, .60f, .35f);
             main.maxParticles = PuffCount;
             var emission = smoke.emission;
             emission.enabled = false;
@@ -212,11 +272,11 @@ namespace Undertow.Player
             smoke.Play();
         }
 
-        private Transform CreatePreviewPart(string partName, PrimitiveType shape, Material material)
+        private Transform CreatePreviewPart(string partName, PrimitiveType shape, Material material, Transform parent = null)
         {
             var part = GameObject.CreatePrimitive(shape);
             part.name = partName;
-            part.transform.SetParent(preview.transform, false);
+            part.transform.SetParent(parent ? parent : preview.transform, false);
             var collider = part.GetComponent<Collider>();
             collider.enabled = false;
             Destroy(collider);
@@ -299,8 +359,9 @@ namespace Undertow.Player
             playing = false;
             RestoreBodyLayers();
             RestoreMovement();
-            if (preview) preview.SetActive(false);
+            HideGestureModels();
             if (breath) breath.Stop();
+            if (cough) cough.Stop();
             if (smoke) smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
@@ -308,9 +369,14 @@ namespace Undertow.Player
         {
             if (preview) Destroy(preview);
             if (sleeveMaterial) Destroy(sleeveMaterial);
+            if (reflectedCigarette) Destroy(reflectedCigarette.gameObject);
+            if (cigarettePaper) Destroy(cigarettePaper);
+            if (cigaretteFilter) Destroy(cigaretteFilter);
+            if (cigaretteEmber) Destroy(cigaretteEmber);
             if (smokeMaterial) Destroy(smokeMaterial);
             if (smoke) Destroy(smoke.gameObject);
             if (breath) Destroy(breath.gameObject);
+            if (cough) Destroy(cough.gameObject);
         }
     }
 }
